@@ -1,0 +1,40 @@
+name: Sestavit APK
+on: { push: { branches: [main, stavba] }, workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: third_party, key: "knihovny-${{ hashFiles('tools/knihovny.sh') }}" }
+      - name: Knihovny
+        run: tools/knihovny.sh
+      - name: Test zvukového jádra
+        run: sudo apt-get -qq install -y clang > /dev/null; test/build.sh test/unit.cpp /tmp/unit && /tmp/unit
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - name: NDK a CMake
+        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;27.2.12479018" "cmake;3.22.1" "platforms;android-34" "build-tools;34.0.0" > /dev/null
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.10.2' }
+      - name: Podpisový klíč (z tajných nastavení, jinak jednorázový)
+        env: { KLIC_BASE64: '${{ secrets.KLIC_BASE64 }}', KLIC_TAJNE: '${{ secrets.KLIC_HESLO }}' }
+        run: |
+          mkdir -p ~/podpis
+          if [ -n "$KLIC_BASE64" ]; then echo "$KLIC_BASE64" | base64 -d > ~/podpis/studio.keystore; printf %s "$KLIC_TAJNE" > ~/podpis/heslo; fi
+          if [ ! -f ~/podpis/studio.keystore ]; then
+            openssl rand -hex 24 | tr -d '\n' > ~/podpis/heslo
+            keytool -genkeypair -keystore ~/podpis/studio.keystore -storepass "$(cat ~/podpis/heslo)" -keypass "$(cat ~/podpis/heslo)" -alias studio -keyalg RSA -keysize 2048 -validity 12000 -dname "CN=Aparatove studio"
+          fi
+          echo "::add-mask::$(cat ~/podpis/heslo)"
+          echo "KLIC_SOUBOR=$HOME/podpis/studio.keystore" >> $GITHUB_ENV
+          echo "KLIC_HESLO=$(cat ~/podpis/heslo)" >> $GITHUB_ENV
+      - run: gradle assembleRelease --no-daemon
+      - run: cp app/build/outputs/apk/release/app-release.apk aparatove-studio.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: apk, path: aparatove-studio.apk }
+      - name: Vydat
+        if: github.ref == 'refs/heads/main'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh release create "v1.0.${{ github.run_number }}" aparatove-studio.apk --title "Aparátové studio 1.0.${{ github.run_number }}" --notes "Stáhni aparatove-studio.apk do telefonu a nainstaluj."

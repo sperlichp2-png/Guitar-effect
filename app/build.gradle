@@ -1,0 +1,23 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'cz.sperlich.kytara'
+    compileSdk 34
+    ndkVersion '27.2.12479018'
+    defaultConfig {
+        applicationId 'cz.sperlich.kytara'
+        minSdk 29
+        targetSdk 34
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger())
+        versionName "1.0.${System.getenv('GITHUB_RUN_NUMBER') ?: '0'}"
+        ndk { abiFilters 'arm64-v8a' }
+        externalNativeBuild { cmake { arguments '-DANDROID_STL=c++_shared' } }
+    }
+    // Klíč není v repozitáři: připraví ho sestavení (viz .github/workflows/build.yml)
+    signingConfigs { osobni { storeFile file(System.getenv('KLIC_SOUBOR') ?: 'mistni.keystore'); storePassword System.getenv('KLIC_HESLO') ?: ''; keyAlias 'studio'; keyPassword System.getenv('KLIC_HESLO') ?: '' } }
+    buildTypes { release { signingConfig signingConfigs.osobni; minifyEnabled false } }
+    buildFeatures { prefab true }
+    externalNativeBuild { cmake { path 'src/main/cpp/CMakeLists.txt'; version '3.22.1' } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { checkReleaseBuilds false }
+}
+dependencies { implementation 'com.google.oboe:oboe:1.9.3' }
