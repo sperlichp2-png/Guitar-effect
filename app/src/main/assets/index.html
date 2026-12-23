@@ -1,1 +1,16 @@
-<!DOCTYPE html><title>x</title>
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Aparátové studio</title><link rel="stylesheet" href="styl.css"></head><body>
+<header><button id="pwr"><i class="led"></i><span>Zapnout</span></button><div id="mt" aria-label="Vstup a výstup"><div class="bar"><i id="mi"></i></div><div class="bar"><i id="mo"></i></div></div><div id="stat"></div></header>
+<main>
+<section class="pg on" id="p-rig"><div class="row" style="margin:0 0 8px"><select id="src" aria-label="Zdroj zvuku" style="flex:1"></select><button class="btn" id="stg" style="flex:0 0 auto;min-height:44px">Pódium</button></div>
+ <div id="hd"><button id="prv" aria-label="Předchozí zvuk">‹</button><button id="nm"><b class="cn"></b><span></span></button><button id="nxt" aria-label="Další zvuk">›</button></div>
+ <div class="bar2"><button data-sc="0">A</button><button data-sc="1">B</button><button data-sc="2">C</button><button data-sc="3">D</button><button class="ic" id="und" aria-label="Zpět">↶</button><button class="ic" id="red" aria-label="Znovu">↷</button><button id="sav">Uložit</button></div>
+ <div id="bd"><svg class="cb"></svg><div id="gr"></div></div><div id="ed"></div></section>
+<section class="pg" id="p-snd"></section><section class="pg" id="p-lib"></section><section class="pg" id="p-too"></section><section class="pg" id="p-set"></section>
+</main>
+<nav><button data-p="rig" class="on">Aparát</button><button data-p="snd">Zvuky</button><button data-p="lib">Výbava</button><button data-p="too">Nástroje</button><button data-p="set">Nastavení</button></nav>
+<div id="toast" role="status"></div>
+<div class="sh" id="pal"><div><b class="cn">Přidat do řetězce</b><button class="btn" style="flex:none" data-cl>Zavřít</button></div><div class="bd"></div></div>
+<div class="sh" id="stage"><div><b class="cn" id="s-t"></b><button class="btn" style="flex:none" data-cl>Zavřít</button></div><div class="nm cn"></div><div class="g"></div></div>
+<div id="dlg"><div><p style="color:var(--ink)"></p><input type="text" maxlength="60"><div class="row" style="margin-bottom:0"><button class="btn" id="dn">Zrušit</button><button class="btn pri" id="dy">Uložit</button></div></div></div>
+<script src="fx.js"></script><script src="presets.js"></script><script src="app.js"></script></body></html>

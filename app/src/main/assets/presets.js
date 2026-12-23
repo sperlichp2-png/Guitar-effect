@@ -1,6 +1,7 @@
 'use strict';
 // Tovární zvuky. Názvy kytaristů a kapel říkají, čím se zvuk inspiroval; nejde o jejich produkty.
 if(typeof require!=='undefined')Object.assign(globalThis,require('./fx.js'));
+const {F,applyTuning}=(()=>{
 const V30='v30-i5',FEN='eminence',VOX='univerzal-b',GRB='celestion',MES='mesa';
 const gt=(t=-56)=>blk('gate',{thr:t}),am=(a,o)=>blk('amp',o,a),cb=(a,o,b='')=>blk('cab',o,a,b),dv=(v,g,t,l,on=1)=>blk('drv',{voice:v,gain:g,tone:t,lev:l},'','',on),cp=(a,o,on=1)=>blk('cap',o,a,'',on),
  dl=(time,mix,o={},on=1)=>blk('dly',{time,mix,...o},'','',on),rv=(type,mix,o={},on=1)=>blk('rev',{type,mix,...o},'','',on);
@@ -99,4 +100,5 @@ P('e-sekane',G,'Sekané akordy','Tremolo s ostrou hranou v tempu.','power',[gt(-
 P('e-synth',G,'Syntezátor','Oktávový fuzz a filtr.','solo',[gt(-50),dv(10,.8,.6,.5),blk('wah',{mode:1,pos:.3,sens:.7,q:.7}),am('fender-twin-normal'),cb(FEN),dl(400,.3,{mode:3}),rv(2,.2)],'');
 // Korekce barvy a hlasitosti změřené v tools/ladeni.py
 function applyTuning(L){for(const p of F){const t=L[p.id];if(!t)continue;p.lev=t.l||0;if(t.e)for(const b of p.r)if(b.t==='amp'||b.t==='dual')t.e.forEach((d,i)=>b.v[1+i]=Math.min(.95,Math.max(.05,b.v[1+i]+d)))}}
+return{F,applyTuning}})();
 if(typeof module!=='undefined'){try{applyTuning(JSON.parse(require('fs').readFileSync(__dirname+'/urovne.json')))}catch(e){}module.exports={F,rigText}}

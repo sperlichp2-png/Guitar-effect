@@ -1,1 +1,28 @@
-# Guitar-effect
+# Aparátové studio
+Kytarové studio do Androidu: kytara → USB zvuková karta → telefon → sluchátka nebo kombo.
+
+- **237 skutečných aparátů a krabiček** jako neuronové modely (NAM A1 i A2, Proteus), další jdou stáhnout z TONE3000 nebo načíst ze souboru
+- **Řetězec až 20 bloků** v libovolném pořadí, i dva aparáty zároveň, 4 scény v každém zvuku
+- **Přes 80 hotových zvuků** (kytaristé, styly, nálady), vlastní se ukládají, zálohují a sdílejí
+- **Nástroje:** ladička, looper, bicí, hraní se skladbou se zpomalením, nahrávání, dorovnání barvy podle nahrávky
+- **Pedály:** USB a Bluetooth MIDI, pedály na otáčení stránek, expresní pedál
+
+APK najdeš v **Releases**. Sestaví ho GitHub Actions po každé změně větve `main`.
+
+## Kde co je
+- `app/src/main/cpp/` – zvuk: `fx.h` bloky, `engine.h` řetězec, `tools.h` looper, bicí a skladba, `native.cpp` napojení na Android
+- `app/src/main/assets/` – ovládání, presety, modely, reproboxy, ukázky
+- `tools/` – příprava modelů (`pack.py`), beden (`bedny.py`), ukázek (`ukazky.py`) a ladění presetů (`ladeni.py`)
+- `test/` – testy zvukového jádra: `tools/knihovny.sh && test/build.sh test/unit.cpp /tmp/unit && /tmp/unit`
+
+## Podpis APK
+Bez vlastního klíče se každé sestavení podepíše jednorázovým klíčem a před instalací nové verze je nutné starou odinstalovat. Trvalý klíč se vkládá do tajných nastavení repozitáře jako `KLIC_BASE64` a `KLIC_HESLO` (alias `studio`).
+
+## Licence a zdroje
+Kód je pod GPL v3 (soubor LICENSE).
+- Modely: [NAM_models](https://github.com/pelennor2170/NAM_models) (GPL v3; Tim R, Phillipe P, Helga B, George B, Tudor N, Mikhail K, Jason Z, Keith B, Sascha S, Peter N, Roman A, Tom C, Luis R), [ToneLibrary](https://github.com/GuitarML/ToneLibrary) (GPL v3), [nam-wasm](https://github.com/tone-3000/nam-wasm) (MIT)
+- Reproboxy: TONE3000 (MIT); Adventure Kid Research & Technology, Kristoffer Ekstrand ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), zkráceno); deer ink studios přes [aidadsp-lv2](https://github.com/AidaDSP/aidadsp-lv2); `v30-jasny` odvozen z NAM_models
+- Ukázky kytary: nam-wasm (MIT; mimo jiné @pippress a @2dor), [GuitarLSTM](https://github.com/GuitarML/GuitarLSTM) (GPL v3), zkráceno
+- Knihovny: [NeuralAmpModelerCore](https://github.com/sdatkinson/NeuralAmpModelerCore) (MIT), Eigen (MPL 2.0), nlohmann/json (MIT), [Oboe](https://github.com/google/oboe) (Apache 2.0)
+
+Názvy kytaristů, kapel a značek patří jejich majitelům a jen popisují, čím se zvuk inspiroval.

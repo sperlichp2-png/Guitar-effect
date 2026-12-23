@@ -11,7 +11,7 @@ struct Rig { std::vector<std::shared_ptr<Fx>> c; float level = 1; };
 class Engine {
 public:
     std::atomic<float> g[NG]; Looper loop; Drums drums; Track track; Fifo wet, dry; std::atomic<bool> rec{false}, recTools{true}; Bands meas; std::atomic<bool> measOn{false};
-    std::atomic<float> inPeak{0}, outPeak{0}, cpu{0}, cpuMax{0}; float tunerBuf[8192] = {0}; std::atomic<int> tunerPos{0};
+    std::atomic<float> inMax{0}, inPeak{0}, outPeak{0}, cpu{0}, cpuMax{0}; float tunerBuf[8192] = {0}; std::atomic<int> tunerPos{0};
     Engine() { const float d[NG] = {0, -6, 0, 1, 0, 440}; for (int i = 0; i < NG; i++) g[i] = d[i]; inHp.hp(30, .7, SR); cur = new Rig(); }
     ~Engine() { delete cur; delete pend.exchange(nullptr); delete trash.exchange(nullptr); }
 
@@ -56,7 +56,7 @@ public:
             for (int i = 0; i < m; i++) { if (rc && rt) { wet.push(limit(l[i])); wet.push(limit(r[i])); } l[i] = limit(l[i] * go); r[i] = limit(r[i] * go); op = std::max(op, std::max(std::fabs(l[i]), std::fabs(r[i]))); }
         }
         if (bad) { bad = false; broken++; }
-        inPeak = std::max(ip, inPeak.load() * .92f); outPeak = std::max(op, outPeak.load() * .92f);
+        inMax = std::max(ip, inMax.load()); inPeak = std::max(ip, inPeak.load() * .92f); outPeak = std::max(op, outPeak.load() * .92f);
         float u = (float) (std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count() * SR / std::max(1, n)); cpu = cpu.load() * .98f + u * .02f; cpuMax = std::max(u, cpuMax.load() * .9995f);
     }
     std::atomic<int> broken{0};
