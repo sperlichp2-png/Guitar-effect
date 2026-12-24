@@ -31,10 +31,35 @@ for _ in range(n-1): g.click('#plan .btn')
 assert J('pg')=='too' and J('tl')=='bck' and J('plan')is None;assert not g.is_visible('#les')
 # odkazy
 J("skV=[];LOG=[];lesson('power')");g.locator('#les summary',has_text='Videa').click();g.locator('#les .vi').first.click();assert J("LOG.filter(x=>x[0]==='link')[0][1]")=='https://www.youtube.com/watch?v=ZBYoI7e3v5Y';sh('s7');J('skLeave()')
-# podkresy
-J("LOG=[];tl='bck';page('too')");sh('p1');g.locator('#p-too .pad').click();g.wait_for_timeout(120);assert J("tr.play")==1 and J("LOG.filter(x=>x[0]==='track').pop()[1]")==1;a=J("LOG.filter(x=>x[0]==='band').pop()[1]")
-g.locator('#p-too .tp').first.locator('.btn').nth(1).click();g.wait_for_timeout(700);assert 'F moll' in g.inner_text('#p-too .tp >> nth=0') and J("LOG.filter(x=>x[0]==='band').pop()[1]")!=a;J("ST.tr=1;ST.tp=ST.tt*.3");g.wait_for_timeout(200);assert g.locator('#pkg .on').count()==1;sh('p2');g.evaluate("document.querySelector('main').scrollTop=520");sh('p3')
-g.fill('#p-too input[type=search]','Nothing Else Matters');g.locator('#p-too >> text=Hledat na YouTube').click();assert 'Nothing%20Else%20Matters' in J("LOG.filter(x=>x[0]==='link').pop()[1]")
-for q in J('PODK.map(p=>p.id)'): J("i=>{pk.id=i;tools()}",q);assert J("document.documentElement.scrollWidth<=innerWidth"),q
+# podkresy: katalog sól
+def yt(o): J("o=>onNative('yt',JSON.stringify(o))",o)
+def last(k): return J("k=>LOG.filter(x=>x[0]===k).pop()",k)
+J("pb={v:'sola',f:{},c:'bal',sc:'pent',vol:100,k:{},my:[]};LOG=[];tl='bck';page('too')");sh('p1');n=J('SOLA.length');assert g.locator('#p-too .vr').count()==n
+for q,c in (('metallica',5),('acdc',3),('bb king',1),("don't stop",1),('stairway',1),('zzzz',0)): g.fill('#p-too input[type=search]',q);assert g.locator('#p-too .vr').count()==c,q
+g.fill('#p-too input[type=search]','Eruption');sh('p1b');g.locator('#p-too >> text=Hledat „Eruption“').click();assert 'Eruption%20guitar%20backing' in last('link')[1]
+g.fill('#p-too input[type=search]','');g.locator('#p-too .chips button',has_text='Blues').first.click();assert g.locator('#p-too .vr').count()==J("SOLA.filter(s=>s[4]==='blu').length");J("pb.f={};tools()")
+# přehrávač: otevření, stav, smyčka, rychlost, stupnice, verze
+g.locator('#p-too .vr',has_text='Nothing Else Matters').click();assert g.is_visible('#yt') and J('ytO')==1;L=last('ytOpen');assert L[1]=='VfV7O0AYQvE' and abs(L[4]/L[5]-16/9)<.02 and L[6]==J('innerWidth'),L;assert last('source')[1]==0
+sh('y1');yt({'ok':1,'n':'x'});yt({'t':10.5,'d':46,'s':1});assert g.inner_text('#ytp')=='Pauza';g.click('#yta');yt({'t':21,'d':46,'s':1});g.click('#ytb');assert last('ytDo')[1:]==['loop',10.5,21];g.locator('#yt .tg button',has_text='75').click();assert last('ytDo')[1:]==['rate',.75,0];g.click('#ytp');assert last('ytDo')[1]=='pause';sh('y2')
+assert 'E moll pentatonika' in g.inner_text('#yt .bd');g.locator('#yt .tg button',has_text='Celá stupnice').click();assert g.locator('#yt .nk circle').count()==17;g.locator('#yt .tp .btn').first.click();assert 'E♭ moll' in g.inner_text('#yt .tp') and 'původně E moll' in g.inner_text('#yt .tp');g.locator('#yt .tp .btn').nth(1).click();g.evaluate("document.querySelector('#yt .bd').scrollTop=430");sh('y3')
+g.locator('#yt .chips button').nth(2).click();assert last('ytOpen')[1]=='ou32yaVxc64';J("onNative('back','')");assert not g.is_visible('#yt') and J('ytO')==0 and last('ytClose') and last('source')[1]==1
+# chyby: zakázané vložení, bez internetu, vlastní kapela ve stejné tónině
+J("LOG=[]");g.locator('#p-too .vr',has_text='Stairway').click();assert not last('ytOpen') and 'jen v aplikaci YouTube' in g.inner_text('#ytv');sh('y4');g.locator('#ytv .btn').click();assert last('link')[1].endswith('2scGAlF_fQE');J('ytLeave()')
+g.locator('#p-too .vr',has_text='Time').first.click();yt({'e':150});assert 'jen v aplikaci' in g.inner_text('#ytv');J('ytLeave()');g.locator('#p-too .vr',has_text='Paranoid').click();yt({'e':'net'});assert 'internet' in g.inner_text('#ytv') and g.locator('#ytv .btn').count()==2;g.locator('#ytv .btn').first.click();assert last('ytOpen')[1]=='sgo1ptlYcx8';J("onNative('yt','<x>');onNative('yt','5')");J('ytLeave()')
+J("LOG=[]");g.locator('#p-too .vr',has_text='Californication').click();g.locator('#yt >> text=Hrát s kapelou v appce').click();g.wait_for_timeout(150);assert J("pb.v")=='kap' and J("tr.play")==1 and 'A dur' in g.inner_text('#p-too .tp >> nth=0'),g.inner_text('#p-too .tp >> nth=0')
+# kapela v appce
+J("pk.id='metbal';pk.s={};pb.c='bal';tr.play=0;LOG=[];tools()");sh('p2');g.locator('#p-too .pad').click();g.wait_for_timeout(120);assert J("tr.play")==1 and last('track')[1]==1;a=last('band')[1]
+g.locator('#p-too .tp').first.locator('.btn').nth(1).click();g.wait_for_timeout(700);assert 'F moll' in g.inner_text('#p-too .tp >> nth=0') and last('band')[1]!=a;J("ST.tr=1;ST.tp=ST.tt*.3");g.wait_for_timeout(200);assert g.locator('#pkg .on').count()==1;g.evaluate("document.querySelector('main').scrollTop=520");sh('p3')
+for q in J('PODK.map(p=>[p.id,p.c])'):
+    for z in ('pent','blues','cela'): J("q=>{pk.id=q[0];pb.c=q[1];pb.sc=q[2];tools()}",[*q,z]);assert J("document.documentElement.scrollWidth<=innerWidth"),q;assert J("[...document.querySelectorAll('#p-too .nk circle')].every(c=>+c.getAttribute('cx')>20&&+c.getAttribute('cx')<skW())"),(q,z)
+J("pb.sc='pent';tr.play=0;trk()")
+# každé sólo se vykreslí a vejde na šířku
+for i in range(n): J("i=>{ytOpen(PB.sola[i])}",i);assert J("(b=>b.scrollWidth<=b.clientWidth+1)(document.querySelector('#yt .bd'))"),i
+J("ytLeave()")
+# moje: odkaz, sdílení z YouTube, název z přehrávače, odebrání
+g.locator('#p-too .sg2 button').nth(3).click();sh('p5');g.fill('#p-too input[type=text]','nesmysl');g.locator('#p-too >> text=Přidat').last.click();assert 'není odkaz' in g.inner_text('#toast') and J('pb.my.length')==0
+J("onNative('share','Super jam https://youtu.be/btAvJJT9kys?si=abc')");assert last('ytOpen')[1]=='btAvJJT9kys' and g.is_visible('#yt');yt({'ok':1,'n':'Můj <b>jam</b>'});assert g.inner_text('#yt .hd b')=='Můj <b>jam</b>';g.locator('#yt .tp .btn').nth(1).click();assert 'E moll' in g.inner_text('#yt .tp');g.locator('#yt .tg button',has_text='Dur').click();assert 'E dur pentatonika' in g.inner_text('#yt .bd');sh('y5');J("onNative('back','')");assert 'E dur' in g.inner_text('#p-too .vr em');sh('p6')
+g.locator('#p-too .vr').click();g.locator('#yt >> text=Odebrat z mých').click();assert J('pb.my.length')==0;g.click('#toast button');assert J('pb.my.length')==1;J("pb.my=[];pb.k={};pb.v='sola';pbSave()")
+assert J("['https://www.youtube.com/watch?v=VfV7O0AYQvE&t=3','https://m.youtube.com/watch?app=x&v=VfV7O0AYQvE','https://youtube.com/shorts/VfV7O0AYQvE?x','https://youtube.com/live/VfV7O0AYQvE'].every(u=>ytFind(u)==='VfV7O0AYQvE')&&!ytFind('https://example.com/')")
 J("tl='trk';tools()");assert not g.is_visible('#tkp');J("onNative('track','Skladba.mp3')");g.locator('#p-too .tp .btn').nth(1).click();assert J("LOG.filter(x=>x[0]==='transpose').pop()[1]")==1 and 'půltón výš' in g.inner_text('#p-too .tp');g.evaluate("document.querySelector('main').scrollTop=400");sh('p4')
 J("tr={n:'',play:0,sp:1,v:.7,a:-1,b:-1};ST.tr=0;ST.sm=0;src='auto';page('rig')")

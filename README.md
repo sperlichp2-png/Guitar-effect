@@ -6,7 +6,7 @@ Kytarové studio do Androidu: kytara → USB zvuková karta → telefon → sluc
 - **Přes 80 hotových zvuků** (kytaristé, styly, nálady), vlastní se ukládají, zálohují a sdílejí
 - **Nástroje:** ladička, looper, bicí, hraní se skladbou se zpomalením, nahrávání, dorovnání barvy podle nahrávky
 - **Kytarová škola:** lekce s tabulaturami, které appka zahraje nahranou kytarou a u kterých poslouchá, teorie, odkazy na videa, trenéři a denní plán
-- **Podkresy:** vlastní doprovody s bicími, basou a kytarou, tónina a tempo se dají měnit; transponovat jde i skladba ze souboru
+- **Podkresy:** katalog videí na YouTube ke známým sólům a na improvizaci (hrají v oficiálním vloženém přehrávači, nic se nestahuje), 43 vlastních doprovodů s bicími, basou a kytarou, tónina a tempo se dají měnit; transponovat jde i skladba ze souboru
 - **Pedály:** USB a Bluetooth MIDI, pedály na otáčení stránek, expresní pedál
 
 APK najdeš v **Releases**. Sestaví ho GitHub Actions po každé změně větve `main`.
@@ -16,7 +16,7 @@ APK najdeš v **Releases**. Sestaví ho GitHub Actions po každé změně větve
 - `app/src/main/assets/` – ovládání, presety, modely, reproboxy, ukázky
 - `tools/` – příprava modelů (`pack.py`), beden (`bedny.py`), ukázek (`ukazky.py`) a ladění presetů (`ladeni.py`)
 - `app/src/main/assets/g/` – textury a součástky, kreslí je `tools/grafika.py`; ikona je z `tools/ikona.html`
-- `app/src/main/assets/skola.js` lekce a zápis tabulatur, `podkresy.js` doprovody, `skola-ui.js` obrazovky; nahrávky připravuje `tools/skola_kytara.py`, kontroluje `node test/skola.js`, `node test/podkresy.js` a `test/skola.cpp`
+- `app/src/main/assets/skola.js` lekce a zápis tabulatur, `podkresy.js` doprovody, `podklady.js` katalog videí, `prehravac.js` a `yt.html` přehrávač (nativní část `Video.java`), `skola-ui.js` obrazovky; odkazy na videa kontroluje `node test/videa.js` (větev `videa`); nahrávky připravuje `tools/skola_kytara.py`, kontroluje `node test/skola.js`, `node test/podkresy.js` a `test/skola.cpp`
 - `test/` – testy zvukového jádra: `tools/knihovny.sh && test/build.sh test/unit.cpp /tmp/unit && /tmp/unit`, celé ovládání v prohlížeči: `python3 test/ui.py`
 
 ## Podpis APK

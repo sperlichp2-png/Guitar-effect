@@ -1,7 +1,7 @@
-- **Kytarová škola** v dolním menu: 59 lekcí od držení trsátka po styl Slashe a Zakka Wylda, 90 cvičení s tabulaturou.
-- Cvičení ti zahraje nahraná skutečná kytara přes tvůj aparát. S připojenou kytarou appka změří přesnost a pozná správné tóny.
-- Teorie srozumitelně, s příklady na poslech, a odkazy na videa učitelů.
-- Trenéři: výměna akordů, dotahování, hmatník a kontrola strun akordu. Dnešní cvičení ti sestaví plán na 15 nebo 30 minut.
-- **Podkresy** v Nástrojích: 12 doprovodů s bicími, basou a kytarou, tónina i tempo podle tebe. Appka ukáže, jakou stupnici hrát.
-- **Skladbu** z telefonu můžeš transponovat bez změny tempa.
-- Bicí jsou teď ze skutečné nahrané soupravy.
+- **Podkresy ke slavným sólům:** 53 písniček od Metallicy, Guns N’ Roses, Queen, Pink Floyd, AC/DC a dalších. Videa z YouTube hrají přímo v appce a ty přes ně slyšíš svoji kytaru.
+- **Volné hraní:** 42 méně známých podkresů na improvizaci podle nálady a tóniny.
+- V přehrávači opakuješ úsek dokola, zpomalíš na 50 nebo 75 %, vidíš stupnici na hmatníku a jedním klepnutím nastavíš zvuk kytaristy.
+- **Kapela v appce** umí 43 stylů místo 12, od doomu po bossa novu. Hraje bez internetu a v libovolné tónině.
+- Hmatník ukáže pentatoniku, blues, celou stupnici i mody.
+- **Vlastní videa:** v YouTube dej Sdílet a vyber Aparátové studio.
+- Ve škole jsou pryč dva odkazy na videa, která už na YouTube nejsou.

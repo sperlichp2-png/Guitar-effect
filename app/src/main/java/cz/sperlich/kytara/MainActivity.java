@@ -64,7 +64,9 @@ public class MainActivity extends Activity {
     private SharedPreferences prefs;
     private Midi midi;
     private Updater upd;
+    private Video video;
     private String fileKind = "nam", saveText = "";
+    private volatile String shared = "";
     private volatile boolean typing, background, running, schoolReady;
     private final Map<String, Float> trims = new HashMap<>();
     /** Jedno vlákno pro řetězec: pořadí změn musí zůstat zachované. */
@@ -98,6 +100,11 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(new Bridge(), "A");
         root.addView(web);
         setContentView(root);
+        video = new Video(this, root, new Video.Out() {
+            @Override public void ev(String j) { say("yt", j); }
+            @Override public void open(Uri u) { try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (RuntimeException ignored) { } }
+        });
+        if (b == null) shared = sharedText(getIntent());
         web.loadUrl("file:///android_asset/index.html");
         am.registerAudioDeviceCallback(devCb, null);
         midi = new Midi(this, new Midi.Out() {
@@ -105,9 +112,12 @@ public class MainActivity extends Activity {
             @Override public void state(String t) { say("midiState", t); }
         });
     }
-    @Override protected void onStart() { super.onStart(); js("window.onNative&&onNative('resume','')"); }
-    @Override protected void onStop() { if (!background) Native.stop(); super.onStop(); }
-    @Override protected void onDestroy() { Native.stop(); stopService(new Intent(this, AudioService.class)); am.unregisterAudioDeviceCallback(devCb); midi.closeAll(); web.destroy(); super.onDestroy(); }
+    /** Odkaz poslaný z YouTube přes Sdílet. */
+    private static String sharedText(Intent i) { String t = i != null && Intent.ACTION_SEND.equals(i.getAction()) ? i.getStringExtra(Intent.EXTRA_TEXT) : null; return t == null ? "" : t.length() > 2000 ? t.substring(0, 2000) : t; }
+    @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); String t = sharedText(i); if (!t.isEmpty()) say("share", t); }
+    @Override protected void onStart() { super.onStart(); video.resume(); js("window.onNative&&onNative('resume','')"); }
+    @Override protected void onStop() { video.pause(); if (!background) Native.stop(); super.onStop(); }
+    @Override protected void onDestroy() { video.close(); Native.stop(); stopService(new Intent(this, AudioService.class)); am.unregisterAudioDeviceCallback(devCb); midi.closeAll(); web.destroy(); super.onDestroy(); }
     @Override public void onBackPressed() { if (auth != null) { closeAuth(); say("oauth", ""); } else say("back", ""); }
 
     /** Bluetooth nožní pedály pro otáčení stránek se hlásí jako klávesnice. */
@@ -227,7 +237,7 @@ public class MainActivity extends Activity {
         auth.requestFocus();
     }
     private void closeAuth() { if (auth != null) { root.removeView(auth); auth.destroy(); auth = null; } }
-    private static final java.util.Set<String> LINKS = new java.util.HashSet<>(java.util.Arrays.asList("www.youtube.com", "www.justinguitar.com", "troygrady.com", "tomovhxtv.vhx.tv", "martymusic.com", "guitarworld.com", "truefire.com", "onlinekurzyzdarma.cz", "www.frontiersin.org"));
+    private static final java.util.Set<String> LINKS = new java.util.HashSet<>(java.util.Arrays.asList("www.youtube.com", "www.justinguitar.com", "troygrady.com", "tomovhxtv.vhx.tv", "martymusic.com", "guitarworld.com", "truefire.com", "onlinekurzyzdarma.cz", "www.frontiersin.org", "pixabay.com"));
     private static boolean allowed(String u) {
         Uri x = Uri.parse(u); String h = x.getHost();
         return "https".equals(x.getScheme()) && h != null && (h.equals("tone3000.com") || h.endsWith(".tone3000.com") || h.equals("raw.githubusercontent.com"));
@@ -278,6 +288,12 @@ public class MainActivity extends Activity {
         /** Podkres: spočítá kapelu, dá ji do přehrávače skladeb a ohlásí „band“. */
         @JavascriptInterface public void band(final String text) { rigs.execute(new Runnable() { @Override public void run() { schoolLoad(); say("band", Native.band(text) ? "ok" : ""); } }); }
         @JavascriptInterface public void transpose(float s) { Native.transpose(s); }
+        /** Video nad stránkou: poloha je v bodech stránky široké „vw“. */
+        @JavascriptInterface public void ytOpen(final String id, final float x, final float y, final float w, final float h, final float vw) { runOnUiThread(new Runnable() { @Override public void run() { float k = web.getWidth() / Math.max(1, vw); video.open(id, Math.round(x * k), Math.round(y * k), Math.round(w * k), Math.round(h * k)); } }); }
+        @JavascriptInterface public void ytMove(final float x, final float y, final float w, final float h, final float vw) { runOnUiThread(new Runnable() { @Override public void run() { float k = web.getWidth() / Math.max(1, vw); video.move(Math.round(x * k), Math.round(y * k), Math.round(w * k), Math.round(h * k)); } }); }
+        @JavascriptInterface public void ytDo(final String c, final double x, final double y) { runOnUiThread(new Runnable() { @Override public void run() { video.go(c, x, y); } }); }
+        @JavascriptInterface public void ytClose() { runOnUiThread(new Runnable() { @Override public void run() { video.close(); } }); }
+        @JavascriptInterface public String shared() { String t = shared; shared = ""; return t; }
         /** Otevře stránku učitele nebo video v prohlížeči či YouTube. */
         @JavascriptInterface public void link(String u) {
             Uri x = Uri.parse(u); if (!"https".equals(x.getScheme()) || x.getHost() == null || !LINKS.contains(x.getHost())) return;

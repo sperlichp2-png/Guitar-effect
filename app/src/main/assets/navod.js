@@ -77,12 +77,19 @@ const NAVOD=[
  '**Vrstva zpět** odebere poslední vrstvu, **Smazat** všechno. Smyčka si pamatuje zvuk, se kterým jsi ji nahrál, takže na sólo můžeš přepnout jiný.',['>','Otevřít looper','too-loop']]],
 ['drum','Bicí a metronom','Deset rytmů',[
  'Vyber rytmus, nastav tempo a dej **Spustit**. Tempo jde i naťukat prstem. Bicí hrají dál, i když se vrátíš k aparátu.',['>','Otevřít bicí','too-drum']]],
-['bck','Podkresy','Kapela, se kterou hraješ sóla',[
- 'Bicí, basa a doprovodná kytara hrají dokola v náladě známých sól.',
- ['-','**Tónina** posune celou kapelu až o šest půltónů. Rozsah i akordy se přepíšou s ní.','**Tempo** měníš v rozumném rozmezí pro daný styl.','**Čím hrát sólo** ukáže stupnici a místo na hmatníku přesně pro zvolenou tóninu.','V části **Kapela** vypneš nástroj, který chceš hrát sám.'],
- ['!','Ladíš o půltón níž jako Slash? Stáhni tóninu o jeden půltón a hraj stejné hmaty.'],
- ['h','Opravdová písnička'],
- 'Podkres ke konkrétní písničce najdeš přes hledání na YouTube dole na stránce. Aby appka hrála dál, i když je vepředu YouTube, zapni v Nastavení **Hrát se zhasnutým displejem**. Když máš písničku jako soubor, otevři ji ve **Skladbě**, tam jde zpomalit i transponovat.']],
+['bck','Podkresy','Doprovod k sólům a kapela v appce',[
+ 'V **Nástrojích** na kartě **Podkresy** najdeš čtyři části.',
+ ['-','**Sóla** jsou podkresy ke známým sólům: Metallica, Guns N’ Roses, Queen, Pink Floyd, AC/DC a další.','**Volné hraní** jsou méně známé podkresy na improvizaci, roztříděné podle nálady a tóniny.','**Kapela** hraje přímo v appce, bez internetu a v libovolné tónině.','**Moje** jsou videa, která si přidáš sám.'],
+ ['h','Přehrávač'],
+ 'Sóla a volné hraní jsou videa z YouTube, potřebují internet. Hrají přímo v appce a ty přes ně slyšíš svoji kytaru.',
+ ['1','Vyber písničku. Když má víc verzí, přepneš je pod videem.','Dej **Nastavit zvuk**, appka vybere zvuk podle kytaristy.','Těžké místo zavři do smyčky: **Smyčka od** a **Smyčka do**.','Zpomal na 50 nebo 75 % a tempo vrať, až to půjde čistě.'],
+ ['!','Tóny nesedí o půltón? Kapely jako Guns N’ Roses často ladí níž. Posuň **Tóninu** pod videem o jeden půltón dolů a hmatník se přepíše.'],
+ ['h','Přidání vlastního videa'],
+ 'V aplikaci YouTube dej u videa **Sdílet** a vyber **Aparátové studio**. Video se uloží do části **Moje**. Tóninu si k němu nastavíš jednou a appka si ji pamatuje.',
+ ['h','Transpozice'],
+ 'Video transponovat nejde. Kapelu v appce ano, až o šest půltónů, a soubor z telefonu také, ve **Skladbě**. Tlačítko **Hrát s kapelou v appce** převezme tóninu z videa.',
+ ['h','Čím hrát sólo'],
+ 'Hmatník ukáže pentatoniku, bluesovou nebo celou stupnici přesně pro zvolenou tóninu. V kapele ve skupině **Mody** se naučíš i dórskou, frygickou, lydickou a mixolydickou.',['>','Otevřít podkresy','too-bck']]],
 ['trk','Hraní se skladbou','Zpomalení a smyčka úseku',[
  ['1','**Vybrat skladbu** otevře soubory v telefonu. Musí to být soubor, ze Spotify ani YouTube hrát nejde.','Najdi místo, které chceš cvičit, a dej **Smyčka od**. Na jeho konci dej **Smyčka do**.','Stáhni **Rychlost**. Výška tónů zůstane stejná.','**Transpozicí** posuneš skladbu do jiné tóniny, tempo zůstane.'],['>','Otevřít skladbu','too-trk']]],
 ['rec','Nahrávání','Do souboru WAV',[

@@ -1,6 +1,6 @@
 'use strict';
 // Podkresy na YouTube: odkazy na veřejná videa, nic z nich se do appky nekopíruje. Tónina a zvuk jsou doporučení appky.
-// [interpret, skladba, tónina (0 = C), moll, styl, zvuk, podobná kapela v appce, tip, [[popis, id, délka]…]]; tónina null = neurčená
+// [interpret, skladba, tónina (0 = C), moll, styl, zvuk, podobná kapela v appce, tip, [[popis, id, délka, 1 = jen v YouTube]…]]; tónina null = neurčená
 const SOLA=[
 ['Metallica','Nothing Else Matters',4,1,'bal','hammett','metbal','Málo tónů a dlouhé dotahy. Všechno sedí v E moll.',[['Jen sólo','VfV7O0AYQvE','0:46'],['Sólo s tabulaturou','Na75q7xscgc'],['Čtyři minuty na improvizaci','ou32yaVxc64']]],
 ['Metallica','Fade to Black',11,1,'bal','hammett','osud','Závěrečné sólo. Začni pomalu a rychlost si nech na konec.',[['Jen sólo','kN8pQb2nIwo'],['Celá skladba','vjH1X1P_3uw']]],
@@ -13,7 +13,7 @@ const SOLA=[
 ['Guns N’ Roses','Knockin’ on Heaven’s Door',7,0,'bal','slash-solo','jih','G dur pentatonika, hodně vzduchu.',[['Obě sóla','fadY4p25sYs','1:11']]],
 ['Ozzy Osbourne','Mr. Crowley',2,1,'met','zakk-solo','kruh','Sólo sleduje akordy. Zkus zahrát jen jejich tóny.',[['Celá bez kytary','nTAVjiDPtLw'],['Celá skladba','iqgQ5fWH1x4']]],
 ['Ozzy Osbourne','Crazy Train',6,1,'met','zakk-solo','metal','F♯ moll, první poloha na druhém pražci.',[['Jen sólo','cJ83In7Dbyk','0:44'],['Celá bez kytary','-lXTVGeO-Cc']]],
-['Ozzy Osbourne','Mama, I’m Coming Home',4,0,'bal','zakk-solo','kral','Zakk ve zpěvné náladě. Kapela ladí o půltón níž.',[['Jen sólo','w9zgpnj6w6g']]],
+['Ozzy Osbourne','Mama, I’m Coming Home',null,0,'bal','zakk-solo','dur','Zakk ve zpěvné náladě. Domácí tón najdi podle basy.',[['Jen sólo','w9zgpnj6w6g']]],
 ['Ozzy Osbourne','No More Tears',null,1,'met','zakk-solo','doom','Podladěná kytara. Domácí tón najdi podle basy.',[['Celá se zpěvem','SJZJWNC8S5I']]],
 ['Queen','Bohemian Rhapsody',3,0,'bal','may','kral','E♭ dur. Stejné hmaty jako C moll na osmém pražci.',[['Jen sólo','ax4c9_w64rY','0:46'],['Sólo s tabulaturou','8C33o0pFnPk']]],
 ['Queen','Killer Queen',3,0,'hard','may','kral','Tři hlasy naráz. Zkus zvuk Brian May – kytarový sbor.',[['Jen sólo','BcG4ITset2o','0:47']]],
@@ -29,7 +29,7 @@ const SOLA=[
 ['AC/DC','Highway to Hell',9,1,'hard','angus','hard','Míchej mollovou a durovou pentatoniku v A.',[['Jen sólo','omjvMe9Iksg','1:06']]],
 ['AC/DC','You Shook Me All Night Long',7,0,'hard','angus','stadion','G dur pentatonika. Učebnice stavby sóla.',[['Jen sólo','rv36GcCVMcY','0:54']]],
 ['Eagles','Hotel California',11,1,'bal','page-santana','kadence','Hraj rozložené akordy, ne jen stupnici.',[['Jen sólo','sdlttpABLx8'],['Sólová část','7BK2BtttqGw']]],
-['Led Zeppelin','Stairway to Heaven',9,1,'hard','page-santana','kadence','A moll pentatonika a občas tón F.',[['Celá, sólo od 5:52','2scGAlF_fQE']]],
+['Led Zeppelin','Stairway to Heaven',9,1,'hard','page-santana','kadence','A moll pentatonika a občas tón F.',[['Celá, sólo od 5:52','2scGAlF_fQE','',1]]],
 ['Dire Straits','Sultans of Swing',2,1,'blu','s-cisty','kadence','Čistý zvuk a prsty místo trsátka.',[['První sólo','vG8hjEgVE3s']]],
 ['Deep Purple','Smoke on the Water',7,1,'hard','s-hardrock','hard','G moll, v půlce se akordy posunou.',[['Jen sólo','OleMBno-EHw']]],
 ['Deep Purple','Burn',7,1,'met','s-hardrock','thrash','G moll, konec jde po akordech.',[['Jen sólo','VhAOb4_CRnk','1:13']]],
@@ -42,12 +42,12 @@ const SOLA=[
 ['B. B. King','The Thrill Is Gone',11,1,'blu','king','mollblues','H moll. Zahraj větu a pak mlč.',[['Studiový podkres','I-15DaGJ4EY'],['Jen bicí a basa','Fiee9WzPR68']]],
 ['Stevie Ray Vaughan','Texas Flood',6,1,'blu','srv','blues12','Pomalé blues ve F♯, protože SRV ladí o půltón níž.',[['Celá skladba','E9ny2mdqpdc']]],
 ['Jimi Hendrix','Little Wing',4,1,'blu','s-blues','prog','Míchej akordy a krátké ozdoby.',[['Běžné ladění','FlceO2EVHXo','3:49'],['Běžné ladění, druhá verze','W6U9h2S_R5k']]],
-['Jimi Hendrix','Voodoo Child',4,1,'hard','s-fuzz','hendrix','E moll pentatonika a kvákadlo.',[['Celá skladba','bx6UnELvBjY']]],
+['Jimi Hendrix','Voodoo Child',4,1,'hard','hendrix-vibe','hendrix','E moll pentatonika a kvákadlo.',[['Celá skladba','bx6UnELvBjY']]],
 ['Eric Clapton','Cocaine',4,1,'blu','s-blues','hard','E moll i dur pentatonika.',[['Celá skladba','t9bmfMvGx94']]],
 ['The Beatles','While My Guitar Gently Weeps',9,1,'bal','s-lead','hrbal','A moll, kytara má plakat.',[['Jen sólo','M-VsrWenMlI','0:57']]],
 ['The Beatles','Something',0,0,'bal','s-britpop','kral','C dur, každý tón na svém místě.',[['Jen sólo','PuX9cuBdiAo','0:51']]],
 ['The Beatles','Let It Be',0,0,'bal','s-rock','ctyri','C dur pentatonika na pátém pražci.',[['Jen sólo','grJH-_P1XKo','0:48']]],
-['Joe Satriani','Always with Me, Always with You',11,0,'bal','satriani','snenia','H dur, legato a zpěv.',[['Oficiální podkres','ouVqW1Eo9Dg'],['Celá skladba','xqkb89tWDVw']]],
+['Joe Satriani','Always with Me, Always with You',11,0,'bal','satriani','sneni','H dur, legato a zpěv.',[['Oficiální podkres','ouVqW1Eo9Dg'],['Celá skladba','xqkb89tWDVw']]],
 ['Steve Vai','For the Love of God',4,1,'met','satriani','osud','E moll. Páka, skluzy a trpělivost.',[['Celá skladba','d1p6PqleiHM']]],
 ['Red Hot Chili Peppers','Californication',6,1,'pun','frusciante','ctyri','Sólo je v F♯ moll, i když sloka je v A moll.',[['Jen sólo','r-OQz43I8RU','0:53']]],
 ['Nirvana','Smells Like Teen Spirit',5,1,'pun','s-grunge','grunge','F moll. Sólo kopíruje zpěv.',[['Jen sólo','VWfOgLAC5_I','0:46']]],
@@ -62,6 +62,6 @@ const EJ='Elevated Jam Tracks',JAMY=[
 ['Dreamy Ethereal Ballad',0,0,'bal','3l_KEk2b708','10:37',EJ],['Mellow Soulful Ballad',9,0,'bal','xeapvZ4PzNA','10:10',EJ],['Deep Soulful Ballad',7,1,'bal','T2nL5-v7HbQ','10:36',EJ],['Deep Dramatic Ballad',9,1,'bal','o0WwQQI2g-Y','11:52',EJ],['Deep Atmospheric Ballad',9,1,'bal','37zrqY0xqho','10:32',EJ],['Cinematic Rock Ballad',11,1,'bal','rAyuvEkNtAI','10:41',EJ],['Cinematic Rock Ballad',4,1,'bal','N2oLzPWn12o','',EJ],['Deep Passionate Ballad',4,1,'bal','F_G2S06WCvo','',EJ],['Haunting Rock Ballad',4,1,'bal','QRG-JYGbtj0','',EJ],['Dramatic Rock Ballad',4,1,'bal','BYwAuy48jyg','',EJ],['Lonely Nights',8,1,'bal','UYrerjr1uc8','8:58',EJ],
 ['Tasty Hard Rock',11,1,'hard','y3DTSp850DU','10:59',EJ],['Filthy Classic Rock',9,1,'hard','lCiMlxfLjcU','11:55',EJ],['Dark Southern Rock',2,1,'hard','DJsS-3C0Jas','10:52',EJ],['Dead Man Walking',2,1,'hard','asdT6MX1zak','10:52',EJ],['Wild Majestic Metal',4,1,'met','Z2lxuGLb5Qw','10:02',EJ],['Wild Melodic Metal',2,1,'met','R0jwsidG4wU','10:38',EJ],
 ['Seductive Blues Funk',2,1,'funk','tWOsXCKAG60','10:03',EJ],['Funky Groove',9,0,'funk','e5jt6GLrczs','11:14',EJ],['Righteous Seductive Funk',5,0,'funk','_rMI23M3XW0','10:07',EJ],
-['Sedm modů za sebou v E',4,0,'mody','j5GRzXrT2Wk','','E, každý modus asi dvě minuty'],['E mixolydická',4,0,'mody','j_N-aJTWfYk','','QuistJam'],['D mixolydická',2,0,'mody','YoQFs6YyvWI','','QuistJam'],['D mixolydická a dórská',2,0,'mody','DshEvBJ2M0Q','','Alpha Jams'],['Cesta přes všechny mody od A',9,0,'mody','xaZFyLW6lWY','','změna každé čtyři takty']];
+['Sedm modů za sebou v E',4,0,'mody','j5GRzXrT2Wk','','chusss Music'],['E mixolydická',4,0,'mody','j_N-aJTWfYk','','Quist'],['D mixolydická',2,0,'mody','YoQFs6YyvWI','','Quist'],['D mixolydická a dórská',2,0,'mody','DshEvBJ2M0Q','','Now You Shred'],['Cesta přes všechny mody od A',9,0,'mody','xaZFyLW6lWY','','QJamTracks']];
 const STYLY={bal:'Balady',hard:'Hard rock',met:'Metal',blu:'Blues',pun:'Punk a grunge',pohoda:'Pohoda',funk:'Funk',mody:'Mody'};
 if(typeof module!=='undefined')module.exports={SOLA,JAMY,STYLY};

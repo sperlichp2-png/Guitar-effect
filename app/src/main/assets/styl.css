@@ -127,4 +127,11 @@ details{background:var(--bg);border-radius:11px;margin-bottom:8px;box-shadow:0 1
 @media(max-height:680px){.wa .kn{display:none}.wa div.ct{border-radius:6px!important}#amp .cl{min-height:100px}.vw{margin:9px 0}#vr button,#pod{height:42px}#nm b{font-size:26px}.wa{min-height:120px}#stage .nm{font-size:38px;padding-top:10px}}
 @media(max-width:340px){#vr .led{display:none}#amp .k{--ks:36px;font-size:11.5px}#vr button{font-size:13.5px;gap:5px}#mt span{display:none}#mt{grid-template-columns:1fr}.tg button{font-size:13.5px}.ic{width:30px}.seg button{font-size:13px;padding:0 3px}}
 
+/* podkresy */
+.sg2{display:grid;grid-template-columns:1fr 1.45fr 1fr 1fr;background:var(--well);border-radius:10px;padding:3px;margin:2px 0 12px;box-shadow:inset 0 2px 4px #0009,0 1px 0 #ffffff1a}.sg2 button{height:44px;border-radius:8px;font-size:15px;color:var(--dim);white-space:nowrap}.sg2 button.on{background:var(--ink);color:#15211b;font-weight:600}
+.vl{background:var(--well);border-radius:11px;margin:8px 0 12px;overflow:hidden}.vl>p{padding:12px 14px;margin:0}.vl>.btn{width:calc(100% - 24px);margin:12px 12px 0}
+.vr{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:7px 14px;text-align:left;box-shadow:inset 0 -1px 0 #ffffff12}.vr span{flex:1;min-width:0}.vr b{display:block;font-weight:600;font-size:16.5px;line-height:1.2}.vr small{display:block;color:var(--dim);font-size:14px;line-height:1.3}.vr em{font-style:normal;font-size:15px;color:var(--brass);white-space:nowrap}
+#p-too .bn2{font-size:26px;line-height:1.1;font-weight:400;margin-bottom:2px}
+#yt .bd{max-width:680px;width:100%;margin:0 auto}#ytv{flex:none;width:min(100%,680px);aspect-ratio:16/9;max-height:46vh;margin:0 auto;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 16px}#ytv p{text-align:center;color:#fff;margin:0}#ytv .row{width:100%;max-width:420px;margin:12px 0 0}
+#yt .hd b{font-size:22px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}#yt h3{margin:18px 2px 6px}#yt .ysu{margin-top:0}
 @media(max-width:374px){nav button{font-size:11px}.cc{width:94px}.tp .btn{flex-basis:70px}.ctl .btn{font-size:14.5px}}

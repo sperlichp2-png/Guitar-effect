@@ -8,6 +8,7 @@ STUB='''window.LOG=[];window.DV=[{id:3,in:true,kind:'usb',name:'UMC22'},{id:4,in
 with SP() as p:
     b=p.chromium.launch(executable_path=CH,args=['--no-sandbox']);g=b.new_page(viewport={'width':393,'height':800},device_scale_factor=1.5,has_touch=True);er=[]
     g.on('pageerror',lambda e:er.append(str(e)));g.on('console',lambda m:m.type=='error' and er.append(m.text));g.add_init_script(STUB);g.goto('file://'+R+'index.html');J=g.evaluate;sh=lambda n:(g.wait_for_timeout(250),g.screenshot(path=f'{O}/u{n}.png'));NM=lambda:g.inner_text('#nm b')
+    if er: print('NAČTENÍ',er)
     # uvítání: poslech
     assert g.is_visible('#wel') and NM()=='Brian May'; g.click('#w-demo'); assert not g.is_visible('#wel') and J('ST.on')==1 and J('src')=='auto' and J("load('seen',0)")==1
     for i in J('F.map(p=>p.id)'): J('i=>pick(i)',i)
