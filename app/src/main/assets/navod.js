@@ -25,7 +25,7 @@ const NAVOD=[
  ['h','Baterie'],
  'Karta si bere proud z telefonu. Na delší hraní se hodí USB-C rozbočovač s nabíjením, do kterého zapojíš nabíječku i kartu.']],
 ['aparat','Co je na hlavní obrazovce','Odshora dolů',[
- ['k',['Zapnout','Spustí a zastaví zvuk. Kontrolka svítí, když hraje.'],['vstup a výstup','Síla signálu. Zelená je v pořádku, žlutá silná, červená už je přebuzená.'],['Hraje','Ukázka, nebo Kytara. Klepnutím přepneš.'],['Název a šipky','Předchozí a další zvuk. Funguje i přejetí prstem do strany.'],['Vrátit původní','Ukáže se po změně a vrátí zvuk, jak byl.'],['Sedm knoflíků','Nejdůležitější ovládání zvuku, který právě hraje.'],['Základ, Sloka, Refrén, Sólo','Čtyři varianty jednoho zvuku.'],['Seznam zvuků a Pedály','Přepínají spodní část obrazovky.'],['Šipky vedle Uložit','Krok zpět a krok znovu.'],['Uložit','Zesvětlá do zlata, když máš neuložené změny.']]]],
+ ['k',['Zapnout','Spustí a zastaví zvuk. Kontrolka svítí, když hraje.'],['vstup a výstup','Síla signálu. Zelená je v pořádku, žlutá silná, červená už je přebuzená.'],['Hraje','Ukázka, nebo Kytara. Klepnutím přepneš.'],['Název a šipky','Předchozí a další zvuk. Funguje i přejetí prstem do strany.'],['Vrátit původní','Ukáže se po změně a vrátí zvuk, jak byl.'],['Sedm knoflíků','Nejdůležitější ovládání zvuku, který právě hraje.'],['Základ, Sloka, Refrén, Sólo','Čtyři varianty jednoho zvuku.'],['Dvě šipky do rohů','Pódium, tedy velká tlačítka na hraní.'],['Seznam zvuků a Pedály','Přepínají spodní část obrazovky.'],['Šipky vedle Uložit','Krok zpět a krok znovu.'],['Uložit','Zesvětlá do zlata, když máš neuložené změny.']]]],
 ]],
 ['Zvuk',[
 ['zvuky','Vyber si zvuk','Seznam, hledání, oblíbené',[

@@ -56,6 +56,7 @@ with SP() as p:
     J("map.push({s:'c11',a:'exp'});dirty=false;pick('zakk');onNative('midi',[176,11,127])");assert J("cur.r.find(b=>b.t==='wah').v[1]")==1
     J("importJson(JSON.stringify({studio:1,zvuky:[{n:'X|<b>',r:[{t:'amp',a:'marshall-jcm800\\n1|x',v:[9,.5]},{t:'zle',v:[]}]}]}))");print('import',J('JSON.stringify(user[user.length-1].r)'));assert J("pg==='rig'&&qf==='user'");J("importJson('nesmysl')")
     # návod: kapitoly, hledání, odkazy
+    g.click('nav [data-p=man]');assert g.is_visible('#man');J("onNative('back','')")
     g.click('nav [data-p=set]');g.locator('#p-set .op',has_text='Zapojení karty').click();assert g.is_visible('#man') and g.locator('#man .ch').count()==20;sh('m1')
     J("manual('karta')");g.wait_for_timeout(200);assert g.locator('#man .ch[open]').count()==1;sh('m2');J("document.querySelector('#man .bd').scrollTop+=620");sh('m3');J("manual('slovnik')");sh('m4');J("manual('potize')");sh('m5')
     for d in J("NAVOD.flatMap(g=>g[1].map(c=>c[0]))"): J("d=>manual(d)",d);assert g.locator('#man .ch[open] > div > *').count()>0,d
@@ -72,7 +73,7 @@ with SP() as p:
     g.click('#ub');J("onNative('upd',{st:'get',p:42})");assert '42 %' in g.inner_text('#up') and g.is_disabled('#ub');sh('a2');J("onNative('upd',{st:'ready'})");assert J("LOG.some(x=>x[0]==='updInstall')") and g.inner_text('#ub')=='Nainstalovat'
     J("shut()");sh('a3');assert g.evaluate("document.querySelector('nav .nw')!==null");J("updP=5;onNative('upd',{st:'err',t:'Soubor se stáhl poškozený.'})");assert 'poškozený' in g.inner_text('#toast span') and J('updP')==-1
     # pódium
-    g.click('nav [data-p=pod]');sh('t');s0=J('cur.id');g.locator('#stage .g button').last.click();assert J('cur.id')!=s0 and g.inner_text('#stage .nm')==J('cur.n');g.locator('#stage .g button').nth(3).click();assert J('cur.si')==3;J("onNative('back','')");assert not g.is_visible('#stage')
+    g.click('nav [data-p=rig]');g.click('#pod');sh('t');s0=J('cur.id');g.locator('#stage .g button').last.click();assert J('cur.id')!=s0 and g.inner_text('#stage .nm')==J('cur.n');g.locator('#stage .g button').nth(3).click();assert J('cur.si')==3;J("onNative('back','')");assert not g.is_visible('#stage')
     # průvodce: karta, sám najde vstup, změří sílu; bez karty se vrátí k ukázce
     J("ST.on=0;ST.c1=0;ST.c2=0;ST.im=0;DV=DV.slice(2);dev.ch=0;src='auto';usbW=false");J("setSrc('live')");assert g.is_visible('#gui') and J('ST.on')==0;sh('g1');J("onNative('back','')");assert J('src')=='auto'
     J("setSrc('live');DV=[{id:3,in:true,kind:'usb'},{id:4,in:false,kind:'usb'}];onNative('devices','')");assert J('ST.on')==1;J("ST.c2=.3");g.wait_for_timeout(900);assert J('dev.ch')==1 and J('gs.ch')==1;J("ST.im=.09");g.click('#gcal');g.wait_for_timeout(6400);assert J('gs.ok') and abs(J('G.in')-12)<.6,J('G.in');sh('g2');g.locator('#gui .btn.pri').last.click();assert not g.is_visible('#gui') and J('src')=='live'

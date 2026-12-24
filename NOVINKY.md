@@ -1,4 +1,5 @@
-- V Nastavení je podrobný návod: zapojení karty UMC202HD, ovládání, pedály, nástroje i řešení potíží.
+- V dolním menu je podrobný návod: zapojení karty UMC202HD, ovládání, pedály, nástroje i řešení potíží.
 - V návodu se dá hledat a tlačítka tě dovedou rovnou na místo, o kterém čteš.
 - U nástrojů a ve Výbavě je odkaz Jak na to.
 - Průvodce připojením popisuje vypínače na UMC202HD.
+- Pódium se přesunulo vedle variant, je to tlačítko se dvěma šipkami do rohů.
