@@ -1,0 +1,8 @@
+zvuk na pozadi bez mikrofonu 1
+okna ['about:blank', 'file:///android_asset/index.html']
+video dostalo povely 0.75,40,5,9
+po behu na pozadi: pred 2536 ted 2536
+kolo 1: pid 2536 -> 2536 // Monkey finished 
+kolo 2: pid 2536 -> 2536 // Monkey finished 
+kolo 3: pid 2536 -> 2536 // Monkey finished 
+kolo 4: pid 2536 -> 2536 // Monkey finished 
