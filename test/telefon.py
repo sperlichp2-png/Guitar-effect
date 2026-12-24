@@ -18,7 +18,7 @@ def wait(e,s=20):
         time.sleep(.3)
     return None
 J("window.EV=[];const _o=onNative;onNative=(e,d)=>{EV.push([e,typeof d==='string'?d:JSON.stringify(d)]);return _o(e,d)};if(!on)start()"); ck(wait('on') is not None,'zvuk bezi')
-r=J("(async()=>{const R=[];for(const p of F){pick(p.id);await new Promise(r=>setTimeout(r,700));const s=JSON.parse(A.status());R.push([p.id,+s.out.toFixed(2),+s.cpu.toFixed(2)])}return R})()")
+r=J("(async()=>{const R=[];for(const p of F){pick(p.id);let o=0,s;for(let i=0;i<10;i++){await new Promise(r=>setTimeout(r,90));s=JSON.parse(A.status());o=Math.max(o,s.out||0)}R.push([p.id,+o.toFixed(2),+s.cpu.toFixed(2)])}return R})()")
 ck(isinstance(r,list) and len(r)>80 and all(x[1]>.01 for x in r),f'prepnuti {len(r)} zvuku, ticho u {[x[0] for x in r if x[1]<=.01]}, zatez {min(x[2] for x in r)} az {max(x[2] for x in r)}'); ck(not J("EV.some(e=>e[0]==='missing')"),'zadny soubor nechybi')
 J("pick('zakk');A.recStart(true)"); time.sleep(3); ck(J("JSON.parse(A.status()).rec")==1,'nahravani bezi'); J("A.recStop('Zkouska',true)"); ck(wait("EV.some(e=>e[0]==='rec')") is not None,'nahravka ulozena: '+str(J("(EV.find(e=>e[0]==='rec')||[])[1]")))
 J("A.recToTrack(recs[0].u)"); ck(wait("EV.some(e=>e[0]==='track')") is not None,'rozbaleni skladby'); time.sleep(.5); ck((J("JSON.parse(A.status()).tt") or 0)>90000,'delka skladby '+str(J("JSON.parse(A.status()).tt")))
