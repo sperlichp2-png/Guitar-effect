@@ -65,6 +65,8 @@ public class MainActivity extends Activity {
     private Midi midi;
     private Updater upd;
     private Video video;
+    private Dalka dalka;
+    private android.net.wifi.WifiManager.WifiLock wifi;
     private String fileKind = "nam", saveText = "";
     private volatile String shared = "";
     private volatile boolean typing, background, running, schoolReady;
@@ -105,6 +107,17 @@ public class MainActivity extends Activity {
             @Override public void open(Uri u) { try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (RuntimeException ignored) { } }
         });
         if (b == null) shared = sharedText(getIntent());
+        dalka = new Dalka(new Dalka.Out() {
+            @Override public InputStream file(String n) throws IOException { return getAssets().open(n); }
+            @Override public String boot() {
+                JSONObject p = new JSONObject(), o = new JSONObject();   // jen vyjmenovaná nastavení, přihlášení k TONE3000 mezi nimi není
+                try { for (String k : new String[]{"user", "fav", "opt", "glob", "lib", "bpm", "qf", "dp", "src", "cur"}) { String v = prefs.getString(k, ""); if (!v.isEmpty()) p.put(k, v); } p.put("seen", "1"); o.put("k", dalka.code()).put("p", p).put("d", new Bridge().devices()).put("v", upd.version()).put("m", midi.list()); } catch (JSONException ignored) { }
+                return "const DST=" + o;
+            }
+            @Override public void joined(int id, int n) { dal("in", id, n); }
+            @Override public void left(int id, int n) { dal("out", id, n); }
+            @Override public void msg(int id, String t) { dal("msg", id, t); }
+        }, prefs.getString("dalKod", null));
         web.loadUrl("file:///android_asset/index.html");
         am.registerAudioDeviceCallback(devCb, null);
         midi = new Midi(this, prefs, new Midi.Out() {
@@ -113,6 +126,14 @@ public class MainActivity extends Activity {
             @Override public void gone(String n) { say("midiOff", n); }
         });
     }
+    private void dal(String e, int id, Object d) { js("onNative('dal'," + new org.json.JSONArray().put(e).put(id).put(d) + ")"); if (!e.equals("msg")) lockWifi(dalka.count() > 0); }
+    /** Bez zámku Wi-Fi mezi zprávami usíná a ovládání z tabletu se zpožďuje. */
+    private synchronized void lockWifi(boolean on) {
+        try {
+            if (on && wifi == null) { wifi = ((android.net.wifi.WifiManager) getApplicationContext().getSystemService(WIFI_SERVICE)).createWifiLock(android.net.wifi.WifiManager.WIFI_MODE_FULL_LOW_LATENCY, "studio:dalka"); wifi.setReferenceCounted(false); wifi.acquire(); }
+            else if (!on && wifi != null) { wifi.release(); wifi = null; }
+        } catch (RuntimeException ignored) { wifi = null; }
+    }
     /** Odkaz poslaný z YouTube přes Sdílet. */
     private static String sharedText(Intent i) { String t = i != null && Intent.ACTION_SEND.equals(i.getAction()) ? i.getStringExtra(Intent.EXTRA_TEXT) : null; return t == null ? "" : t.length() > 2000 ? t.substring(0, 2000) : t; }
     @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); String t = sharedText(i); if (!t.isEmpty()) say("share", t); }
@@ -120,7 +141,7 @@ public class MainActivity extends Activity {
         if (prefs.getBoolean("updPerm", false)) { if (upd.ready()) install(true); else prefs.edit().putBoolean("updPerm", false).apply(); }
     }
     @Override protected void onStop() { video.pause(); if (!background) { Native.stop(); midi.pause(); } super.onStop(); }
-    @Override protected void onDestroy() { video.close(); Native.stop(); stopService(new Intent(this, AudioService.class)); am.unregisterAudioDeviceCallback(devCb); midi.closeAll(); web.destroy(); super.onDestroy(); }
+    @Override protected void onDestroy() { video.close(); dalka.stop(); lockWifi(false); Native.stop(); stopService(new Intent(this, AudioService.class)); am.unregisterAudioDeviceCallback(devCb); midi.closeAll(); web.destroy(); super.onDestroy(); }
     @Override public void onBackPressed() { if (auth != null) { closeAuth(); say("oauth", ""); } else say("back", ""); }
 
     /** Bluetooth nožní pedály pro otáčení stránek se hlásí jako klávesnice. */
@@ -250,7 +271,7 @@ public class MainActivity extends Activity {
         auth.requestFocus();
     }
     private void closeAuth() { if (auth != null) { root.removeView(auth); auth.destroy(); auth = null; } }
-    private static final java.util.Set<String> LINKS = new java.util.HashSet<>(java.util.Arrays.asList("www.youtube.com", "www.justinguitar.com", "troygrady.com", "tomovhxtv.vhx.tv", "martymusic.com", "guitarworld.com", "truefire.com", "onlinekurzyzdarma.cz", "www.frontiersin.org", "pixabay.com"));
+    private static final java.util.Set<String> LINKS = new java.util.HashSet<>(java.util.Arrays.asList("www.youtube.com", "www.justinguitar.com", "troygrady.com", "tomovhxtv.vhx.tv", "martymusic.com", "guitarworld.com", "truefire.com", "onlinekurzyzdarma.cz", "www.frontiersin.org", "pixabay.com", "www.alza.cz", "www.thomann.cz", "www.thomann.de", "www.datart.cz", "allegro.cz"));
     private static boolean allowed(String u) {
         Uri x = Uri.parse(u); String h = x.getHost();
         return "https".equals(x.getScheme()) && h != null && (h.equals("tone3000.com") || h.endsWith(".tone3000.com") || h.equals("raw.githubusercontent.com"));
@@ -374,6 +395,14 @@ public class MainActivity extends Activity {
         @JavascriptInterface public boolean updReady() { return upd.ready(); }
         @JavascriptInterface public boolean updInstall() { if (!upd.ready()) return false; runOnUiThread(new Runnable() { @Override public void run() { install(false); } }); return true; }
 
+        // ovládání z jiného zařízení
+        @JavascriptInterface public boolean dalStart() { prefs.edit().putString("dalKod", dalka.code()).apply(); return dalka.start(); }
+        @JavascriptInterface public void dalStop() { dalka.stop(); }
+        @JavascriptInterface public void dalRenew() { prefs.edit().putString("dalKod", dalka.renew()).apply(); }
+        @JavascriptInterface public String dalInfo() { try { return new JSONObject().put("on", dalka.running() ? 1 : 0).put("port", dalka.port()).put("code", dalka.code()).put("n", dalka.count()).put("a", new org.json.JSONArray(Dalka.addresses())).toString(); } catch (JSONException e) { return "{}"; } }
+        @JavascriptInterface public void dalSend(String t, int except, boolean drop) { dalka.send(t, except, drop); }
+        @JavascriptInterface public void dalTo(int id, String t) { dalka.sendTo(id, t); }
+        @JavascriptInterface public void dim(final boolean d) { runOnUiThread(new Runnable() { @Override public void run() { WindowManager.LayoutParams p = getWindow().getAttributes(); p.screenBrightness = d ? .01f : WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE; getWindow().setAttributes(p); } }); }
         /** Otevře v telefonu nastavení režimu Nerušit. */
         @JavascriptInterface public void dnd() { runOnUiThread(new Runnable() { @Override public void run() {
             for (String a : new String[]{"android.settings.ZEN_MODE_SETTINGS", android.provider.Settings.ACTION_SOUND_SETTINGS}) try { startActivity(new Intent(a)); return; } catch (RuntimeException ignored) { }

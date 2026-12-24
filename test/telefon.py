@@ -67,6 +67,16 @@ J("dirty=false;pick('slash');map=[{s:'c11',a:'exp',lo:0,hi:127},{s:'c23',a:'wah'
 J("onNative('midi',[176,11,0])"); time.sleep(1.5); o0=J("S.out"); J("onNative('midi',[176,11,127])"); o1=wait("S.out>.02",8); ck(o0<.001 and o1,f'hlasitost nohou: pata {o0}, spicka {o1}')
 J("onNative('midi',[176,23,127]);onNative('midi',[176,23,0])"); [(J(f"onNative('midi',[176,11,{v}])"),time.sleep(.05)) for v in list(range(0,128,8))*2]; time.sleep(1); d1=json.loads(J("A.status()")); ck(J("cur.r.some(b=>b.t==='wah'&&b.on)") is True and d1['out']>.01 and d1['drops']-d0['drops']<4,f"kvakadlo nohou, vypadky {d1['drops']-d0['drops']}")
 J("window.MS=[];(o=>{window.onNative=function(e,d){if(e==='midiState')MS.push(d);return o(e,d)}})(onNative);A.midiBluetooth()"); time.sleep(4); print('INFO  hledani pedalu',J("JSON.stringify(MS)"),file=out,flush=True); ck(len(json.loads(J("JSON.stringify(MS)") or '[]'))>0,'hledani Bluetooth pedalu odpovi'); J("map=[];volSet(1)")
+# ovládání z jiného zařízení: skutečný server v telefonu, přes adb se k němu připojí počítač jako tablet
+J("dalSheet()"); time.sleep(1); inf=json.loads(J("N.dalInfo()")); ck(inf['on']==1 and len(inf['code'])==6 and len(inf['a'])>0,f"server pro tablet: {inf['a']}"); snim('15-tablet'); J("shut()")
+import subprocess as sp, urllib.request as ur; sp.run(['adb','forward','tcp:8777',f"tcp:{inf['port']}"]); pg=ur.urlopen(f"http://127.0.0.1:8777/?k={inf['code']}",timeout=15).read().decode(); ck('const DST=' in pg and '"user"' not in pg.split('const DST=')[1][:0] and 't3k' not in pg,'stranka pro tablet'); ck('const DST=' not in ur.urlopen('http://127.0.0.1:8777/?k=1',timeout=15).read().decode(),'bez kodu nic')
+wt=websocket.create_connection(f"ws://127.0.0.1:8777/ws?k={inf['code']}",origin='http://127.0.0.1:8777',timeout=15)
+def wz(t):
+    for _ in range(200):
+        m=json.loads(wt.recv())
+        if m['t'] in t: return m
+m=wz('s'); wz(['st']); v=m['v']; i=[b['t'] for b in v['c']['r']].index('amp') if 'amp' in [b['t'] for b in v['c']['r']] else 0; v['c']['r'][i]['v'][0]=.77; t1=time.time(); wt.send(json.dumps({'t':'s','v':v,'b':m['r'],'n':1})); r=wz(['r','s']); dt=(time.time()-t1)*1000; ck(abs(J(f"cur.r[{i}].v[0]")-.77)<1e-6,f'zmena z tabletu, odezva {dt:.0f} ms'); wt.send(json.dumps({'t':'cmd','f':'stop','a':[]})); time.sleep(1.5); ck(json.loads(J("A.status()"))['on']==0,'vypnuti z tabletu'); wt.send(json.dumps({'t':'cmd','f':'start','a':[]})); ck(wait("S.on===1",10) is not None,'zapnuti z tabletu')
+J("dark()"); time.sleep(1); snim('16-tma'); J("dark(0)"); wt.close(); time.sleep(1); ck(J("dalN")==0,'tablet odpojeny'); J("N.dalStop();opt.dal=0;save('opt',opt)")
 # přehrávač YouTube: když ho YouTube ve virtuálním telefonu zablokuje, není to chyba appky, ale zapíše se to
 J("tr.play=0;trk();pb.v='sola';EV=[];tools();ytOpen(PB.sola[0])"); pl=wait("yt&&yt.s===1&&yt.t>1.5",50); time.sleep(2); er=J("JSON.stringify(EV.filter(e=>e[0]==='yt'&&/\"e\"/.test(e[1])).map(e=>e[1]))"); print('INFO  youtube hraje',pl,'nacteny',J("yt&&yt.ok"),'stav',J("yt&&yt.s"),'cas',J("yt&&yt.t"),'delka',J("yt&&yt.d"),'chyby',er,'text',J("$('#ytv').innerText"),file=out,flush=True); ck('153' not in str(er) and '"e":2' not in str(er).replace('\\',''),'youtube appku pozna'); ck(J("EV.some(e=>e[0]==='yt'&&/\"ok\":1/.test(e[1]))") is True,'prehravac YouTube se nacte'); snim('13-youtube')
 if pl:

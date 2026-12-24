@@ -58,12 +58,17 @@ with SP() as p:
     exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'ui_skola.py')).read())
     # návod: kapitoly, hledání, odkazy
     g.click('nav [data-p=man]');assert g.is_visible('#man');J("onNative('back','')")
-    g.click('nav [data-p=set]');g.locator('#p-set .op',has_text='Zapojení karty').click();assert g.is_visible('#man') and g.locator('#man .ch').count()==23;sh('m1')
+    g.click('nav [data-p=set]');g.locator('#p-set .op',has_text='Zapojení karty').click();assert g.is_visible('#man') and g.locator('#man .ch').count()==25;sh('m1')
     J("manual('karta')");g.wait_for_timeout(200);assert g.locator('#man .ch[open]').count()==1;sh('m2');J("document.querySelector('#man .bd').scrollTop+=620");sh('m3');J("manual('slovnik')");sh('m4');J("manual('potize')");sh('m5')
+    # doporučené vybavení: součty, odškrtnutí, odkazy jen na povolené obchody
+    import re
+    J("document.querySelector('#man').classList.remove('on');page('set');LOG=[];hwO=null");g.locator('#p-set .op',has_text='Doporučené vybavení').click();assert 'zbývá 403 Kč' in g.inner_text('#man') and 'zbývá 1 855 Kč' in g.inner_text('#man') and 'zbývá 638 Kč' in g.inner_text('#man'),g.inner_text('#man')[:900];sh('hw1')
+    g.click('[aria-label="Nemám: Kabel USB-C na USB-B, 1,5 m"]');assert 'zbývá 274 Kč' in g.inner_text('#man') and J("load('hw',{}).usb")==1;g.locator('text=129 Kč, Alza').click();assert J("LOG.filter(x=>x[0]==='link').pop()[1]")=='https://www.alza.cz/?dq=6684744';g.locator('text=Ovládání nohou').last.scroll_into_view_if_needed();sh('hw2')
+    jv=open(R+'../java/cz/sperlich/kytara/MainActivity.java').read();ok_=re.search(r'LINKS = .*',jv).group(0);bad_=[u for u in J("HW.flatMap(g=>g[2].map(x=>x.u).filter(Boolean))") if '"'+u.split('/')[2]+'"' not in ok_];assert not bad_,bad_;J("save('hw',{});hwO=null;document.querySelector('#man').classList.remove('on')")
     for d in J("NAVOD.flatMap(g=>g[1].map(c=>c[0]))"): J("d=>manual(d)",d);assert g.locator('#man .ch[open] > div > *').count()>0,d
     g.fill('#man input','praská');assert 0<g.locator('#man .ch').count()<20 and 'Řešení potíží' in g.inner_text('#man .bd');g.fill('#man input','xyzq');assert g.locator('#man .ch').count()==0
     for k in J("NAVOD.flatMap(g=>g[1].flatMap(c=>c[3].filter(b=>b[0]==='>').map(b=>b[2])))"):
-        J("k=>{manual('start');manGo(k)}",k);assert not g.is_visible('#man'),k
+        J("k=>{manual('start');manGo(k)}",k);assert k=='hw' or not g.is_visible('#man'),k
         if k.startswith('set-'): assert g.locator(f'#p-set [data-s="{k[4:]}"][open]').count()==1,k
         J("document.querySelectorAll('.sh.on').forEach(e=>e.classList.remove('on'));gs=null")
     J("page('too')");g.click('#p-too .hw');assert g.is_visible('#man');J("onNative('back','')");assert not g.is_visible('#man');J("setSrc('auto')")

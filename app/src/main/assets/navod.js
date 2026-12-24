@@ -26,11 +26,12 @@ const NAVOD=[
  ['1','V Nastavení → Zvuková karta přepni **Co je na konci kabelu** na **Aparát, zvuk z appky**. Appka vynechá reprobox, protože aparát má vlastní.','Hlasitost na aparátu i **OUTPUT** na kartě stáhni na nulu.','Kytarovým kabelem propoj levý výstup vzadu na kartě s konektorem **RETURN** (FX, efektová smyčka) na aparátu. Hraje pak zvuk z appky a aparát ho jen zesílí.','Nemá RETURN? Zapoj do běžného vstupu, na aparátu nastav čistý kanál a **OUTPUT** přidávej opatrně. Aparát k zvuku přidá svoji barvu.'],
  ['!','Nikdy nepropojuj výstup aparátu pro reproduktor (SPEAKER OUT) se zvukovkou. Zničil bys ji.'],
  ['h','Boss Katana první generace'],
- ['-','**Katana 100 a Head** mají vzadu smyčku SEND/RETURN. Zapoj levý výstup karty do **RETURN**. V programu Boss Tone Studio zapni SEND/RETURN, polohu dej **POST REV** a režim **SERIES**.','**Katana 50** smyčku nemá. Zapoj kartu do vstupu **INPUT** a začni s **Aparát, jen pedály**: Katana dělá aparát, appka pedály.','Chceš i na Katana 50 aparáty z appky? Vyber **Aparát, zvuk z appky**, na Kataně typ **ACOUSTIC** nebo **CLEAN**, GAIN nízko, tóny na střed a efekty vypnuté.','Vstup AUX IN na kytaru nepoužívej, bývá tichý a zastřený.'],
+ ['-','**Katana 100** (tvoje) a Head mají vzadu smyčku SEND/RETURN. Zapoj levý výstup karty do **RETURN**. V programu Boss Tone Studio zapni SEND/RETURN, polohu dej **POST REV** a režim **SERIES**.','**Katana 50** smyčku nemá. Zapoj kartu do vstupu **INPUT** a začni s **Aparát, jen pedály**: Katana dělá aparát, appka pedály.','Chceš i na Katana 50 aparáty z appky? Vyber **Aparát, zvuk z appky**, na Kataně typ **ACOUSTIC** nebo **CLEAN**, GAIN nízko, tóny na střed a efekty vypnuté.','Vstup AUX IN na kytaru nepoužívej, bývá tichý a zastřený.'],
  ['h','Před hraním do aparátu'],
  ['-','Zapni v telefonu **Nerušit**, jinak zpráva cinkne do aparátu.','Telefon nabij. Karta si bere proud z něj a zabere jeho konektor.','Když aparát při nabíjení telefonu brumí, nabíječku odpoj.'],
  ['h','Baterie'],
- 'Karta si bere proud z telefonu. Na delší hraní se hodí USB-C rozbočovač s nabíjením, do kterého zapojíš nabíječku i kartu.']],
+ 'Karta si bere proud z telefonu, na jedno nabití počítej asi se 3 až 4 hodinami hraní. Rozbočovač, který zároveň nabíjí telefon, nekupuj, tvůj telefon při něm kartu nejspíš odpojí. Jisté řešení je v **Doporučeném vybavení**.',['>','Otevřít doporučené vybavení','hw']]],
+['hw','Doporučené vybavení','Co koupit, za kolik a jak to propojit',[['hw']]],
 ['aparat','Co je na hlavní obrazovce','Odshora dolů',[
  ['k',['Zapnout','Spustí a zastaví zvuk. Kontrolka svítí, když hraje.'],['vstup a výstup','Síla signálu. Zelená je v pořádku, žlutá silná, červená už je přebuzená.'],['Hraje','Ukázka, nebo Kytara. Klepnutím přepneš.'],['Název a šipky','Předchozí a další zvuk. Funguje i přejetí prstem do strany.'],['Vrátit původní','Ukáže se po změně a vrátí zvuk, jak byl.'],['Sedm knoflíků','Nejdůležitější ovládání zvuku, který právě hraje.'],['Základ, Sloka, Refrén, Sólo','Čtyři varianty jednoho zvuku.'],['Dvě šipky do rohů','Pódium, tedy velká tlačítka na hraní.'],['Seznam zvuků a Pedály','Přepínají spodní část obrazovky.'],['Šipky vedle Uložit','Krok zpět a krok znovu.'],['Uložit','Zesvětlá do zlata, když máš neuložené změny.']]]],
 ]],
@@ -116,6 +117,15 @@ const NAVOD=[
 ['podium','Pódium','Velká tlačítka na hraní',[
  ['-','Čtyři varianty, předchozí a další zvuk na velkých tlačítkách.','Nahoře běží ladička.','**Vypnout efekty** pustí čistou kytaru, **Tempo** naťukáš prstem.'],
  'Které zvuky šipky procházejí, nastavíš v Nastavení → Nožní pedály. Na koncert si je označ hvězdičkou a vyber **Oblíbené**.',['>','Otevřít Pódium','pod']]],
+['dalka','Ovládání z tabletu','Telefon nech na zemi, zvuky měň odjinud',[
+ 'Druhý telefon nebo tablet otevře v prohlížeči stejné ovládání. Nic se na něj neinstaluje, funguje Android i iPad. Zvuk pořád počítá telefon u kytary.',
+ ['h','Připojení'],
+ ['1','Obě zařízení připoj ke stejné Wi-Fi. Kde žádná není, zapni na telefonu u kytary **hotspot** a tablet připoj k němu. Internet není potřeba.','V Nastavení klepni na **Ovládat z tabletu nebo jiného telefonu**.','Tabletem načti QR kód fotoaparátem. Nebo napiš do prohlížeče adresu a pak šestimístný kód.','Na telefonu klepni na **Ztmavit displej**. Černá obrazovka šetří baterii, zvuk i nožní pedály běží dál. Dvojím dotekem ji rozsvítíš.'],
+ ['h','Co jde na dálku'],
+ ['-','Zvuky, varianty, knoflíky, pedály, výměna aparátu a ukládání.','Ladička, bicí, looper, pouštění podkresu, který je v telefonu vybraný, a hlasitost.','Na velkém displeji vidíš seznam zvuků i pedály vedle sebe.','Můžeš připojit víc zařízení najednou. Každá změna se hned ukáže všude.'],
+ ['h','Dobré vědět'],
+ ['-','Stránku si v prohlížeči ulož mezi záložky. Kód zůstává stejný, adresa se může změnit, když se telefon připojí jinam.','Tablet si po výpadku spojení telefon najde sám.','Ovládat může jen ten, kdo má kód. **Změnit kód** odpojí všechny ostatní.','Telefon u kytary musí mít appku otevřenou. Displej mu ztmav, nezamykej ho.'],
+ ['>','Připojit zařízení','dal']]],
 ['nohy','Nožní pedály','Přepínač, kvákadlo a hlasitost nohou',[
  'Nejlíp poslouží **Bluetooth MIDI přepínač** se čtyřmi tlačítky a zdířkou pro **expresní pedál**. Zvuková karta zabere jediný USB konektor telefonu, proto je Bluetooth jednodušší než kabel.',
  ['h','Zapojení'],
