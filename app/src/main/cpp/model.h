@@ -48,7 +48,11 @@ inline std::shared_ptr<ModelData> parseModel(const uint8_t *b, size_t n) {
         return m;
     } catch (...) { return nullptr; }
 }
-inline bool netSlow = false;                              // jen pro testy: vypne rychlou cestu
+#if defined(__aarch64__)
+inline bool netSlow = false;                              // rychlá cesta je psaná pro ARM, na PC je rychlejší obecné jádro
+#else
+inline bool netSlow = true;
+#endif
 struct Net {
     std::unique_ptr<nam::DSP> d; std::unique_ptr<Lstm> l; std::unique_ptr<Wave> w; bool skip = false; float buf[NB];
     static std::unique_ptr<Net> make(const ModelData &m, bool lite, bool slow = false) {

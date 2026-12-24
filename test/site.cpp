@@ -6,7 +6,7 @@
 using namespace gtr;
 int main(int a, char **v) {
     std::vector<float> x; { std::ifstream f("app/src/main/assets/demo/riff.wav", std::ios::binary); std::vector<char> b((std::istreambuf_iterator<char>(f)), {}); float sr; parseWav((uint8_t *) b.data(), b.size(), x, sr); x.resize(48000 * 4); }
-    int bad = 0; double ws = 0, wf = 0, wl = 0; int nw = 0, nl = 0;
+    netSlow = false; int bad = 0; double ws = 0, wf = 0, wl = 0; int nw = 0, nl = 0;
     for (int k = 1; k < a; k++) {
         std::ifstream f(v[k], std::ios::binary); std::vector<char> b((std::istreambuf_iterator<char>(f)), {}); auto m = parseModel((uint8_t *) b.data(), b.size()); if (!m) { printf("nejde nacist %s\n", v[k]); bad++; continue; }
         auto p = Net::make(*m, false), q = Net::make(*m, false, true); std::vector<float> y(x.size()), z(x.size()); static const int bl[] = {64, 64, 32, 48, 1, 7, 64, 13, 64};
