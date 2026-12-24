@@ -24,6 +24,8 @@ def snim(n,e='',t=1.2):
     try: open(f'/tmp/vysl/{n}.png','wb').write(subprocess.run('adb exec-out screencap -p',shell=True,capture_output=True,timeout=25).stdout); ok=True
     except subprocess.TimeoutExpired: ok=False
     print(f'INFO  {time.time()-T0:5.0f} s snimek {n} za {time.time()-a:.1f} s, okno odpovida: {J("1+1")==2}',file=out,flush=True); return ok
+import os
+if os.environ.get('STYL'): J("(()=>{const e=document.createElement('style');e.textContent="+json.dumps(os.environ['STYL'])+";document.head.append(e)})()")
 ck(J("document.querySelector('#wel').classList.contains('on')")==True,'uvitani pri prvnim spusteni'); snim('1-uvitani'); snim('2-poslech',"document.querySelector('#w-demo').click()",5)
 ck(J("document.fonts.check('20px Stitek')&&document.fonts.check('20px Barlow')")==True,'vlastni pisma'); ck(J("Promise.all(['kozenka','platno','zrno','prouzky','dirky','kov','prkna','knof-c','knof-k','spinac','krabicka','kontrolka','repro'].map(n=>new Promise(r=>{const i=new Image;i.onload=()=>r(1);i.onerror=()=>r(0);i.src='g/'+n+'.webp'}))).then(a=>a.every(Boolean))")==True,'textury')
 snim('3-pedaly',"pick('zakk');view('board')"); snim('4-ladeni',"sel=1;draw();document.querySelector('main').scrollTop=9999"); snim('5-podium',"page('pod')"); snim('6-vybava',"onNative('back','');page('lib')"); snim('7-nastaveni',"page('set')"); J("page('rig');view('list')"); snim('8-seznam')
