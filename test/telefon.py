@@ -17,6 +17,13 @@ def wait(e,s=20):
         if v and not str(v).startswith('VYJIMKA'): return v
         time.sleep(.3)
     return None
+def snim(n,e='',t=1.2):
+    if e: J(e)
+    time.sleep(t); open(f'/tmp/vysl/{n}.png','wb').write(subprocess.run('adb exec-out screencap -p',shell=True,capture_output=True).stdout)
+ck(J("document.querySelector('#wel').classList.contains('on')")==True,'uvitani pri prvnim spusteni'); snim('1-uvitani'); snim('2-poslech',"document.querySelector('#w-demo').click()",5)
+ck(J("document.fonts.check('20px Stitek')&&document.fonts.check('20px Barlow')")==True,'vlastni pisma'); ck(J("Promise.all(['kozenka','platno','zrno','prouzky','dirky','kov','prkna','knof-c','knof-k','spinac','krabicka','kontrolka','repro'].map(n=>new Promise(r=>{const i=new Image;i.onload=()=>r(1);i.onerror=()=>r(0);i.src='g/'+n+'.webp'}))).then(a=>a.every(Boolean))")==True,'textury')
+snim('3-pedaly',"pick('zakk');view('board')"); snim('4-ladeni',"sel=1;draw();document.querySelector('main').scrollTop=9999"); snim('5-podium',"page('pod')"); snim('6-vybava',"onNative('back','');page('lib')"); snim('7-nastaveni',"page('set')"); snim('8-pruvodce',"guide()"); J("onNative('back','');page('rig');view('list')"); ck(J('src')=='auto','pruvodce bez karty vrati ukazku')
+r=J("(async()=>{let n=0,t0=performance.now(),l=t0,m=0;return await new Promise(r=>{const f=t=>{n++;m=Math.max(m,t-l);l=t;performance.now()-t0>4000?r([Math.round(n/4),Math.round(m)]):requestAnimationFrame(f)};requestAnimationFrame(f)})})()"); print('INFO  snimku za sekundu, nejdelsi mezera ms:',r,file=out,flush=True)
 J("window.EV=[];const _o=onNative;onNative=(e,d)=>{EV.push([e,typeof d==='string'?d:JSON.stringify(d)]);return _o(e,d)};if(!on)start()"); ck(wait('on') is not None,'zvuk bezi')
 r=J("(async()=>{const R=[];for(const p of F){pick(p.id);let o=0,s;for(let i=0;i<10;i++){await new Promise(r=>setTimeout(r,90));s=JSON.parse(A.status());o=Math.max(o,s.out||0)}R.push([p.id,+o.toFixed(2),+s.cpu.toFixed(2)])}return R})()")
 ck(isinstance(r,list) and len(r)>80 and all(x[1]>.01 for x in r),f'prepnuti {len(r)} zvuku, ticho u {[x[0] for x in r if x[1]<=.01]}, zatez {min(x[2] for x in r)} az {max(x[2] for x in r)}'); ck(not J("EV.some(e=>e[0]==='missing')"),'zadny soubor nechybi')
@@ -29,6 +36,6 @@ J("EV=[];A.download('https://raw.githubusercontent.com/tone-3000/nam-wasm/main/l
 ck(J("A.pkce().split(' ').length")==2,'prihlasovaci klice'); J("dOn=true;dp.p=1;drumsGo()"); time.sleep(1.5); ck((J("JSON.parse(A.status()).beat") or 0)>=0,'bici'); J("dOn=false;drumsGo();A.loop(1)"); time.sleep(1.5); J("A.loop(1)"); time.sleep(.5); ck((J("JSON.parse(A.status()).ll") or 0)>40000 and J("JSON.parse(A.status()).ls")==2,'looper'); J("A.loop(3)")
 J("A.stop()"); time.sleep(.5); e=J("(()=>{const m=devs().find(d=>d.in&&d.kind==='mic'),o=devs().find(d=>!d.in);A.source(0);return A.start(m?m.id:0,o?o.id:0,true,false,0)})()"); time.sleep(2); s=json.loads(J("A.status()")); ck(e=='' and s['live']==1 and s['on']==1,f'zivy vstup z mikrofonu: {e} {s}')
 J("EV=[];A.rig('0\\n7|amp|1|neexistuje||1,1')"); ck(wait("EV.some(e=>e[0]==='missing')",5) is not None,'chybejici soubor ohlasen')
-ck(J("page('rig');qo=true;qf='all';quick();document.querySelectorAll('#qi button')[7].click();cur.id===document.querySelectorAll('#qi button')[7].dataset.id")==True,'rychly seznam zvuku');
-for p in ['rig','snd','lib','too','set']: ck(not str(J(f"page('{p}')")).startswith('VYJIMKA'),'stranka '+p)
+ck(J("page('rig');qf='all';view('list');(e=>{e.firstChild.click();return cur.id===e.dataset.id})(document.querySelectorAll('#qi .qr')[7])")==True,'rychly seznam zvuku');
+for p in ['rig','lib','too','set']: ck(not str(J(f"page('{p}')")).startswith('VYJIMKA'),'stranka '+p)
 ck(sh('adb shell pidof cz.sperlich.kytara')==pid,'appka nespadla'); print('chyb',bad,file=out); out.close()

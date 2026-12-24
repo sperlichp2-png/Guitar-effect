@@ -88,7 +88,7 @@ public class MainActivity extends Activity {
         if ((getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0) WebView.setWebContentsDebuggingEnabled(true);
         root = new FrameLayout(this);
         web = new WebView(this);
-        web.setBackgroundColor(0xFF15191B);
+        web.setBackgroundColor(0xFF0F1713);
         web.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setTextZoom(100);
