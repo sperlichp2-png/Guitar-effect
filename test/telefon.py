@@ -1,6 +1,6 @@
 # Ovládá appku ve virtuálním telefonu přes DevTools a ověří funkce, které obrázek neukáže
 import subprocess,json,time,urllib.request,websocket,sys
-sh=lambda c:subprocess.run(c,shell=True,capture_output=True,text=True).stdout.strip()
+sh=lambda c:subprocess.run(c,shell=True,capture_output=True,text=True,timeout=60).stdout.strip()
 pid=sh('adb shell pidof cz.sperlich.kytara'); sh(f'adb forward tcp:9222 localabstract:webview_devtools_remote_{pid}'); time.sleep(1)
 u=json.load(urllib.request.urlopen('http://localhost:9222/json'))[0]['webSocketDebuggerUrl']; w=websocket.create_connection(u,suppress_origin=True,timeout=120); n=0; out=open('/tmp/vysl/funkce.txt','w'); bad=0
 def J(e):
@@ -17,12 +17,16 @@ def wait(e,s=20):
         if v and not str(v).startswith('VYJIMKA'): return v
         time.sleep(.3)
     return None
+T0=time.time()
 def snim(n,e='',t=1.2):
     if e: J(e)
-    time.sleep(t); open(f'/tmp/vysl/{n}.png','wb').write(subprocess.run('adb exec-out screencap -p',shell=True,capture_output=True).stdout)
+    time.sleep(t); a=time.time()
+    try: open(f'/tmp/vysl/{n}.png','wb').write(subprocess.run('adb exec-out screencap -p',shell=True,capture_output=True,timeout=25).stdout); ok=True
+    except subprocess.TimeoutExpired: ok=False
+    print(f'INFO  {time.time()-T0:5.0f} s snimek {n} za {time.time()-a:.1f} s, okno odpovida: {J("1+1")==2}',file=out,flush=True); return ok
 ck(J("document.querySelector('#wel').classList.contains('on')")==True,'uvitani pri prvnim spusteni'); snim('1-uvitani'); snim('2-poslech',"document.querySelector('#w-demo').click()",5)
 ck(J("document.fonts.check('20px Stitek')&&document.fonts.check('20px Barlow')")==True,'vlastni pisma'); ck(J("Promise.all(['kozenka','platno','zrno','prouzky','dirky','kov','prkna','knof-c','knof-k','spinac','krabicka','kontrolka','repro'].map(n=>new Promise(r=>{const i=new Image;i.onload=()=>r(1);i.onerror=()=>r(0);i.src='g/'+n+'.webp'}))).then(a=>a.every(Boolean))")==True,'textury')
-snim('3-pedaly',"pick('zakk');view('board')"); snim('4-ladeni',"sel=1;draw();document.querySelector('main').scrollTop=9999"); snim('5-podium',"page('pod')"); snim('6-vybava',"onNative('back','');page('lib')"); snim('7-nastaveni',"page('set')"); snim('8-pruvodce',"guide()"); J("onNative('back','');page('rig');view('list')"); ck(J('src')=='auto','pruvodce bez karty vrati ukazku')
+snim('3-pedaly',"pick('zakk');view('board')"); snim('4-ladeni',"sel=1;draw();document.querySelector('main').scrollTop=9999"); snim('5-podium',"page('pod')"); snim('6-vybava',"onNative('back','');page('lib')"); snim('7-nastaveni',"page('set')"); ck(snim('8-pruvodce',"guide()"),'pruvodce se vykresli'); J("onNative('back','');page('rig');view('list')"); snim('9-seznam'); ck(J('src')=='auto','pruvodce bez karty vrati ukazku')
 r=J("(async()=>{let n=0,t0=performance.now(),l=t0,m=0;return await new Promise(r=>{const f=t=>{n++;m=Math.max(m,t-l);l=t;performance.now()-t0>4000?r([Math.round(n/4),Math.round(m)]):requestAnimationFrame(f)};requestAnimationFrame(f)})})()"); print('INFO  snimku za sekundu, nejdelsi mezera ms:',r,file=out,flush=True)
 J("window.EV=[];const _o=onNative;onNative=(e,d)=>{EV.push([e,typeof d==='string'?d:JSON.stringify(d)]);return _o(e,d)};if(!on)start()"); ck(wait('on') is not None,'zvuk bezi')
 r=J("(async()=>{const R=[];for(const p of F){pick(p.id);let o=0,s;for(let i=0;i<10;i++){await new Promise(r=>setTimeout(r,90));s=JSON.parse(A.status());o=Math.max(o,s.out||0)}R.push([p.id,+o.toFixed(2),+s.cpu.toFixed(2)])}return R})()")

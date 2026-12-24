@@ -4,4 +4,4 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk; adb shell pm grant $P 
 adb shell am start -W -n $P/.MainActivity; sleep 12
 adb shell wm size > $O/info.txt
 pip install -q websocket-client; timeout 600 python3 -u test/telefon.py > $O/skript.txt 2>&1
-adb logcat -d -b crash > $O/crash.txt; adb logcat -d | grep -iE "sperlich|chromium|aaudio|AndroidRuntime|libc  |DEBUG" | tail -300 > $O/log.txt; adb shell pidof $P >> $O/info.txt; adb shell dumpsys meminfo $P | grep -E "TOTAL" >> $O/info.txt
+timeout 30 adb logcat -d -b crash > $O/crash.txt; timeout 30 adb logcat -d | grep -iE "sperlich|chromium|aaudio|AndroidRuntime|libc  |DEBUG|ANR|SurfaceFlinger|hwcomposer|watchdog" | tail -300 > $O/log.txt; timeout 20 adb shell pidof $P >> $O/info.txt; timeout 30 adb shell dumpsys meminfo $P | grep -E "TOTAL" >> $O/info.txt
