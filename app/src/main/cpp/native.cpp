@@ -11,6 +11,9 @@
 #include <cstdio>
 #if defined(__aarch64__)
 static inline void flushDenormals() { uint64_t v; asm volatile("mrs %0, fpcr" : "=r"(v)); v |= (1ull << 24); asm volatile("msr fpcr, %0" : : "r"(v)); }
+#elif defined(__x86_64__)
+#include <xmmintrin.h>
+static inline void flushDenormals() { _mm_setcsr(_mm_getcsr() | 0x8040); }   // virtuální telefon: ticho jinak zatíží procesor sedmkrát víc
 #else
 static inline void flushDenormals() {}
 #endif
