@@ -44,7 +44,7 @@ public:
         if (outId > 0) o.setDeviceId(outId);
         Result r = o.openStream(out); if (r != Result::OK) return std::string("Výstup nejde otevřít: ") + convertToText(r);
         out->setBufferSizeInFrames(out->getFramesPerBurst() * (bursts > 0 ? bursts : wantIn ? 2 : 4)); out->setPerformanceHintEnabled(true);
-        if (!wantIn) { ahW = ahR = 0; ahRun = true; ahT = std::thread([this] { ahead(); }); for (int i = 0; i < 100 && ahW - ahR < LEAD; i++) std::this_thread::sleep_for(std::chrono::milliseconds(4)); }
+        if (!wantIn) { ahW = ahR = 0; lead = 4800; ahRun = true; ahT = std::thread([this] { ahead(); }); for (int i = 0; i < 100 && ahW - ahR < lead; i++) std::this_thread::sleep_for(std::chrono::milliseconds(4)); }
         if (wantIn) {
             AudioStreamBuilder b; b.setDirection(Direction::Input)->setPerformanceMode(PerformanceMode::LowLatency)->setSharingMode(SharingMode::Exclusive)->setFormat(AudioFormat::Float)->setChannelCount(stereoIn ? 2 : 1)->setSampleRate(48000)->setFormatConversionAllowed(true)->setChannelConversionAllowed(true)
                 ->setSampleRateConversionQuality(SampleRateConversionQuality::Medium)->setInputPreset(InputPreset::VoicePerformance)->setErrorCallback(this);
@@ -59,7 +59,7 @@ public:
     DataCallbackResult onAudioReady(AudioStream *s, void *data, int32_t n) override {
         flushDenormals(); if (!pinned) { pinned = true; fastThread(false); } core = sched_getcpu(); float *o = (float *) data; const int ch = s->getChannelCount(); AudioStream *is = in.get();
         if (ahRun) {
-            uint32_t rp = ahR, have = ahW - rp; int m = (int) std::min<uint32_t>(have, n); if (m < n) drops++;
+            uint32_t rp = ahR, have = ahW - rp; int m = (int) std::min<uint32_t>(have, n); if (m < n) { drops++; if (lead < 24000) lead = std::min(24000u, lead * 3 / 2); }
             for (int i = 0; i < n; i++) { float l = 0, r = 0; if (i < m) { uint32_t k = (rp + i) & (AH - 1); l = ahB[2 * k]; r = ahB[2 * k + 1]; } if (ch == 1) o[i] = .5f * (l + r); else { o[i * ch] = l; o[i * ch + 1] = r; } }
             ahR = rp + m; if (tuner) tuner->tune(); return DataCallbackResult::Continue;
         }
@@ -87,12 +87,12 @@ public:
     void startTest() { tN = 0; tRun = 0; tNoise = 0; testMs = 0; testState = 1; }
 private:
     std::mutex mx; std::shared_ptr<AudioStream> in, out; std::unique_ptr<LatencyTuner> tuner; std::vector<float> inBuf; int nIn = 1; bool primed = false; float mono[512], L[512], R[512]; size_t dp = 0; int tN = 0, tRun = 0; float tNoise = 0, tRes[5];
-    // Ukázka nepotřebuje okamžitou odezvu, proto se počítá 100 ms napřed ve vlastním vlákně. Krátké zaváhání telefonu pak není slyšet.
-    static constexpr uint32_t AH = 16384, LEAD = 4800; std::vector<float> ahB = std::vector<float>(2 * AH, 0.f); std::atomic<uint32_t> ahW{0}, ahR{0}; std::atomic<bool> ahRun{false}; std::thread ahT; bool pinned = false;
+    // Ukázka nepotřebuje okamžitou odezvu, proto se počítá 100 ms napřed ve vlastním vlákně. Krátké zaváhání telefonu pak není slyšet, a když nestačí, náskok se sám prodlouží až na půl vteřiny.
+    static constexpr uint32_t AH = 32768; std::atomic<uint32_t> lead{4800}; std::vector<float> ahB = std::vector<float>(2 * AH, 0.f); std::atomic<uint32_t> ahW{0}, ahR{0}; std::atomic<bool> ahRun{false}; std::thread ahT; bool pinned = false;
     void demoIn(float *x, int m) { memset(x, 0, sizeof(float) * m); std::unique_lock<std::mutex> g(demoMx, std::try_to_lock); if (g.owns_lock() && !demo.empty()) for (int i = 0; i < m; i++) { if (dp >= demo.size() + 24000) dp = 0; x[i] = dp < demo.size() ? demo[dp] : 0; dp++; } }
     void ahead() {
         flushDenormals(); fastThread(true); float x[192], l[192], r[192];
-        while (ahRun) { uint32_t w = ahW; if (w - ahR >= LEAD) { std::this_thread::sleep_for(std::chrono::milliseconds(3)); continue; } demoIn(x, 192); eng.process(x, l, r, 192); for (int i = 0; i < 192; i++) { uint32_t k = (w + i) & (AH - 1); ahB[2 * k] = l[i]; ahB[2 * k + 1] = r[i]; } ahW = w + 192; }
+        while (ahRun) { uint32_t w = ahW; if (w - ahR >= lead) { std::this_thread::sleep_for(std::chrono::milliseconds(3)); continue; } demoIn(x, 192); eng.process(x, l, r, 192); for (int i = 0; i < 192; i++) { uint32_t k = (w + i) & (AH - 1); ahB[2 * k] = l[i]; ahB[2 * k + 1] = r[i]; } ahW = w + 192; }
     }
     void closeAll() { if (out) { out->stop(); out->close(); } if (in) { in->stop(); in->close(); } tuner.reset(); out.reset(); in.reset(); if (ahRun) { ahRun = false; if (ahT.joinable()) ahT.join(); } }
     void readInput(AudioStream *is, int m) {
