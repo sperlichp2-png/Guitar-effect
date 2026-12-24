@@ -79,6 +79,12 @@ with SP() as p:
     # průvodce: karta, sám najde vstup, změří sílu; bez karty se vrátí k ukázce
     J("ST.on=0;ST.c1=0;ST.c2=0;ST.im=0;DV=DV.slice(2);dev.ch=0;src='auto';usbW=false");J("setSrc('live')");assert g.is_visible('#gui') and J('ST.on')==0;sh('g1');J("onNative('back','')");assert J('src')=='auto'
     J("setSrc('live');DV=[{id:3,in:true,kind:'usb'},{id:4,in:false,kind:'usb'}];onNative('devices','')");assert J('ST.on')==1;J("ST.c2=.3");g.wait_for_timeout(900);assert J('dev.ch')==1 and J('gs.ch')==1;J("ST.im=.09");g.click('#gcal');g.wait_for_timeout(6400);assert J('gs.ok') and abs(J('G.in')-12)<.6,J('G.in');sh('g2');g.locator('#gui .btn.pri').last.click();assert not g.is_visible('#gui') and J('src')=='live'
+    # kytara v druhém vstupu, než je zvolený: appka přepne sama; hluk na obou nepřepíná
+    J("dev.ch=0;ST.c1=.001;ST.c2=.2");g.wait_for_timeout(2500);assert J('dev.ch')==1 and 'vstupu 2' in g.inner_text('#toast span');J("dev.ch=0;ST.c1=.05;ST.c2=.2");g.wait_for_timeout(2000);assert J('dev.ch')==0;J("ST.c1=.2;ST.c2=.001")
+    # výstup do kytarového aparátu vynechá reprobox
+    J("shut();page('set');sop=new Set(['dev']);settings();LOG=[]");g.locator('text=Kytarový aparát').first.click();assert J("opt.amp")==1 and J("LOG.some(x=>x[0]==='global'&&x[1]===6&&x[2]===1)"),J('LOG');sh('amp');J("page('rig')");assert J("(mute(cur.r.find(b=>b.t==='cab'))||[''])[0]").startswith('Reprobox teď appka');J("opt.amp=0;save('opt',opt);globals()")
+    # dlouhý stisk pedálu, když prst už zmizel: nic nespadne a nezůstane tažení
+    J("page('rig');view('board')");assert J("(()=>{const e=document.querySelector('.pd[data-i=\"0\"]');e.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:77,clientX:50,clientY:300}));return !!e})()");g.wait_for_timeout(700);assert J("!drag");J("view('list')")
     # praskání nabídne zklidnění
     J("dev.buf=0;ST.xruns=0;xr=null");g.wait_for_timeout(6300);J("ST.xruns=40");g.wait_for_timeout(6400);assert 'vynechává' in g.inner_text('#toast span');g.click('#toast button');assert J('dev.buf')==3
     # rozepsaná úprava přežije zavření

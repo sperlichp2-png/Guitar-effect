@@ -240,7 +240,7 @@ public class MainActivity extends Activity {
         auth.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest q) {
                 String s = q.getUrl().toString();
-                if (s.startsWith(REDIRECT)) { closeAuth(); say("oauth", s); return true; }
+                if (s.startsWith(REDIRECT)) { root.post(new Runnable() { @Override public void run() { closeAuth(); } }); say("oauth", s); return true; }
                 return !"https".equals(q.getUrl().getScheme());
             }
         });

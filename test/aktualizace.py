@@ -44,8 +44,8 @@ def klepni(vzor,cas=40):
 print('INFO  pred:',ver(),J('A.version()'),file=out,flush=True)
 x=J("A.save('updTest','http://10.0.2.2:8099/latest');dirty=false;pick('zakk');write(null,'Muj zvuk po aktualizaci');0"); print('INFO  priprava',x,file=out,flush=True)
 J("document.querySelectorAll('.sh.on').forEach(e=>e.classList.remove('on'));page('set');updCheck(true)"); ck(wait("isNew()&&document.querySelector('#bs.on')&&document.querySelector('#bs h3').textContent",15)=='Nová verze 1.0.9999','najde novou verzi'); ck(J("document.querySelectorAll('#bs .nt').length")==2,'ukaze novinky'); snimek('a1-nova-verze')
-kde['hash']='0'*64; J("updCheck(true)"); time.sleep(3); J("updGo()"); ck(wait("document.querySelector('#toast span').textContent.includes('poškozený')",60) is not None,'poskozeny soubor odmitne'); kde['hash']=None
-kde['apk']='cizi'; J("updCheck(true)"); time.sleep(3); J("updGo()"); ck(wait("document.querySelector('#toast span').textContent.includes('jiný podpis')",60) is not None,'cizi podpis odmitne')
+kde['hash']='0'*64; J("updCheck(true)"); time.sleep(3); J("updGo()"); ck(wait("updE.includes('poškozený')",60) is not None,'poskozeny soubor odmitne'); kde['hash']=None
+kde['apk']='cizi'; J("updCheck(true)"); time.sleep(3); J("updGo()"); ck(wait("updE.includes('jiný podpis')",60) is not None,'cizi podpis odmitne')
 def pripoj():
     global w
     for _ in range(20):

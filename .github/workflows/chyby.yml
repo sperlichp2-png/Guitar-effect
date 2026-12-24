@@ -1,0 +1,27 @@
+name: Hledání chyb
+on: { push: { branches: [pokus] }, workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  chyby:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: third_party, key: "knihovny-${{ hashFiles('tools/knihovny.sh') }}" }
+      - run: tools/knihovny.sh
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;27.2.12479018" "cmake;3.22.1" "platforms;android-34" "build-tools;34.0.0" > /dev/null
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.10.2' }
+      - run: |
+          mkdir -p /tmp/vysl; ABI=x86_64 gradle assembleDebug lintDebug --no-daemon -q --continue || true
+          cp app/build/reports/lint-results-debug.txt app/build/intermediates/lint_intermediate_text_report/debug/*/*.txt /tmp/vysl/ 2>/dev/null || true; find app/build -name "lint*.txt" -exec cp {} /tmp/vysl/ \; ; find app/build -name "lint-results-debug.xml" -exec cp {} /tmp/vysl/ \; || true
+      - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        timeout-minutes: 25
+        with: { api-level: 34, target: google_apis, arch: x86_64, profile: pixel_6, emulator-options: "-no-window -gpu swangle_indirect -no-boot-anim -camera-back none", script: sh test/opice.sh }
+      - if: always()
+        run: |
+          mkdir -p vysl; cp -r /tmp/vysl/. vysl/ 2>/dev/null || true; cd vysl; git init -qb vysledky-chyby; git add -A; git -c user.name=bot -c user.email=bot@example.com commit -qm "Hledání chyb" --allow-empty
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" vysledky-chyby

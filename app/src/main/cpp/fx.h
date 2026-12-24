@@ -16,6 +16,7 @@ struct Fx {
     virtual void upd() {}
     virtual void prep() {}                               // delší výpočet po změně, volá ho vlákno s nastavením
     virtual void run(float *L, float *R, int n, bool &st) = 0;
+    virtual bool cabinet() const { return false; }       // reprobox: do kytarového aparátu se vynechá
     virtual bool tails() const { return false; }          // blok si řeší vypnutí sám, dozvuk doznívá
     void set(int i, float v) { if (i >= 0 && i < NP && std::isfinite(v)) { tgt[i] = v; ver++; } }
     void host(float *L, float *R, int n, bool &st) {
@@ -151,7 +152,7 @@ struct Amp : Fx {                                         // gain,basy,středy,v
     }
 };
 struct Cab : Fx {                                         // poměr IR B, dolní řez Hz, horní řez Hz, hlasitost dB, rozprostření
-    Fir f[4]; bool a = false, b = false; Biquad lo[2], hi[2], hi2[2]; float lv = 1;
+    Fir f[4]; bool a = false, b = false; Biquad lo[2], hi[2], hi2[2]; float lv = 1; bool cabinet() const override { return true; }
     void load(int k, const IrData &d) { for (int c = 0; c < 2; c++) { Fir &x = f[2 * k + c]; const auto &s = c && !d.r.empty() ? d.r : d.l; x.n = std::min((int) s.size(), (int) Fir::MAXN); std::copy(s.begin(), s.begin() + x.n, x.h.begin()); } (k ? b : a) = true; }
     void upd() override { for (int c = 0; c < 2; c++) { lo[c].hp(std::max(20.f, p[1]), .7, SR); hi[c].lp(clampf(p[2], 1000, 20000), .55, SR); hi2[c].lp(clampf(p[2] * 1.1f, 1000, 20000), 1.2, SR); } lv = db(p[3]); }
     void run(float *L, float *R, int n, bool &st) override {

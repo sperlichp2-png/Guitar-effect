@@ -21,7 +21,10 @@ const NAVOD=[
  ['h','Když změníš kytaru nebo GAIN'],
  'Pusť průvodce znovu a dej **Změřit**. Aparáty reagují na sílu signálu, takže špatně změřená síla znamená moc nebo málo zkreslení.',
  ['h','Bedny místo sluchátek'],
- 'Aktivní studiové bedny zapoj do dvou výstupů vzadu, hlasitost řídí knoflík **OUTPUT**. U kytarového komba použij vstup RETURN a v řetězci vypni **Reprobox**, protože kombo má vlastní.',
+ 'Aktivní studiové bedny zapoj do dvou výstupů vzadu, hlasitost řídí knoflík **OUTPUT**.',
+ ['h','Do velkého kytarového aparátu'],
+ ['1','V Nastavení → Zvuková karta přepni **Co je na konci kabelu** na **Kytarový aparát**. Appka vynechá reprobox, protože aparát má vlastní.','Hlasitost na aparátu i **OUTPUT** na kartě stáhni na nulu.','Kytarovým kabelem propoj levý výstup vzadu na kartě s konektorem **RETURN** (FX, efektová smyčka) na aparátu. Hraje pak zvuk z appky a aparát ho jen zesílí.','Nemá RETURN? Zapoj do běžného vstupu, na aparátu nastav čistý kanál a **OUTPUT** přidávej opatrně. Aparát k zvuku přidá svoji barvu.'],
+ ['!','Nikdy nepropojuj výstup aparátu pro reproduktor (SPEAKER OUT) se zvukovkou. Zničil bys ji.'],
  ['h','Baterie'],
  'Karta si bere proud z telefonu. Na delší hraní se hodí USB-C rozbočovač s nabíjením, do kterého zapojíš nabíječku i kartu.']],
 ['aparat','Co je na hlavní obrazovce','Odshora dolů',[

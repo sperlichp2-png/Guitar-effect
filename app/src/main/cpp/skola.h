@@ -64,9 +64,9 @@ struct School {
         std::unique_lock<std::mutex> g(mx, std::try_to_lock); if (g.owns_lock() && arm) { arm = false; const int was = md; md = wm; mode = md; passes = 0; if (md) { spb = 60 / bpm * SR; pos = -(int64_t) std::llround(ci * spb); if (md < 3) { dr.bpm = (float) bpm; dr.vol = dv; dr.startAt = 0; if (dr.last == (ci ? 0 : pat)) dr.last = -2; dr.pat = ci ? 0 : pat; } fast = slow = top = h1 = h2 = 0; since = 99999; hw = 0; hr = 0; } else if (was) dr.pat = -1; }
         if (!md) return; if (md == 1 || !live) memset(x, 0, sizeof(float) * (size_t) m);
         if (md < 3 && pos <= 0 && pos + m > 0 && ci && pat != 0 && !passes) { dr.startAt = (float) (pos / spb); dr.pat = pat; }
-        const int L = (int) d.size(); const bool ok = g.owns_lock() && L > 0;
+        const int L = g.owns_lock() ? (int) d.size() : len.load(); const bool ok = g.owns_lock() && L > 0;
         for (int i = 0; i < m; i++, pos++) {
-            if (md < 3 && L > 0 && pos >= L) { pos -= L; passes++; }
+            if (md < 3 && L > 0 && pos >= L) { pos %= L; passes++; }   // příklad se mohl mezitím vyměnit za kratší
             if (md == 1) { if (ok && pos >= 0) x[i] = d[(size_t) pos] + (passes > 0 && pos < (int64_t) tl.size() ? tl[(size_t) pos] : 0.f); }
             else if (live) { listen(x[i], pos + (int64_t) L * passes); }
         }

@@ -98,7 +98,7 @@ struct Track {
         posn = (int) p;
     }
     void run(float *L, float *R, int n) {
-        int s = seek.exchange(-1); if (s >= 0) { p = std::min(s, std::max(0, total - 1)); posn = (int) p; prev = -1; } if (!play || !total) return; std::unique_lock<std::mutex> g(mx, std::try_to_lock); if (!g.owns_lock()) return;
+        std::unique_lock<std::mutex> g(mx, std::try_to_lock); if (!g.owns_lock()) return; int s = seek.exchange(-1); if (s >= 0) { p = std::min(s, std::max(0, total - 1)); posn = (int) p; prev = -1; } if (!play || !total) return;
         float v = vol, sp = clampf(speed, .4f, 1.5f); for (int i = 0; i < n && play; i++) { if (oi >= H) hop(sp); L[i] += v * out[2 * oi]; R[i] += v * out[2 * oi + 1]; oi++; }
     }
 };

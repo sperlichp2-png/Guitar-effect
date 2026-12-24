@@ -21,7 +21,6 @@ import android.os.ParcelUuid;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.Map;
 
 /** MIDI pedály přes USB i Bluetooth. Zprávy předává jako tři čísla. */
@@ -32,16 +31,18 @@ final class Midi {
     private final Context ctx;
     private final Out out;
     private final Handler h = new Handler(Looper.getMainLooper());
-    private final Map<String, MidiDevice> open = new HashMap<>();
+    private final Map<String, MidiDevice> open = new java.util.concurrent.ConcurrentHashMap<>();   // čte ho i vlákno stránky
+    private MidiManager.DeviceCallback cb;
     private ScanCallback scan;
 
     Midi(Context c, Out o) {
         ctx = c; out = o; mm = (MidiManager) c.getSystemService(Context.MIDI_SERVICE);
         if (mm == null) return;
-        mm.registerDeviceCallback(new MidiManager.DeviceCallback() {
+        cb = new MidiManager.DeviceCallback() {
             @Override public void onDeviceAdded(MidiDeviceInfo i) { openInfo(i); }
             @Override public void onDeviceRemoved(MidiDeviceInfo i) { close(key(i)); }
-        }, h);
+        };
+        mm.registerDeviceCallback(cb, h);
         for (MidiDeviceInfo i : mm.getDevices()) openInfo(i);
     }
     private static String key(MidiDeviceInfo i) { return "" + i.getId(); }
@@ -85,7 +86,7 @@ final class Midi {
         } catch (SecurityException e) { out.state("Chybí povolení k Bluetooth."); }
     }
     private void stopScan(BluetoothLeScanner s) { if (scan != null) { try { s.stopScan(scan); } catch (RuntimeException ignored) { } scan = null; } }
-    void closeAll() { for (MidiDevice d : open.values()) try { d.close(); } catch (IOException ignored) { } open.clear(); }
+    void closeAll() { if (mm != null && cb != null) mm.unregisterDeviceCallback(cb); for (MidiDevice d : open.values()) try { d.close(); } catch (IOException ignored) { } open.clear(); }
 
     private final class Parser extends MidiReceiver {
         private int st, a = -1;
