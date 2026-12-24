@@ -1,0 +1,41 @@
+OK    uvitani pri prvnim spusteni
+INFO      3 s snimek 1-uvitani za 1.9 s, okno odpovida: True
+INFO      9 s snimek 2-poslech za 1.0 s, okno odpovida: True
+OK    vlastni pisma
+OK    textury
+INFO     12 s snimek 3-pedaly za 1.0 s, okno odpovida: True
+INFO     14 s snimek 4-ladeni za 0.7 s, okno odpovida: True
+INFO     16 s snimek 5-podium za 1.1 s, okno odpovida: True
+INFO     18 s snimek 6-vybava za 0.7 s, okno odpovida: True
+INFO     20 s snimek 7-nastaveni za 0.7 s, okno odpovida: True
+INFO     22 s snimek 8-seznam za 0.9 s, okno odpovida: True
+INFO  snimku za sekundu, nejdelsi mezera ms: [60, 67]
+OK    zvuk bezi
+OK    prepnuti 86 zvuku, ticho u [], zatez 0.01 az 0.29
+OK    zadny soubor nechybi
+OK    vypnuti reproboxu meni zvuk o 7 dB
+OK    knoflik vysky meni zvuk o 11 dB
+OK    minuta ukazky, vypadky 0, xruns 0, zatez 0.20, jadro 0, rychle 0
+OK    nahravani bezi
+OK    nahravka ulozena: {"n":"Zkouska","s":3.016,"u":"content://media/external_primary/audio/media/1000000019","d":"content://media/external_primary/audio/media/1000000020"}
+OK    rozbaleni skladby
+OK    delka skladby 144768
+OK    skladba hraje zpomalene
+OK    stazeni bedny z GitHubu: [["import","{\"id\":\"u:26114453-101_Dtar_Parlor-_ir.wav\",\"n\":\"Zkusebni bedna\",\"k\":\"ir\",\"t\":0,\"src\":\"test\"}"]]
+OK    stazeni aparatu .nam: [["import","{\"id\":\"u:ba7e331c-c.nam\",\"n\":\"Zkusebni aparat\",\"k\":\"amp\",\"t\":-4.408540725708008,\"src\":\"test\"}"]]
+OK    stazeni modelu A2: [["import","{\"id\":\"u:fb05c4fc-j.nam\",\"n\":\"Zkusebni A2\",\"k\":\"amp\",\"t\":4.180135250091553,\"src\":\"test\"}"]]
+OK    prihlasovaci klice
+OK    bici
+OK    looper
+OK    zivy vstup z mikrofonu:  {'on': 1, 'lost': 0, 'live': 1, 'lat': 183.644, 'xruns': 1, 'drops': 28, 'burst': 960, 'fast': 0, 'mmap': 0, 'in': 0.000319497, 'im': 0.000322897, 'out': 3.03708e-11, 'cpu': 0.107605, 'cpuMax': 1.76888, 'core': 0, 'big': 0, 'c1': 0.000244141, 'c2': 0.000244141, 'test': 0, 'testMs': 0, 'ls': 0, 'll': 0, 'lp': 0, 'lt': 0, 'lm': 0, 'beat': -1, 'tp': 67200, 'tt': 144768, 'tr': 0, 'rec': 0}
+OK    chybejici soubor ohlasen
+OK    rychly seznam zvuku
+OK    stranka rig
+OK    stranka lib
+OK    stranka too
+OK    stranka set
+OK    appka nespadla
+chyb zatim 0
+INFO    195 s snimek 9-pruvodce za 0.7 s, okno odpovida: True
+OK    pruvodce bez karty vrati ukazku
+chyb 0
