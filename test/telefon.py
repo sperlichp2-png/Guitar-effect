@@ -49,7 +49,9 @@ ck(J("page('rig');qf='all';view('list');(e=>{e.firstChild.click();return cur.id=
 # Kytarová škola a podkresy ve skutečném zvukovém jádře
 J("EV=[];src='auto';dirty=false;pick('may');SK.from='zac';schoolPage();if(!on)start()"); wait('on'); snim('10-skola',"page('sko')")
 J("skV=[];SK.own=1;lesson('drzeni');SK.xdrzeni=0;skDraw();document.querySelector('#les .ctl .btn').click()"); ck(wait("S.sm===1&&S.sp>0",20) is not None,'priklad zni po odpocitani'); hz=[J("A.pitch()") or 0 for _ in range(6) if time.sleep(.25) is None]; ck(any(abs(h-82.4)<2 for h in hz),f'lekce hraje strunu E: {[round(h,1) for h in hz]}'); snim('11-lekce')
-J("SK.own=0;skV=[];SK.xkapela=1;lesson('kapela');document.querySelector('#les .ctl .btn').click()"); wait("S.sm===1&&S.sp>0",20); d0=json.loads(J("A.status()")); time.sleep(20); d1=json.loads(J("A.status()")); ck(d1['sm']==1 and d1['out']>.01 and d1['drops']-d0['drops']<4,f"20 s cviceni pres aparat, vypadky {d1['drops']-d0['drops']}, zatez {d1['cpu']:.2f}")
+J("SK.own=0;skV=[];SK.xkapela=1;lesson('kapela');document.querySelector('#les .ctl .btn').click()"); wait("S.sm===1&&S.sp>0",20); d0=json.loads(J("A.status()")); tl=[]
+for _ in range(10): time.sleep(2); tl.append(json.loads(J("A.status()"))['drops']-d0['drops'])
+d1=json.loads(J("A.status()")); print('INFO  vypadky po 2 s',tl,file=out,flush=True); ck(d1['sm']==1 and d1['out']>.01 and d1['drops']-d0['drops']<4,f"20 s cviceni pres aparat, vypadky {d1['drops']-d0['drops']}, zatez {d1['cpu']:.2f}")
 J("document.querySelectorAll('#les .ctl .btn')[1].click()"); ck(wait("S.sm===2&&S.sp>0",20) is not None,'hrani s bicimi'); J("skV=[];skLeave()"); ck(wait("S.sm===0",5) is not None,'zavreni skoly zastavi cviceni')
 for l in ['blues','t-intervaly','jmay','sweep']: ck(not str(J(f"skV=[];lesson('{l}')")).startswith('VYJIMKA'),'lekce '+l)
 J("skV=[];skLeave();EV=[];page('too');tl='bck';pk.id='metbal';pk.s={};tools()"); t1=time.time(); J("pkMake(1)"); ck(wait("EV.some(e=>e[0]==='band'&&e[1]==='ok')",40) is not None,f'podkres spocitany za {time.time()-t1:.1f} s'); ck(wait("S.tr&&S.tp>48000",15) is not None and abs(J("S.tt")/48000-83.5)<1,'podkres hraje'); snim('12-podkres')

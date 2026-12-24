@@ -95,7 +95,8 @@ private:
     void demoIn(float *x, int m) { memset(x, 0, sizeof(float) * m); std::unique_lock<std::mutex> g(demoMx, std::try_to_lock); if (g.owns_lock() && !demo.empty()) for (int i = 0; i < m; i++) { if (dp >= demo.size() + 24000) dp = 0; x[i] = dp < demo.size() ? demo[dp] : 0; dp++; } }
     void ahead() {
         flushDenormals(); fastThread(true); float x[192], l[192], r[192];
-        while (ahRun) { uint32_t w = ahW; if (w - ahR >= lead) { std::this_thread::sleep_for(std::chrono::milliseconds(3)); continue; } if (source == 1) demoIn(x, 192); else memset(x, 0, sizeof x); school.run(x, 192, eng.drums, false); eng.process(x, l, r, 192); for (int i = 0; i < 192; i++) { uint32_t k = (w + i) & (AH - 1); ahB[2 * k] = l[i]; ahB[2 * k + 1] = r[i]; } ahW = w + 192; }
+        while (ahRun) { uint32_t w = ahW, ld = lead; if (school.mode || eng.track.play) ld = std::max(ld, 14400u); if (w - ahR >= ld) {   // u příkladů a podkresů nikdo nečeká na odezvu, náskok smí být větší
+                std::this_thread::sleep_for(std::chrono::milliseconds(3)); continue; } if (source == 1) demoIn(x, 192); else memset(x, 0, sizeof x); school.run(x, 192, eng.drums, false); eng.process(x, l, r, 192); for (int i = 0; i < 192; i++) { uint32_t k = (w + i) & (AH - 1); ahB[2 * k] = l[i]; ahB[2 * k + 1] = r[i]; } ahW = w + 192; }
     }
     void closeAll() { if (out) { out->stop(); out->close(); } if (in) { in->stop(); in->close(); } tuner.reset(); out.reset(); in.reset(); if (ahRun) { ahRun = false; if (ahT.joinable()) ahT.join(); } }
     void readInput(AudioStream *is, int m) {
