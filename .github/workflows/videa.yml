@@ -1,0 +1,12 @@
+name: Kontrola videí
+on: { push: { branches: [videa] }, workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  videa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir vysl; node test/videa.js > vysl/videa.txt; tail -1 vysl/videa.txt
+          cd vysl; git init -qb vysledky-videa; git add -A; git -c user.name=bot -c user.email=bot@example.com commit -qm "Kontrola videí"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" vysledky-videa
