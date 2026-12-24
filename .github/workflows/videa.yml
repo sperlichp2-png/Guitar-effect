@@ -4,9 +4,12 @@ permissions: { contents: write }
 jobs:
   videa:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - run: |
-          mkdir vysl; node test/videa.js > vysl/videa.txt; tail -1 vysl/videa.txt
+          pip install -q playwright; mkdir vysl
+          node test/videa.js > vysl/videa.txt; tail -1 vysl/videa.txt
+          xvfb-run -a python3 test/videa_hraji.py > vysl/hraji.txt 2>&1 || true; tail -3 vysl/hraji.txt
           cd vysl; git init -qb vysledky-videa; git add -A; git -c user.name=bot -c user.email=bot@example.com commit -qm "Kontrola videí"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" vysledky-videa
