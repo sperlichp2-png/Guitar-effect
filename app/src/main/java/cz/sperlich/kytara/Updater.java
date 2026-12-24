@@ -2,6 +2,7 @@ package cz.sperlich.kytara;
 
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
@@ -45,38 +46,56 @@ final class Updater {
     String version() { try { PackageInfo p = mine(); return p.getLongVersionCode() + "|" + p.versionName; } catch (IOException e) { return "0|?"; } }
     private boolean debug() { return (c.getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0; }
     /** Adresa pro zkoušku ve virtuálním telefonu, ve vydané appce neplatí. */
-    private String test() { return debug() ? c.getSharedPreferences("studio", Context.MODE_PRIVATE).getString("updTest", "") : ""; }
+    private String test() { return debug() ? prefs().getString("updTest", "") : ""; }
     private void err(String t) { try { out.say(new JSONObject().put("st", "err").put("t", t)); } catch (JSONException ignored) { } }
     private static HttpURLConnection open(String u) throws IOException { HttpURLConnection h = (HttpURLConnection) new URL(u).openConnection(); h.setConnectTimeout(15000); h.setReadTimeout(30000); h.setRequestProperty("User-Agent", "AparatoveStudio"); return h; }
 
+    private SharedPreferences prefs() { return c.getSharedPreferences("studio", Context.MODE_PRIVATE); }
+
     synchronized void check() {
         if (busy) return;
-        String t = test();
-        try {
-            HttpURLConnection h = open(t.isEmpty() ? "https://api.github.com/repos/" + REPO + "/releases/latest" : t); h.setRequestProperty("Accept", "application/vnd.github+json");
-            int r = h.getResponseCode(); if (r != 200) { err(r == 403 || r == 429 ? "GitHub teď odmítá další dotazy. Zkus to za hodinu." : "GitHub neodpověděl (" + r + "). Zkus to za chvíli."); return; }
-            JSONObject o; try (InputStream in = h.getInputStream()) { o = new JSONObject(new String(MainActivity.readAll(in), StandardCharsets.UTF_8)); }
-            Matcher m = Pattern.compile("v(\\d+\\.\\d+\\.(\\d+))").matcher(o.getString("tag_name")); if (!m.matches()) throw new JSONException("tag");
-            long now = mine().getLongVersionCode(); JSONArray a = o.getJSONArray("assets"); url = "";
-            for (int i = 0; i < a.length(); i++) { JSONObject x = a.getJSONObject(i); if (!SOUBOR.equals(x.optString("name"))) continue; String u = x.getString("browser_download_url"); if (t.isEmpty() && !u.startsWith("https://github.com/" + REPO + "/releases/download/")) continue; url = u; size = x.getLong("size"); hash = x.optString("digest").replace("sha256:", "").toLowerCase(Locale.ROOT); }
-            code = Long.parseLong(m.group(2)); if (code <= now) file(c).delete();
-            out.say(new JSONObject().put("st", "info").put("code", url.isEmpty() ? now : code).put("name", m.group(1)).put("notes", o.optString("body")).put("size", size));
-        } catch (IOException e) { err("Nejde se připojit na GitHub. Zkontroluj internet."); } catch (JSONException e) { err("Odpověď z GitHubu nedává smysl. Zkus to za chvíli."); }
+        String e; try { e = find(); } catch (RuntimeException x) { e = "Kontrola se nepovedla (" + x.getClass().getSimpleName() + ")."; }
+        if (!e.isEmpty()) err(e);
     }
 
+    /** Zjistí poslední vydání, zapamatuje si adresu souboru a ohlásí ho. Prázdný text = v pořádku. */
+    private String find() {
+        String t = test(), name, notes = "", u = "", h = ""; long n = 0;
+        try {
+            HttpURLConnection q = open(t.isEmpty() ? "https://api.github.com/repos/" + REPO + "/releases/latest" : t); q.setRequestProperty("Accept", "application/vnd.github+json");
+            int r = q.getResponseCode();
+            if (r == 200) {
+                JSONObject o; try (InputStream in = q.getInputStream()) { o = new JSONObject(new String(MainActivity.readAll(in), StandardCharsets.UTF_8)); }
+                name = o.getString("tag_name"); notes = o.optString("body"); JSONArray a = o.getJSONArray("assets");
+                for (int i = 0; i < a.length(); i++) { JSONObject x = a.getJSONObject(i); if (!SOUBOR.equals(x.optString("name"))) continue; String v = x.getString("browser_download_url"); if (t.isEmpty() && !v.startsWith("https://github.com/" + REPO + "/releases/download/")) continue; u = v; n = x.getLong("size"); h = x.optString("digest").replace("sha256:", "").toLowerCase(Locale.ROOT); }
+            } else {
+                // GitHub omezuje počet dotazů na jednu síť, u mobilních operátorů ji sdílí hodně lidí. Stránka vydání omezená není a na poslední verzi přesměruje.
+                q = open(t.isEmpty() ? "https://github.com/" + REPO + "/releases/latest" : t.replace("/latest", "/web")); q.setInstanceFollowRedirects(false); int w = q.getResponseCode(); String l = q.getHeaderField("Location"); int k = l == null ? -1 : l.lastIndexOf("/tag/");
+                if (k < 0) return "GitHub neodpověděl (" + r + ", " + w + "). Zkus to za chvíli.";
+                name = l.substring(k + 5); u = l.substring(0, k) + "/download/" + name + "/" + SOUBOR; if (t.isEmpty() && !u.startsWith("https://github.com/" + REPO + "/releases/download/")) return "GitHub odpověděl nečekanou adresou.";
+            }
+            Matcher m = Pattern.compile("v(\\d+\\.\\d+\\.(\\d+))").matcher(name); if (!m.matches()) return "Odpověď z GitHubu nedává smysl. Zkus to za chvíli.";
+            long now = mine().getLongVersionCode(); code = Long.parseLong(m.group(2)); url = u; size = n; hash = h; if (code != prefs().getLong("updCode", 0)) file(c).delete();
+            out.say(new JSONObject().put("st", "info").put("code", url.isEmpty() ? now : code).put("name", m.group(1)).put("notes", notes).put("size", size)); return "";
+        } catch (IOException e) { return "Nejde se připojit na GitHub. Zkontroluj internet."; } catch (JSONException e) { return "Odpověď z GitHubu nedává smysl. Zkus to za chvíli."; }
+    }
+
+    /** Stáhne poslední vydání. Adresu si klidně zjistí sám: po zavření appky ji nezná. */
     void get() {
         synchronized (this) { if (busy) return; busy = true; }
-        File f = file(c);
+        File f = file(c), t = new File(c.getCacheDir(), "aktualizace.part");
         try {
-            if (url.isEmpty()) { err("Nejdřív zkontroluj, jestli je nová verze."); return; }
-            HttpURLConnection h = open(url); if (h.getResponseCode() != 200) { err("Stažení se nepovedlo (" + h.getResponseCode() + ")."); return; }
+            if (url.isEmpty()) { String e = find(); if (!e.isEmpty()) { err(e); return; } if (url.isEmpty()) { err("U posledního vydání chybí soubor s appkou."); return; } }
+            HttpURLConnection h = open(url); int r = h.getResponseCode(); if (r != 200) { url = ""; err("Stažení se nepovedlo (" + r + "). Zkus to znovu."); return; }
+            if (size <= 0) size = h.getContentLength(); if (size <= 0 || size > 300000000) { err("GitHub nepověděl velikost souboru. Zkus to znovu."); return; }
             MessageDigest d = MessageDigest.getInstance("SHA-256"); long n = 0; int last = -1;
-            try (InputStream in = h.getInputStream(); OutputStream o = new FileOutputStream(f)) { byte[] b = new byte[65536]; int k; while ((k = in.read(b)) > 0) { n += k; if (n > size) break; o.write(b, 0, k); d.update(b, 0, k); int p = (int) (99 * n / Math.max(1, size)); if (p != last) { last = p; out.say(new JSONObject().put("st", "get").put("p", p)); } } }
+            try (InputStream in = h.getInputStream(); OutputStream o = new FileOutputStream(t)) { byte[] b = new byte[65536]; int k; while ((k = in.read(b)) > 0) { n += k; if (n > size) break; o.write(b, 0, k); d.update(b, 0, k); int p = (int) (99 * n / size); if (p != last) { last = p; out.say(new JSONObject().put("st", "get").put("p", p)); } } }
             StringBuilder s = new StringBuilder(); for (byte x : d.digest()) s.append(String.format(Locale.ROOT, "%02x", x));
-            if (n != size || (!hash.isEmpty() && !hash.contentEquals(s))) { f.delete(); err("Soubor se stáhl poškozený. Zkus to znovu."); return; }
-            String e = suits(f); if (!e.isEmpty()) { f.delete(); err(e); return; }
-            out.say(new JSONObject().put("st", "ready"));
-        } catch (IOException e) { f.delete(); err("Stahování se přerušilo. Zkus to znovu."); } catch (JSONException | java.security.NoSuchAlgorithmException e) { err("Stažení se nepovedlo."); } finally { synchronized (this) { busy = false; } }
+            if (n != size || (!hash.isEmpty() && !hash.contentEquals(s))) { url = ""; err("Soubor se stáhl poškozený. Zkus to znovu."); return; }
+            String e = suits(t); if (!e.isEmpty()) { err(e); return; }
+            f.delete(); if (!t.renameTo(f)) { err("Soubor se nepodařilo uložit. Uvolni místo v telefonu."); return; }
+            prefs().edit().putLong("updCode", code).apply(); out.say(new JSONObject().put("st", "ready"));
+        } catch (IOException e) { err("Stahování se přerušilo. Zkus to znovu."); } catch (JSONException | java.security.NoSuchAlgorithmException | RuntimeException e) { err("Stažení se nepovedlo (" + e.getClass().getSimpleName() + ")."); } finally { t.delete(); synchronized (this) { busy = false; } }
     }
 
     /** Prázdný text, když se soubor dá nainstalovat přes tuhle appku. */
@@ -89,6 +108,7 @@ final class Updater {
         return a.equals(b) ? "" : "Nová verze má jiný podpis a přes tuhle se nenainstaluje. Zálohuj si zvuky, appku odinstaluj a novou nainstaluj ručně.";
     }
 
-    boolean ready() { return file(c).exists(); }
+    /** Je stažená a ověřená verze novější, než tahle? Přežije i zavření appky. */
+    boolean ready() { try { if (!file(c).exists()) return false; if (prefs().getLong("updCode", 0) > mine().getLongVersionCode()) return true; file(c).delete(); return false; } catch (IOException e) { return false; } }
     Intent installer() { return new Intent(Intent.ACTION_VIEW).setDataAndType(Uri.parse("content://" + c.getPackageName() + ".apk/" + SOUBOR), "application/vnd.android.package-archive").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION); }
 }

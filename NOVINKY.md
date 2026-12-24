@@ -1,6 +1,4 @@
-- **Red Special:** nový blok přepočítá tvou kytaru na tři snímače Briana Maye. Každý jde vypnout a obrátit mu fázi, stejně jako na jeho kytaře.
-- **Devět poloh podle skladeb:** Bohemian Rhapsody, Don’t Stop Me Now, Killer Queen, Another One Bites the Dust a další.
-- **Sedm zvuků Briana Maye** místo tří. Všechny jsou nově postavené na jiném snímku Voxu: míň ostré, zpěvnější a čistí se hlasitostí na kytaře.
-- **Výměna aparátu** je hned na hlavní obrazovce. V nabídce Slavné je přes dvacet aparátů s popisem, kdo na ně hrál.
-- **Vox AC30 s treble boosterem** si stáhneš z TONE3000 jedním klepnutím (potřebuje účet zdarma).
-- Podkresy k Queen nabízejí zvuk podle konkrétní písničky.
+- **Oprava aktualizací:** když se appka mezi nalezením a stažením nové verze zavřela, tlačítko Aktualizovat přestalo fungovat. Teď si adresu zjistí znovu sama.
+- Po povolení instalace telefon appku ukončí. Rozdělaná instalace se teď sama otevře, jakmile se vrátíš.
+- Aktualizace projde, i když GitHub odmítá dotazy z tvé sítě.
+- Chyba zůstane napsaná v okně a přibylo tlačítko **Stáhnout v prohlížeči**.

@@ -115,7 +115,9 @@ public class MainActivity extends Activity {
     /** Odkaz poslaný z YouTube přes Sdílet. */
     private static String sharedText(Intent i) { String t = i != null && Intent.ACTION_SEND.equals(i.getAction()) ? i.getStringExtra(Intent.EXTRA_TEXT) : null; return t == null ? "" : t.length() > 2000 ? t.substring(0, 2000) : t; }
     @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); String t = sharedText(i); if (!t.isEmpty()) say("share", t); }
-    @Override protected void onStart() { super.onStart(); video.resume(); js("window.onNative&&onNative('resume','')"); }
+    @Override protected void onStart() { super.onStart(); video.resume(); js("window.onNative&&onNative('resume','')");
+        if (prefs.getBoolean("updPerm", false)) { if (upd.ready()) install(true); else prefs.edit().putBoolean("updPerm", false).apply(); }
+    }
     @Override protected void onStop() { video.pause(); if (!background) Native.stop(); super.onStop(); }
     @Override protected void onDestroy() { video.close(); Native.stop(); stopService(new Intent(this, AudioService.class)); am.unregisterAudioDeviceCallback(devCb); midi.closeAll(); web.destroy(); super.onDestroy(); }
     @Override public void onBackPressed() { if (auth != null) { closeAuth(); say("oauth", ""); } else say("back", ""); }
@@ -156,6 +158,16 @@ public class MainActivity extends Activity {
         } else if (r == REQ_SAVE && d.getData() != null) {
             try (OutputStream o = getContentResolver().openOutputStream(d.getData())) { o.write(saveText.getBytes(StandardCharsets.UTF_8)); say("saved", ""); } catch (IOException | RuntimeException e) { say("noSave", ""); }
         }
+    }
+
+    /** Instalace nové verze. Poprvé Android chce povolení; jakmile ho dostane, appku sám ukončí, proto se rozdělaná instalace pamatuje. */
+    private void install(boolean asked) {
+        if (!asked && !getPackageManager().canRequestPackageInstalls()) {
+            prefs.edit().putBoolean("updPerm", true).commit(); say("updPerm", "");
+            try { startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName()))); return; } catch (RuntimeException ignored) { }
+        }
+        prefs.edit().putBoolean("updPerm", false).commit();
+        try { startActivity(upd.installer()); } catch (RuntimeException e) { say("noInstall", ""); }
     }
 
     // --- soubory s aparáty a reproboxy ---
@@ -296,7 +308,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface public String shared() { String t = shared; shared = ""; return t; }
         /** Otevře stránku učitele nebo video v prohlížeči či YouTube. */
         @JavascriptInterface public void link(String u) {
-            Uri x = Uri.parse(u); if (!"https".equals(x.getScheme()) || x.getHost() == null || !LINKS.contains(x.getHost())) return;
+            Uri x = Uri.parse(u); if (!"https".equals(x.getScheme()) || x.getHost() == null || !(LINKS.contains(x.getHost()) || (x.getHost().equals("github.com") && String.valueOf(x.getPath()).startsWith("/" + Updater.REPO + "/")))) return;
             try { startActivity(new Intent(Intent.ACTION_VIEW, x)); } catch (RuntimeException e) { say("noLink", ""); }
         }
         @JavascriptInterface public String lessonHits() { return Native.lessonHits(); }
@@ -358,7 +370,8 @@ public class MainActivity extends Activity {
         @JavascriptInterface public String version() { return upd.version(); }
         @JavascriptInterface public void updCheck() { io.execute(new Runnable() { @Override public void run() { upd.check(); } }); }
         @JavascriptInterface public void updGet() { io.execute(new Runnable() { @Override public void run() { upd.get(); } }); }
-        @JavascriptInterface public boolean updInstall() { if (!upd.ready()) return false; runOnUiThread(new Runnable() { @Override public void run() { try { startActivity(upd.installer()); } catch (RuntimeException e) { say("noInstall", ""); } } }); return true; }
+        @JavascriptInterface public boolean updReady() { return upd.ready(); }
+        @JavascriptInterface public boolean updInstall() { if (!upd.ready()) return false; runOnUiThread(new Runnable() { @Override public void run() { install(false); } }); return true; }
 
         @JavascriptInterface public String midiList() { return midi.list(); }
         @JavascriptInterface public void midiBluetooth() { runOnUiThread(new Runnable() { @Override public void run() {

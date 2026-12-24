@@ -11,7 +11,7 @@ import android.provider.OpenableColumns;
 import java.io.File;
 import java.io.FileNotFoundException;
 
-/** Půjčí instalátoru stažený soubor s novou verzí. Nic jiného nevydá. */
+/** Půjčí instalátoru stažený soubor s novou verzí. Nic jiného nevydá. Otevřený je schválně: soubor je veřejný a instalátory výrobců ho předávají dalším procesům, které dočasné povolení nemají. */
 public class ApkProvider extends ContentProvider {
     @Override public boolean onCreate() { return true; }
     private static boolean ok(Uri u) { return ("/" + Updater.SOUBOR).equals(u.getPath()); }

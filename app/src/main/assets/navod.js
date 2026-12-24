@@ -136,7 +136,7 @@ const NAVOD=[
  'Podívej se, jestli má dost **Podílu**, a poslouchej ve sluchátkách. Noise gate je slyšet jen v pauzách.',
  ['>','Praskání a zpoždění','set-lat'],['>','Zvuková karta','set-dev']]],
 ['verze','Aktualizace','Nová verze přímo z appky',[
- 'Appka se po spuštění sama podívá, jestli je venku nová verze. Ručně to jde v Nastavení → Aktualizace, tam najdeš i číslo své verze. Zvuky a nastavení při tom zůstanou.',['>','Otevřít aktualizace','set-upd']]],
+ 'Appka se po spuštění sama podívá, jestli je venku nová verze. Ručně to jde v Nastavení → Aktualizace, tam najdeš i číslo své verze. Zvuky a nastavení při tom zůstanou.','Při první aktualizaci se telefon zeptá na povolení instalovat z tohoto zdroje. Povol ho a vrať se do appky, instalace se otevře sama. Kdyby se to zaseklo, použij v okně aktualizace **Stáhnout v prohlížeči** a stažený soubor otevři. Appku kvůli tomu neodinstalovávej.',['>','Otevřít aktualizace','set-upd']]],
 ]],
 ];
 if(typeof module!=='undefined')module.exports={NAVOD};

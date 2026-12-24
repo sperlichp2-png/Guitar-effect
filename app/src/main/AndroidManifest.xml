@@ -30,6 +30,6 @@
             </intent-filter>
         </activity>
         <service android:name=".AudioService" android:exported="false" android:foregroundServiceType="microphone|mediaPlayback" />
-        <provider android:name=".ApkProvider" android:authorities="${applicationId}.apk" android:exported="false" android:grantUriPermissions="true" />
+        <provider android:name=".ApkProvider" android:authorities="${applicationId}.apk" android:exported="true" android:grantUriPermissions="true" />
     </application>
 </manifest>
