@@ -1,5 +1,5 @@
 name: Kontrola videí
-on: { push: { branches: [videa] }, workflow_dispatch: {}, schedule: [{ cron: "17 4 3 * *" }] }
+on: { push: { branches: [videa] }, workflow_dispatch: {} }
 permissions: { contents: write }
 jobs:
   videa:
