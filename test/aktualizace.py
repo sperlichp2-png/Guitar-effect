@@ -40,11 +40,11 @@ def klepni(vzor,cas=40):
         time.sleep(1)
     return None
 print('INFO  pred:',ver(),J('A.version()'),file=out,flush=True)
-J("window.TT=[];if(!window._t){window._t=toast;toast=(...a)=>{TT.push(a[0]);return _t(...a)}};A.save('updTest','http://10.0.2.2:8099/latest');dirty=false;pick('zakk');write(null,'Muj zvuk po aktualizaci');0")
+x=J("A.save('updTest','http://10.0.2.2:8099/latest');dirty=false;pick('zakk');write(null,'Muj zvuk po aktualizaci');0"); print('INFO  priprava',x,file=out,flush=True)
 J("document.querySelectorAll('.sh.on').forEach(e=>e.classList.remove('on'));page('set');updCheck(true)"); ck(wait("isNew()&&document.querySelector('#bs.on')&&document.querySelector('#bs h3').textContent",15)=='Nová verze 1.0.9999','najde novou verzi'); ck(J("document.querySelectorAll('#bs .nt').length")==2,'ukaze novinky'); snimek('a1-nova-verze')
-kde['hash']='0'*64; J("updCheck(true)"); time.sleep(3); J("TT=[];updGo()"); ck('poškozený' in str(wait("TT.join()",60)),'poskozeny soubor odmitne'); kde['hash']=None
-kde['apk']='cizi'; J("updCheck(true)"); time.sleep(3); J("TT=[];updGo()"); ck('jiný podpis' in str(wait("TT.join()",60)),'cizi podpis odmitne')
-kde['apk']='nova'; J("updCheck(true)"); time.sleep(3); sh(f'adb shell appops set {P} REQUEST_INSTALL_PACKAGES allow'); J("TT=[];updGo()"); ck(wait("updP===100",60) is not None,'stahne a overi'); time.sleep(4); snimek('a2-instalator')
+kde['hash']='0'*64; J("updCheck(true)"); time.sleep(3); J("updGo()"); ck(wait("document.querySelector('#toast span').textContent.includes('poškozený')",60) is not None,'poskozeny soubor odmitne'); kde['hash']=None
+kde['apk']='cizi'; J("updCheck(true)"); time.sleep(3); J("updGo()"); ck(wait("document.querySelector('#toast span').textContent.includes('jiný podpis')",60) is not None,'cizi podpis odmitne')
+kde['apk']='nova'; J("updCheck(true)"); time.sleep(3); sh(f'adb shell appops set {P} REQUEST_INSTALL_PACKAGES allow'); J("updGo()"); ck(wait("updP===100",60) is not None,'stahne a overi'); time.sleep(4); snimek('a2-instalator')
 k=klepni('Update|Install|Aktualizovat|Nainstalovat'); print('INFO  v instalatoru klepnuto na',k,file=out,flush=True); time.sleep(12); snimek('a3-po-instalaci'); ck('versionCode=9999' in ver(),'nainstalovano pres starsi: '+ver())
 k=klepni('Open|Otevřít',15); print('INFO  po instalaci',k,file=out,flush=True)
 if not k: sh(f'adb shell am start -n {P}/.MainActivity')
