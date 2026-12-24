@@ -1,4 +1,7 @@
-- **Oprava aktualizací:** když se appka mezi nalezením a stažením nové verze zavřela, tlačítko Aktualizovat přestalo fungovat. Teď si adresu zjistí znovu sama.
-- Když telefon chce povolit instalaci, stačí to povolit a vrátit se. Instalace se otevře sama, i kdyby se appka mezitím zavřela.
-- Aktualizace projde, i když GitHub odmítá dotazy z tvé sítě.
-- Chyba zůstane napsaná v okně a přibylo tlačítko **Stáhnout v prohlížeči**.
+- **Nově: hraní do velkého aparátu.** V Nastavení → Zvuková karta přepni „Co je na konci kabelu“ na Kytarový aparát. Appka vynechá reprobox, protože aparát má vlastní. Zapojení je v Návodu.
+- **Vstup na zvukovce:** appka začíná na vstupu 1. Když je kytara ve druhém, přepne se sama.
+- **Hraní na pozadí** bez povoleného mikrofonu mohl Android ukončit i s celou appkou. Opraveno.
+- **Videa:** rychlost, hlasitost a smyčka nastavené během načítání se už neztratí.
+- Dlouhý stisk pedálu už nenechá pedál „přilepený“ k prstu.
+- Při výměně podkresu nebo cvičení za hry nemůže prasknout zvuk ani naskočit špatné místo.
+- Chybová hláška u aktualizace nezakrývá tlačítko pro stažení.
