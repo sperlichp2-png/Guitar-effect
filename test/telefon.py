@@ -29,5 +29,6 @@ J("EV=[];A.download('https://raw.githubusercontent.com/tone-3000/nam-wasm/main/l
 ck(J("A.pkce().split(' ').length")==2,'prihlasovaci klice'); J("dOn=true;dp.p=1;drumsGo()"); time.sleep(1.5); ck((J("JSON.parse(A.status()).beat") or 0)>=0,'bici'); J("dOn=false;drumsGo();A.loop(1)"); time.sleep(1.5); J("A.loop(1)"); time.sleep(.5); ck((J("JSON.parse(A.status()).ll") or 0)>40000 and J("JSON.parse(A.status()).ls")==2,'looper'); J("A.loop(3)")
 J("A.stop()"); time.sleep(.5); e=J("(()=>{const m=devs().find(d=>d.in&&d.kind==='mic'),o=devs().find(d=>!d.in);A.source(0);return A.start(m?m.id:0,o?o.id:0,true,false,0)})()"); time.sleep(2); s=json.loads(J("A.status()")); ck(e=='' and s['live']==1 and s['on']==1,f'zivy vstup z mikrofonu: {e} {s}')
 J("EV=[];A.rig('0\\n7|amp|1|neexistuje||1,1')"); ck(wait("EV.some(e=>e[0]==='missing')",5) is not None,'chybejici soubor ohlasen')
+ck(J("page('rig');qo=true;qf='all';quick();document.querySelectorAll('#qi button')[7].click();cur.id===document.querySelectorAll('#qi button')[7].dataset.id")==True,'rychly seznam zvuku');
 for p in ['rig','snd','lib','too','set']: ck(not str(J(f"page('{p}')")).startswith('VYJIMKA'),'stranka '+p)
 ck(sh('adb shell pidof cz.sperlich.kytara')==pid,'appka nespadla'); print('chyb',bad,file=out); out.close()
