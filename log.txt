@@ -1,0 +1,300 @@
+12-24 09:19:31.723   522  1843 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-24 09:19:31.733   522   551 I PackageWatchdog: Saving observer state to file
+12-24 09:19:31.761   522   551 I PackageWatchdog: Syncing state, reason: observing new packages
+12-24 09:19:31.773   522   551 D PackageWatchdog: rescue-party-observer added the following packages to monitor [com.android.settings]
+12-24 09:19:31.773   522   551 I PackageWatchdog: Syncing state, reason: updated observers
+12-24 09:19:31.774   522   551 I PackageWatchdog: Saving observer state to file
+12-24 09:19:31.814   522   522 I PackageWatchdog: Syncing health check requests for packages: {}
+12-24 09:19:31.826   522   522 I PackageWatchdog: Syncing health check requests for packages: {}
+12-24 09:19:31.833   522   522 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-24 09:19:31.836   522   522 I PackageWatchdog: Syncing health check requests for packages: {}
+12-24 09:19:31.838   522  1843 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-24 09:19:31.996  1640  1640 D AugmentedAutofillService: handleOnConnected(): debug=true, verbose=false
+12-24 09:19:34.435   158  3442 I keystore2: system/security/keystore2/src/watchdog.rs:319 - Watchdog thread idle -> terminating. Have a great day.
+12-24 09:19:37.100  5498  5498 E gs.intelligence: Not starting debugger since process cannot load the jdwp agent.
+12-24 09:19:42.028  1461  3458 I GmsDebugLogger: [79] COMMIT_TIMEOUT
+12-24 09:19:42.036  1461  3458 I GmsDebugLogger: [52] 
+12-24 09:19:42.050  1461  3458 I GmsDebugLogger: [83] 1 []
+12-24 09:19:42.226  3257  5569 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-24 09:19:42.226  3257  5569 W libc    : Access denied finding property "service.adb.tls.port"
+12-24 09:19:44.501  1461  5562 I ModuleSetMgr: Download of container feature multipackage_debug is disabled.
+12-24 09:19:44.501  1461  5562 I ModuleSetMgr: Download of container feature permissions_debug is disabled.
+12-24 09:19:44.501  1461  5562 I ModuleSetMgr: Download of container feature semanticlocation_debug is disabled.
+12-24 09:19:44.600  3779  5468 W PhenotypeConfigurationU: Update for unknown DeviceConfig package com.google.android.gms.chimera_debug [CONTEXT service_id=204 ]
+12-24 09:19:44.600  3779  5468 W PhenotypeConfigurationU: bwix: No package exists for config package: com.google.android.gms.chimera_debug
+12-24 09:19:44.873  1461  5562 I GmsDebugLogger: [46] container:2318189190800
+12-24 09:19:45.085     0     0 W binder_debug: 14 callbacks suppressed
+12-24 09:19:44.922   522  2286 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.clearcut.debug.ClearcutDebugDumpService in 260974ms for start-requested
+12-24 09:19:44.954  5604  5604 E .gms.persistent: Not starting debugger since process cannot load the jdwp agent.
+12-24 09:19:45.358   522   576 I AppsFilter: interaction: PackageSetting{9a4912e cz.sperlich.kytara/10192} -> PackageSetting{4b69961 com.google.android.contacts/10153} BLOCKED
+12-24 09:19:45.380  5662  5662 E gle.android.gms: Not starting debugger since process cannot load the jdwp agent.
+12-24 09:19:46.474   522   576 I AppsFilter: interaction: PackageSetting{9a4912e cz.sperlich.kytara/10192} -> PackageSetting{f3ab887 com.google.android.googlequicksearchbox/10132} BLOCKED
+12-24 09:19:48.201  5662  5761 I GmsDebugLogger: [73] 1801
+12-24 09:19:48.250  5662  5761 I GmsDebugLogger: [30] [TfliteDynamiteDynamite.integ:264010405100800]
+12-24 09:19:48.297  3488  3507 I sperlich.kytara: Background concurrent copying GC freed 536(103KB) AllocSpace objects, 27(7384KB) LOS objects, 49% free, 2837KB/5675KB, paused 24us,12us total 187.742ms
+12-24 09:19:48.533  5604  5827 I NearbyDiscovery: FastPairScanner: eventType=SERVICE_INITIALIZE, intReq=false, scanning=false, scanAllowed=true, bleEnabled=true, bleScanAvailable=false, lockScanRate=false, startScanningByLowPowerMode=false [CONTEXT service_id=265 ]
+12-24 09:19:49.148  5662  5761 I GmsDebugLogger: [46] container:2318189190800
+12-24 09:19:49.208  5662  5761 I GmsDebugLogger: [83] 1 [tflite_dynamite]
+12-24 09:19:49.492  5662  5761 I GmsDebugLogger: [73] 1801
+12-24 09:19:49.501  5662  5761 I GmsDebugLogger: [30] [MapsCoreDynamite.integ:231112103100800]
+12-24 09:19:49.514  5662  5761 I GmsDebugLogger: [83] 1 [maps_core]
+12-24 09:19:49.642  5662  5761 I GmsDebugLogger: [73] 1801
+12-24 09:19:49.657  5662  5761 I GmsDebugLogger: [30] [VisionBarcode.optional:231818100800],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitBarcodeUi.optional:231818100000]
+12-24 09:19:49.672  5662  5761 I GmsDebugLogger: [83] 1 [mlkit.barcode.ui]
+12-24 09:19:49.727  5848  5848 E .android.gms.ui: Not starting debugger since process cannot load the jdwp agent.
+12-24 09:19:49.770  5662  5761 I GmsDebugLogger: [73] 1801
+12-24 09:19:49.783  5662  5761 I GmsDebugLogger: [30] [TfliteDynamiteDynamite.integ:264010405100800]
+12-24 09:19:49.784  5662  5761 I GmsDebugLogger: [83] 1 [tflite_dynamite]
+12-24 09:19:49.839  5662  5761 I GmsDebugLogger: [73] 1801
+12-24 09:19:49.840  5662  5761 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-24 09:19:49.842  5662  5761 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-24 09:19:50.002  5662  5761 I GmsDebugLogger: [73] 1801
+12-24 09:19:50.003  5662  5761 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-24 09:19:50.009  5662  5761 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-24 09:19:50.049  5662  5761 I GmsDebugLogger: [73] 1801
+12-24 09:19:50.063  5662  5761 I GmsDebugLogger: [30] [TfliteDynamiteDynamite.integ:264010405100800]
+12-24 09:19:50.067  5662  5761 I GmsDebugLogger: [83] 1 [tflite_dynamite]
+12-24 09:19:50.634  3257  3285 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-24 09:19:50.638  3257  3285 W libc    : Access denied finding property "service.adb.tls.port"
+12-24 09:19:54.176  3488  3507 I sperlich.kytara: Background concurrent copying GC freed 452(113KB) AllocSpace objects, 32(12MB) LOS objects, 49% free, 2749KB/5498KB, paused 23us,13us total 224.516ms
+12-24 09:19:54.591  5604  5827 I NearbyDiscovery: FastPairScanner: eventType=INTERNAL_DOWNGRADE_SCAN, intReq=true, scanning=true, scanAllowed=true, bleEnabled=true, bleScanAvailable=false, lockScanRate=false, startScanningByLowPowerMode=false [CONTEXT service_id=265 ]
+12-24 09:19:55.386   522   576 I AppsFilter: interaction: PackageSetting{9a4912e cz.sperlich.kytara/10192} -> PackageSetting{49d6a22 com.google.android.contacts/10153} BLOCKED
+12-24 09:19:57.602     0     0 W binder_debug: 6 callbacks suppressed
+12-24 09:19:57.799  5662  5918 I GmsDebugLogger: [73] 1801
+12-24 09:19:57.811  5662  5918 I GmsDebugLogger: [30] [MapsCoreDynamite.integ:231112103100800]
+12-24 09:19:57.824  5662  5918 I GmsDebugLogger: [83] 1 [maps_core]
+12-24 09:19:57.947  5662  5918 W libc    : Access denied finding property "ro.hardware.chipname"
+12-24 09:19:58.065  3257  3523 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-24 09:19:58.065  3257  3523 W libc    : Access denied finding property "service.adb.tls.port"
+12-24 09:19:58.426  5662  5914 I PeopleInitIntentOp: Not initializing debuggability [CONTEXT service_id=5 ]
+12-24 09:19:58.490  5662  5915 I GmsDebugLogger: [73] 1801
+12-24 09:19:58.493  5662  5915 I GmsDebugLogger: [30] [VisionBarcode.optional:231818100800],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitBarcodeUi.optional:231818100000]
+12-24 09:19:58.500  5662  5915 I GmsDebugLogger: [83] 1 [mlkit.barcode.ui]
+12-24 09:19:58.651  5662  5920 I GmsDebugLogger: [73] 1801
+12-24 09:19:58.652  5662  5920 I GmsDebugLogger: [30] [TfliteDynamiteDynamite.integ:264010405100800]
+12-24 09:19:58.679  5662  5920 I GmsDebugLogger: [83] 1 [tflite_dynamite]
+12-24 09:19:58.826  5662  5914 I GmsDebugLogger: [73] 1801
+12-24 09:19:58.837  5662  5914 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-24 09:19:58.845  5662  5914 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-24 09:19:59.338  3257  3750 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-24 09:19:59.343  3257  3750 W libc    : Access denied finding property "service.adb.tls.port"
+12-24 09:20:01.396   522   576 I AppsFilter: interaction: PackageSetting{9a4912e cz.sperlich.kytara/10192} -> PackageSetting{324d42e com.google.android.contacts/10153} BLOCKED
+12-24 09:20:07.981   522   551 I PackageWatchdog: Syncing state, reason: observing new packages
+12-24 09:20:07.981   522   551 D PackageWatchdog: rescue-party-observer added the following packages to monitor [com.google.android.as, com.google.android.as.oss]
+12-24 09:20:07.982   522   551 I PackageWatchdog: Syncing state, reason: updated observers
+12-24 09:20:07.982   522   551 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-24 09:20:07.982   522   551 I PackageWatchdog: Saving observer state to file
+12-24 09:20:07.985   522   522 I PackageWatchdog: Syncing health check requests for packages: {}
+12-24 09:20:07.987   522   522 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-24 09:20:07.987   522   522 I PackageWatchdog: Syncing health check requests for packages: {}
+12-24 09:20:07.988   522  1671 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-24 09:20:08.221   522   551 I PackageWatchdog: Syncing state, reason: observing new packages
+12-24 09:20:08.221   522   551 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-24 09:20:08.221   522   551 I PackageWatchdog: Syncing state, reason: updated observers
+12-24 09:20:08.221   522   551 I PackageWatchdog: Saving observer state to file
+12-24 09:20:08.242   522   522 I PackageWatchdog: Syncing health check requests for packages: {}
+12-24 09:20:08.245   522   522 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-24 09:20:08.250   522   522 I PackageWatchdog: Syncing health check requests for packages: {}
+12-24 09:20:08.251   522  1671 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-24 09:20:09.327   158  5575 I keystore2: system/security/keystore2/src/watchdog.rs:319 - Watchdog thread idle -> terminating. Have a great day.
+12-24 09:20:11.411   522   576 I AppsFilter: interaction: PackageSetting{9a4912e cz.sperlich.kytara/10192} -> PackageSetting{87879a8 com.google.android.contacts/10153} BLOCKED
+12-24 09:20:13.165  5662  5755 I GmsDebugLogger: [73] 1801
+12-24 09:20:13.173  5662  5755 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-24 09:20:13.179  5662  5755 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-24 09:20:13.770   522   551 I PackageWatchdog: Syncing state, reason: observing new packages
+12-24 09:20:13.770   522   551 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-24 09:20:13.770   522   551 I PackageWatchdog: Syncing state, reason: updated observers
+12-24 09:20:13.770   522   551 I PackageWatchdog: Saving observer state to file
+12-24 09:20:13.771   522   522 I PackageWatchdog: Syncing health check requests for packages: {}
+12-24 09:20:13.775   522   522 I PackageWatchdog: Syncing health check requests for packages: {}
+12-24 09:20:13.779   522   522 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-24 09:20:13.796   522   522 I PackageWatchdog: Syncing health check requests for packages: {}
+12-24 09:20:13.801   522   825 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-24 09:20:14.382   522   551 I PackageWatchdog: Syncing state, reason: observing new packages
+12-24 09:20:14.382   522   551 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-24 09:20:14.382   522   551 I PackageWatchdog: Syncing state, reason: updated observers
+12-24 09:20:14.382   522   551 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-24 09:20:14.382   522   551 I PackageWatchdog: Saving observer state to file
+12-24 09:20:14.387   522   522 I PackageWatchdog: Syncing health check requests for packages: {}
+12-24 09:20:14.395   522   522 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-24 09:20:14.395   522   522 I PackageWatchdog: Syncing health check requests for packages: {}
+12-24 09:20:14.402   522  1873 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-24 09:20:14.478   522   551 I PackageWatchdog: Syncing state, reason: observing new packages
+12-24 09:20:14.478   522   551 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-24 09:20:14.478   522   522 I PackageWatchdog: Syncing health check requests for packages: {}
+12-24 09:20:14.480   522   551 I PackageWatchdog: Syncing state, reason: updated observers
+12-24 09:20:14.480   522   522 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-24 09:20:14.480   522   522 I PackageWatchdog: Syncing health check requests for packages: {}
+12-24 09:20:14.480   522   551 I PackageWatchdog: Saving observer state to file
+12-24 09:20:14.482   522  1873 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-24 09:20:14.515   522   551 I PackageWatchdog: Syncing state, reason: observing new packages
+12-24 09:20:14.516   522   551 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-24 09:20:14.516   522   551 I PackageWatchdog: Syncing state, reason: updated observers
+12-24 09:20:14.516   522   551 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-24 09:20:14.516   522   551 I PackageWatchdog: Saving observer state to file
+12-24 09:20:14.516   522   522 I PackageWatchdog: Syncing health check requests for packages: {}
+12-24 09:20:14.520   522   522 I PackageWatchdog: Syncing health check requests for packages: {}
+12-24 09:20:14.521   522   522 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-24 09:20:14.521   522   522 I PackageWatchdog: Syncing health check requests for packages: {}
+12-24 09:20:14.521   522   909 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-24 09:20:14.736   522   551 I PackageWatchdog: Syncing state, reason: observing new packages
+12-24 09:20:14.736   522   551 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-24 09:20:14.736   522   551 I PackageWatchdog: Syncing state, reason: updated observers
+12-24 09:20:14.736   522   551 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-24 09:20:14.736   522   551 I PackageWatchdog: Saving observer state to file
+12-24 09:20:14.738   522   522 I PackageWatchdog: Syncing health check requests for packages: {}
+12-24 09:20:14.746   522   522 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-24 09:20:14.746   522   522 I PackageWatchdog: Syncing health check requests for packages: {}
+12-24 09:20:14.747   522   597 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-24 09:20:14.782   522   551 I PackageWatchdog: Syncing state, reason: observing new packages
+12-24 09:20:14.782   522   551 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-24 09:20:14.782   522   551 I PackageWatchdog: Syncing state, reason: updated observers
+12-24 09:20:14.782   522   551 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-24 09:20:14.782   522   551 I PackageWatchdog: Saving observer state to file
+12-24 09:20:14.783   522   522 I PackageWatchdog: Syncing health check requests for packages: {}
+12-24 09:20:14.786   522   522 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-24 09:20:14.786   522   522 I PackageWatchdog: Syncing health check requests for packages: {}
+12-24 09:20:14.787   522   597 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-24 09:20:14.796   522   551 I PackageWatchdog: Syncing state, reason: observing new packages
+12-24 09:20:14.796   522   551 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-24 09:20:14.796   522   551 I PackageWatchdog: Syncing state, reason: updated observers
+12-24 09:20:14.796   522   551 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-24 09:20:14.796   522   551 I PackageWatchdog: Saving observer state to file
+12-24 09:20:14.811   522   522 I PackageWatchdog: Syncing health check requests for packages: {}
+12-24 09:20:14.813   522   522 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-24 09:20:14.813   522   522 I PackageWatchdog: Syncing health check requests for packages: {}
+12-24 09:20:14.813   522   597 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-24 09:20:14.857   522   551 I PackageWatchdog: Syncing state, reason: observing new packages
+12-24 09:20:14.857   522   551 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-24 09:20:14.857   522   551 I PackageWatchdog: Syncing state, reason: updated observers
+12-24 09:20:14.857   522   551 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-24 09:20:14.857   522   522 I PackageWatchdog: Syncing health check requests for packages: {}
+12-24 09:20:14.859   522   522 I PackageWatchdog: Syncing health check requests for packages: {}
+12-24 09:20:14.859   522   522 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-24 09:20:14.860   522   522 I PackageWatchdog: Syncing health check requests for packages: {}
+12-24 09:20:14.860   522   597 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-24 09:20:14.861   522   551 I PackageWatchdog: Saving observer state to file
+12-24 09:20:15.068   522   551 I PackageWatchdog: Syncing state, reason: observing new packages
+12-24 09:20:15.068   522   551 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-24 09:20:15.068   522   551 I PackageWatchdog: Syncing state, reason: updated observers
+12-24 09:20:15.068   522   551 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-24 09:20:15.068   522   522 I PackageWatchdog: Syncing health check requests for packages: {}
+12-24 09:20:15.070   522   522 I PackageWatchdog: Syncing health check requests for packages: {}
+12-24 09:20:15.071   522   522 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-24 09:20:15.071   522   522 I PackageWatchdog: Syncing health check requests for packages: {}
+12-24 09:20:15.072   522   535 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-24 09:20:15.073   522   551 I PackageWatchdog: Saving observer state to file
+12-24 09:20:15.116   522   551 I PackageWatchdog: Syncing state, reason: observing new packages
+12-24 09:20:15.116   522   551 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-24 09:20:15.116   522   551 I PackageWatchdog: Syncing state, reason: updated observers
+12-24 09:20:15.116   522   551 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-24 09:20:15.116   522   551 I PackageWatchdog: Saving observer state to file
+12-24 09:20:15.116   522   522 I PackageWatchdog: Syncing health check requests for packages: {}
+12-24 09:20:15.118   522   522 I PackageWatchdog: Syncing health check requests for packages: {}
+12-24 09:20:15.119   522   522 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-24 09:20:15.119   522   522 I PackageWatchdog: Syncing health check requests for packages: {}
+12-24 09:20:15.119   522   535 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-24 09:20:15.138   522   551 I PackageWatchdog: Syncing state, reason: observing new packages
+12-24 09:20:15.138   522   551 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-24 09:20:15.138   522   551 I PackageWatchdog: Syncing state, reason: updated observers
+12-24 09:20:15.138   522   551 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-24 09:20:15.138   522   551 I PackageWatchdog: Saving observer state to file
+12-24 09:20:15.139   522   522 I PackageWatchdog: Syncing health check requests for packages: {}
+12-24 09:20:15.145   522   522 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-24 09:20:15.151   522   522 I PackageWatchdog: Syncing health check requests for packages: {}
+12-24 09:20:15.151   522   535 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-24 09:20:15.153   522   551 I PackageWatchdog: Syncing state, reason: observing new packages
+12-24 09:20:15.153   522   551 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android, com.google.android.permissioncontroller, com.android.settings, com.android.systemui]
+12-24 09:20:15.153   522   551 I PackageWatchdog: Syncing state, reason: updated observers
+12-24 09:20:15.153   522   551 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-24 09:20:15.153   522   551 I PackageWatchdog: Saving observer state to file
+12-24 09:20:15.155   522   522 I PackageWatchdog: Syncing health check requests for packages: {}
+12-24 09:20:15.159   522   522 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-24 09:20:15.159   522   522 I PackageWatchdog: Syncing health check requests for packages: {}
+12-24 09:20:15.159   522   535 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-24 09:20:15.360  5662  6057 I GmsDebugLogger: [73] 1801
+12-24 09:20:15.361  5662  6057 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-24 09:20:15.441  5662  6057 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-24 09:20:21.645   522   576 I AppsFilter: interaction: PackageSetting{9a4912e cz.sperlich.kytara/10192} -> PackageSetting{61af8be com.google.android.contacts/10153} BLOCKED
+12-24 09:20:25.473  5662  6126 I GmsDebugLogger: [73] 1801
+12-24 09:20:25.475  5662  6126 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-24 09:20:25.479  5662  6126 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-24 09:20:47.700  5662  5786 I GmsDebugLogger: [73] 1801
+12-24 09:20:47.732  5662  5786 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[VisionBarcode.optional:231818100800],[MapsCoreDynamite.integ:264320701100800],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800],[MlkitBarcodeUi.optional:231818100000]
+12-24 09:20:47.834  5662  6170 W libc    : Access denied finding property "ro.hardware.chipname"
+12-24 09:20:47.889  5662  6193 I GmsDebugLogger: [73] 1801
+12-24 09:20:47.902  5662  6193 I GmsDebugLogger: [30] [MapsCoreDynamite.integ:264320701100800]
+12-24 09:20:47.914  5662  6193 I GmsDebugLogger: [83] 1 [maps_core]
+12-24 09:20:48.014  5662  6198 I GmsDebugLogger: [73] 1801
+12-24 09:20:48.019  5662  6198 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-24 09:20:48.023  5662  6198 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-24 09:20:48.235  3257  6178 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-24 09:20:48.235  3257  6178 W libc    : Access denied finding property "service.adb.tls.port"
+12-24 09:20:48.382  5662  6170 I PeopleInitIntentOp: Not initializing debuggability [CONTEXT service_id=5 ]
+12-24 09:20:48.609  5662  6197 I GmsDebugLogger: [73] 1801
+12-24 09:20:48.647  5662  6197 I GmsDebugLogger: [30] [VisionBarcode.optional:231818100800],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitBarcodeUi.optional:231818100000]
+12-24 09:20:48.654  5662  6197 I GmsDebugLogger: [83] 1 [mlkit.barcode.ui]
+12-24 09:20:49.035  5662  6197 I GmsDebugLogger: [73] 1801
+12-24 09:20:49.043  5662  6197 I GmsDebugLogger: [30] [TfliteDynamiteDynamite.integ:264010405100800]
+12-24 09:20:49.065  5662  6197 I GmsDebugLogger: [83] 1 [tflite_dynamite]
+12-24 09:20:49.303  5662  6199 I GmsDebugLogger: [73] 1801
+12-24 09:20:49.317  5662  6199 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-24 09:20:49.360  5662  6199 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-24 09:20:50.465   522   576 I AppsFilter: interaction: PackageSetting{9a4912e cz.sperlich.kytara/10192} -> PackageSetting{927f673 com.google.android.contacts/10153} BLOCKED
+12-24 09:20:58.127   158  6191 I keystore2: system/security/keystore2/src/watchdog.rs:319 - Watchdog thread idle -> terminating. Have a great day.
+12-24 09:21:01.346   522   576 I AppsFilter: interaction: PackageSetting{9a4912e cz.sperlich.kytara/10192} -> PackageSetting{7e9b502 com.google.android.contacts/10153} BLOCKED
+12-24 09:21:06.895  5662  6249 I GmsDebugLogger: [73] 1801
+12-24 09:21:06.898  5662  6249 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-24 09:21:06.906  5662  6249 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-24 09:21:41.938  5662  6262 I GmsDebugLogger: [73] 1801
+12-24 09:21:41.939  5662  6262 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-24 09:21:41.940  5662  6262 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-24 09:21:42.010  3257  6269 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-24 09:21:42.010  3257  6269 W libc    : Access denied finding property "service.adb.tls.port"
+12-24 09:21:48.139  3257  6276 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-24 09:21:48.139  3257  6276 W libc    : Access denied finding property "service.adb.tls.port"
+12-24 09:21:58.278   158  6280 I keystore2: system/security/keystore2/src/watchdog.rs:319 - Watchdog thread idle -> terminating. Have a great day.
+12-24 09:22:08.426  3488  3789 D AAudio  : AAudioStream_requestStop(s#1) called
+12-24 09:22:08.426  3488  3789 D AAudioStream: setState(s#1) from 4 to 9
+12-24 09:22:08.427  3488  3789 D AAudioStream: setState(s#1) from 9 to 10
+12-24 09:22:08.427  3488  3789 D AAudio  : AAudioStream_requestStop(s#1) called
+12-24 09:22:08.449  3488  3789 D AAudio  : AAudioStream_close(s#1) called ---------------
+12-24 09:22:08.449  3488  3789 D AAudioStream: setState(s#1) from 10 to 11
+12-24 09:22:08.449  3488  3789 D AAudioStream: setState(s#1) from 11 to 12
+12-24 09:22:08.449  3488  3789 D AAudioStream: ~AudioStream(s#1) mPlayerBase strongCount = 2
+12-24 09:22:08.449  3488  3789 D AAudio  : AAudioStream_close(s#1) returned 0 ---------
+12-24 09:22:08.956  3488  3789 I AAudio  : AAudioStreamBuilder_openStream() called ----------------------------------------
+12-24 09:22:08.956  3488  3789 D sperlich.kytara: PlayerBase::PlayerBase()
+12-24 09:22:08.960  3488  3789 D AAudioStream: setState(s#2) from 0 to 2
+12-24 09:22:08.960  3488  3789 I AAudio  : AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#2 ----------------
+12-24 09:22:08.960  3488  3789 I AAudio  : AAudioStreamBuilder_openStream() called ----------------------------------------
+12-24 09:22:08.961  3488  3789 D sperlich.kytara: PlayerBase::PlayerBase()
+12-24 09:22:08.984  3488  3789 D AAudioStream: setState(s#3) from 0 to 2
+12-24 09:22:08.985  3488  3789 I AAudio  : AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#3 ----------------
+12-24 09:22:08.985  3488  3789 D AAudio  : AAudioStream_requestStart(s#3) called --------------
+12-24 09:22:08.985  3488  3789 D AAudioStream: setState(s#3) from 2 to 3
+12-24 09:22:08.992  3488  3789 D AAudio  : AAudioStream_requestStart(s#3) returned 0 ---------
+12-24 09:22:08.992  3488  3789 D AAudio  : AAudioStream_requestStart(s#2) called --------------
+12-24 09:22:08.992  3488  3789 D AAudioStream: setState(s#2) from 2 to 3
+12-24 09:22:08.993  3488  3789 D AAudio  : AAudioStream_requestStart(s#2) returned 0 ---------
+12-24 09:22:08.999  3488  6305 D AAudioStream: setState(s#2) from 3 to 4
+12-24 09:22:09.017  3488  6305 D AAudioStream: setState(s#3) from 3 to 4
+12-24 09:22:13.922  3488  3789 D AAudio  : AAudioStream_requestStop(s#2) called
+12-24 09:22:13.922  3488  3789 D AAudioStream: setState(s#2) from 4 to 9
+12-24 09:22:13.923  3488  3789 D AAudioStream: setState(s#2) from 9 to 10
+12-24 09:22:13.923  3488  3789 D AAudio  : AAudioStream_requestStop(s#2) called
+12-24 09:22:13.944  3488  3789 D AAudio  : AAudioStream_close(s#2) called ---------------
+12-24 09:22:13.944  3488  3789 D AAudioStream: setState(s#2) from 10 to 11
+12-24 09:22:13.945  3488  3789 D AAudioStream: setState(s#2) from 11 to 12
+12-24 09:22:13.945  3488  3789 D AAudioStream: ~AudioStream(s#2) mPlayerBase strongCount = 2
+12-24 09:22:13.945  3488  3789 D AAudio  : AAudioStream_close(s#2) returned 0 ---------
+12-24 09:22:13.945  3488  3789 D AAudio  : AAudioStream_requestStop(s#3) called
+12-24 09:22:13.945  3488  3789 D AAudioStream: setState(s#3) from 4 to 9
+12-24 09:22:13.960  3488  3789 D AAudioStream: setState(s#3) from 9 to 10
+12-24 09:22:13.960  3488  3789 D AAudio  : AAudioStream_requestStop(s#3) called
+12-24 09:22:13.978  3488  3789 D AAudio  : AAudioStream_close(s#3) called ---------------
+12-24 09:22:13.978  3488  3789 D AAudioStream: setState(s#3) from 10 to 11
+12-24 09:22:13.979  3488  3789 D AAudioStream: setState(s#3) from 11 to 12
+12-24 09:22:13.979  3488  3789 D AAudioStream: ~AudioStream(s#3) mPlayerBase strongCount = 1
+12-24 09:22:13.979  3488  3789 D sperlich.kytara: PlayerBase::~PlayerBase()
+12-24 09:22:13.979  3488  3789 D AAudio  : AAudioStream_close(s#3) returned 0 ---------
