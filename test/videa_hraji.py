@@ -7,7 +7,7 @@ html=open(R+'yt.html').read();ok=0
 with sync_playwright() as p:
     b=p.chromium.launch(channel='chrome',headless=False,args=['--autoplay-policy=no-user-gesture-required','--mute-audio']);c=b.new_context(viewport={'width':400,'height':225})
     for i,n in ids:
-        g=c.new_page();ev=[];g.expose_function('Yev',lambda j:ev.append(json.loads(j)));g.add_init_script("window.Y={ev:j=>window.Yev&&Yev(j)}");g.route('https://cz.sperlich.kytara/',lambda r,i=i:r.fulfill(status=200,content_type='text/html',body=html.replace('@ID@',i)))
+        g=c.new_page();ev=[];g.expose_function('Yev',lambda j:ev.append(json.loads(j)));g.add_init_script("window.Y={ev:j=>window.Yev&&Yev(j)}");g.route('https://cz.sperlich.kytara/',lambda r,q,i=i:r.fulfill(status=200,content_type='text/html',body=html.replace('@ID@',i)))
         g.goto('https://cz.sperlich.kytara/');t=time.time();s=''
         while time.time()-t<18:
             g.wait_for_timeout(300);e=[x['e'] for x in ev if x.get('e')];pl=[x for x in ev if x.get('s')==1 and x.get('t',0)>.6]
