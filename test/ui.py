@@ -23,6 +23,13 @@ with SP() as p:
     assert J("!fst('dly')");J("fxSet('dly',.4)");assert J("fst('dly').on&&cur.r.findIndex(b=>b.t==='dly')>cur.r.findIndex(b=>b.t==='cab')");J("fxSet('dly',0)");assert J("fst('dly').on")==0
     # neuložené úpravy se dají vrátit
     v1=J('amps().v[0]');J("pick('may')");assert 'neuložil' in g.inner_text('#toast span');g.click('#toast button');assert NM()=='Blink-182' and J('dirty') and J('amps().v[0]')==v1
+    # vrátit původní
+    J("dirty=false;pick('slash');view('list')");assert not g.is_visible('#org');v0=J("JSON.stringify(cur.r.map(b=>[b.t,b.on,b.v]))");k=g.locator('#hk .k').first.bounding_box();g.mouse.click(k['x']+20,k['y']+20);assert not J('dirty'),'pouhe klepnuti neni uprava'
+    g.wait_for_timeout(350);g.mouse.move(k['x']+20,k['y']+20);g.mouse.down();g.mouse.move(k['x']+20,k['y']-20,steps=4);g.mouse.up();assert g.is_visible('#org');sh('o1');g.click('#und');assert not J('dirty') and not g.is_visible('#org');g.click('#red');assert g.is_visible('#org')
+    J("fxSet('dly',.4);commit()");g.click('[data-sc="3"]');v1=J("JSON.stringify(cur.r.map(b=>[b.t,b.on,b.v]))");g.click('#org');assert J("JSON.stringify(cur.r.map(b=>[b.t,b.on,b.v]))")==v0 and J('cur.si')==0 and J("cur.sc.every(x=>!x)") and not g.is_visible('#org')
+    g.click('#toast button');assert J("JSON.stringify(cur.r.map(b=>[b.t,b.on,b.v]))")==v1 and g.is_visible('#org');J("view('board')");sh('o2');g.click('#org');assert J("JSON.stringify(cur.r.map(b=>[b.t,b.on,b.v]))")==v0
+    J("view('list');fxSet('rev',.9);commit();write(null,'Slash – můj')");assert J("user[user.length-1].base")=='slash' and not g.is_visible('#org');J("fxSet('rev',.1);commit()");g.click('#org');assert g.locator('#bs .op').count()==2;sh('o3');g.locator('#bs .op').first.click();assert NM()=='Slash – můj' and abs(J("getP(fst('rev'),'mix')")-.9)<.001;J("fxSet('rev',.1);commit()");g.click('#org');g.locator('#bs .op').nth(1).click();assert NM()=='Slash' and J('user.length')==1
+    J("user=[];save('user',user);dirty=false;pick('slash')")
     # varianty
     J("dirty=false;pick('zakk')");v=J("getP(amps(),'vol')");g.click('[data-sc="3"]');assert abs(J("getP(amps(),'vol')")-v-.1)<.01 and J("fst('dly').on")==1;g.click('[data-sc="0"]');assert abs(J("getP(amps(),'vol')")-v)<.001 and J("(fst('dly')||{on:0}).on")==0;g.click('[data-sc="1"]');assert J("cur.r.every(b=>b.t!=='drv'&&b.t!=='cap'||!b.on)");g.click('[data-sc="0"]');assert J("cur.r.some(b=>(b.t==='drv'||b.t==='cap')&&b.on)")
     # pedály: výběr, sešlápnutí, tažení
@@ -68,7 +75,7 @@ with SP() as p:
         q.set_viewport_size({'width':w_,'height':h_})
         for t in ["page('rig');view('list')","view('board')","page('lib')","page('too')","page('set');sop=new Set(['vol','dev','lat','ped']);settings()","page('rig');palette()","document.querySelector('#pal').classList.remove('on');guide()","onNative('back','');stage();document.querySelector('#stage').classList.add('on')","onNative('back','');srcSheet()","shut();welcome()"]:
             q.evaluate(t);q.wait_for_timeout(80);z=q.evaluate("w=>[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.right>w+1||r.left<-1)&&!e.closest('.sc')&&!e.closest('svg')&&!e.closest('#hro')}).map(e=>e.tagName+'.'+e.className).slice(0,4)",w_);assert not z,(w_,t,z)
-            c_=q.evaluate("[...document.querySelectorAll('button')].filter(e=>e.offsetParent&&e.scrollWidth>e.clientWidth+1&&!e.closest('.sc')).map(e=>e.textContent.slice(0,30))");
+            c_=q.evaluate("[...document.querySelectorAll('button')].filter(e=>e.offsetParent&&e.scrollWidth>e.clientWidth+1&&!e.closest('.sc')&&e.id!=='org').map(e=>e.textContent.slice(0,30))");
             if c_: print('orez',w_,t[:20],c_)
         q.evaluate("document.querySelector('#wel').classList.remove('on')")
     print('chyby',er);b.close()

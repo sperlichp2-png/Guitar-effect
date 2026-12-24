@@ -1,2 +1,3 @@
-- Appka se umí aktualizovat sama: novou verzi najde, stáhne, ověří a nainstaluje. Zvuky i nastavení zůstanou.
-- Po aktualizaci ti ukáže, co je nového.
+- Když zvuk upravíš, objeví se pod jeho názvem tlačítko Vrátit původní.
+- Rozmyslíš se? Hned potom jde úpravy zase vrátit.
+- U vlastních zvuků si vybereš, jestli chceš svůj uložený, nebo tovární, ze kterého vznikl.
