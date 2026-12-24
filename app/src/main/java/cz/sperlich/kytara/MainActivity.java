@@ -85,6 +85,7 @@ public class MainActivity extends Activity {
             try (BufferedReader r = new BufferedReader(new InputStreamReader(getAssets().open("trims.txt")))) { String l; while ((l = r.readLine()) != null) { String[] p = l.split(" "); if (p.length == 2) trims.put(p[0], Float.parseFloat(p[1])); } } catch (IOException ignored) { }
             try (InputStream in = getAssets().open("demo/riff.wav")) { Native.testDi(readAll(in)); } catch (IOException ignored) { }
         } });
+        if ((getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0) WebView.setWebContentsDebuggingEnabled(true);
         root = new FrameLayout(this);
         web = new WebView(this);
         web.setBackgroundColor(0xFF15191B);

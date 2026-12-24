@@ -1,0 +1,33 @@
+# Ovládá appku ve virtuálním telefonu přes DevTools a ověří funkce, které obrázek neukáže
+import subprocess,json,time,urllib.request,websocket,sys
+sh=lambda c:subprocess.run(c,shell=True,capture_output=True,text=True).stdout.strip()
+pid=sh('adb shell pidof cz.sperlich.kytara'); sh(f'adb forward tcp:9222 localabstract:webview_devtools_remote_{pid}'); time.sleep(1)
+u=json.load(urllib.request.urlopen('http://localhost:9222/json'))[0]['webSocketDebuggerUrl']; w=websocket.create_connection(u,suppress_origin=True,timeout=120); n=0; out=open('/tmp/vysl/funkce.txt','w'); bad=0
+def J(e):
+    global n; n+=1; w.send(json.dumps({'id':n,'method':'Runtime.evaluate','params':{'expression':e,'returnByValue':True,'awaitPromise':True}}))
+    while True:
+        m=json.loads(w.recv())
+        if m.get('id')==n: r=m['result']; return r['result'].get('value') if 'exceptionDetails' not in r else 'VYJIMKA '+json.dumps(r['exceptionDetails'])[:400]
+def ck(ok,t):
+    global bad; bad+=not ok; print(('OK    ' if ok else 'CHYBA ')+t,file=out,flush=True)
+def wait(e,s=20):
+    t=time.time()
+    while time.time()-t<s:
+        v=J(e)
+        if v and not str(v).startswith('VYJIMKA'): return v
+        time.sleep(.3)
+    return None
+J("window.EV=[];const _o=onNative;onNative=(e,d)=>{EV.push([e,typeof d==='string'?d:JSON.stringify(d)]);return _o(e,d)};if(!on)start()"); ck(wait('on') is not None,'zvuk bezi')
+r=J("(async()=>{const R=[];for(const p of F){pick(p.id);await new Promise(r=>setTimeout(r,700));const s=JSON.parse(A.status());R.push([p.id,+s.out.toFixed(2),+s.cpu.toFixed(2)])}return R})()")
+ck(isinstance(r,list) and len(r)>80 and all(x[1]>.01 for x in r),f'prepnuti {len(r)} zvuku, ticho u {[x[0] for x in r if x[1]<=.01]}, zatez {min(x[2] for x in r)} az {max(x[2] for x in r)}'); ck(not J("EV.some(e=>e[0]==='missing')"),'zadny soubor nechybi')
+J("pick('zakk');A.recStart(true)"); time.sleep(3); ck(J("JSON.parse(A.status()).rec")==1,'nahravani bezi'); J("A.recStop('Zkouska',true)"); ck(wait("EV.some(e=>e[0]==='rec')") is not None,'nahravka ulozena: '+str(J("(EV.find(e=>e[0]==='rec')||[])[1]")))
+J("A.recToTrack(recs[0].u)"); ck(wait("EV.some(e=>e[0]==='track')") is not None,'rozbaleni skladby'); time.sleep(.5); ck((J("JSON.parse(A.status()).tt") or 0)>90000,'delka skladby '+str(J("JSON.parse(A.status()).tt")))
+J("tr.play=1;tr.sp=.7;trk()"); time.sleep(2); ck((J("JSON.parse(A.status()).tp") or 0)>20000,'skladba hraje zpomalene'); J("tr.play=0;trk()")
+J("const g=Object.keys(IRS.g)[0];A.download(IRS.u+[g,IRS.g[g][0]].join('/').split('/').map(encodeURIComponent).join('/'),IRS.g[g][0],'Zkusebni bedna','','test')"); ck(wait("EV.some(e=>e[0]==='import')",40) is not None,'stazeni bedny z GitHubu: '+str(J("JSON.stringify(EV.filter(e=>/import|noDown/i.test(e[0])))")))
+J("EV=[];A.download('https://raw.githubusercontent.com/pelennor2170/NAM_models/main/Tim%20R%20JCM2000%20Crunch.nam','c.nam','Zkusebni aparat','','test')"); ck(wait("EV.some(e=>e[0]==='import')",60) is not None,'stazeni aparatu .nam: '+str(J("JSON.stringify(EV)"))[:200])
+J("EV=[];A.download('https://raw.githubusercontent.com/tone-3000/nam-wasm/main/library/models/jcm.nam','j.nam','Zkusebni A2','','test')"); ck(wait("EV.some(e=>e[0]==='import')",60) is not None,'stazeni modelu A2: '+str(J("JSON.stringify(EV)"))[:200])
+ck(J("A.pkce().split(' ').length")==2,'prihlasovaci klice'); J("dOn=true;dp.p=1;drumsGo()"); time.sleep(1.5); ck((J("JSON.parse(A.status()).beat") or 0)>=0,'bici'); J("dOn=false;drumsGo();A.loop(1)"); time.sleep(1.5); J("A.loop(1)"); time.sleep(.5); ck((J("JSON.parse(A.status()).ll") or 0)>40000 and J("JSON.parse(A.status()).ls")==2,'looper'); J("A.loop(3)")
+J("A.stop()"); time.sleep(.5); e=J("(()=>{const m=devs().find(d=>d.in&&d.kind==='mic'),o=devs().find(d=>!d.in);A.source(0);return A.start(m?m.id:0,o?o.id:0,true,false,0)})()"); time.sleep(2); s=json.loads(J("A.status()")); ck(e=='' and s['live']==1 and s['on']==1,f'zivy vstup z mikrofonu: {e} {s}')
+J("EV=[];A.rig('0\\n7|amp|1|neexistuje||1,1')"); ck(wait("EV.some(e=>e[0]==='missing')",5) is not None,'chybejici soubor ohlasen')
+for p in ['rig','snd','lib','too','set']: ck(not str(J(f"page('{p}')")).startswith('VYJIMKA'),'stranka '+p)
+ck(sh('adb shell pidof cz.sperlich.kytara')==pid,'appka nespadla'); print('chyb',bad,file=out); out.close()

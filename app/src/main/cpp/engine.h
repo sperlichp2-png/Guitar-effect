@@ -57,7 +57,7 @@ public:
         }
         if (bad) { bad = false; broken++; }
         inMax = std::max(ip, inMax.load()); inPeak = std::max(ip, inPeak.load() * .92f); outPeak = std::max(op, outPeak.load() * .92f);
-        float u = (float) (std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count() * SR / std::max(1, n)); cpu = cpu.load() * .98f + u * .02f; cpuMax = std::max(u, cpuMax.load() * .9995f);
+        float u = (float) (std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count() * SR / std::max(1, n)); cpu = cpu.load() * .98f + u * .02f; cpuMax = std::max(u, cpuMax.load() * .998f);
     }
     std::atomic<int> broken{0};
     static float limit(float x) { float a = std::fabs(x); return a < .7f ? x : std::copysign(.7f + .29f * softclip((a - .7f) / .29f), x); }
