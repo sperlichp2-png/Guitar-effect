@@ -107,18 +107,19 @@ public class MainActivity extends Activity {
         if (b == null) shared = sharedText(getIntent());
         web.loadUrl("file:///android_asset/index.html");
         am.registerAudioDeviceCallback(devCb, null);
-        midi = new Midi(this, new Midi.Out() {
+        midi = new Midi(this, prefs, new Midi.Out() {
             @Override public void msg(int st, int a, int c) { js("onNative('midi',[" + st + "," + a + "," + c + "])"); }
             @Override public void state(String t) { say("midiState", t); }
+            @Override public void gone(String n) { say("midiOff", n); }
         });
     }
     /** Odkaz poslaný z YouTube přes Sdílet. */
     private static String sharedText(Intent i) { String t = i != null && Intent.ACTION_SEND.equals(i.getAction()) ? i.getStringExtra(Intent.EXTRA_TEXT) : null; return t == null ? "" : t.length() > 2000 ? t.substring(0, 2000) : t; }
     @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); String t = sharedText(i); if (!t.isEmpty()) say("share", t); }
-    @Override protected void onStart() { super.onStart(); video.resume(); js("window.onNative&&onNative('resume','')");
+    @Override protected void onStart() { super.onStart(); midi.resume(); video.resume(); js("window.onNative&&onNative('resume','')");
         if (prefs.getBoolean("updPerm", false)) { if (upd.ready()) install(true); else prefs.edit().putBoolean("updPerm", false).apply(); }
     }
-    @Override protected void onStop() { video.pause(); if (!background) Native.stop(); super.onStop(); }
+    @Override protected void onStop() { video.pause(); if (!background) { Native.stop(); midi.pause(); } super.onStop(); }
     @Override protected void onDestroy() { video.close(); Native.stop(); stopService(new Intent(this, AudioService.class)); am.unregisterAudioDeviceCallback(devCb); midi.closeAll(); web.destroy(); super.onDestroy(); }
     @Override public void onBackPressed() { if (auth != null) { closeAuth(); say("oauth", ""); } else say("back", ""); }
 
@@ -373,6 +374,10 @@ public class MainActivity extends Activity {
         @JavascriptInterface public boolean updReady() { return upd.ready(); }
         @JavascriptInterface public boolean updInstall() { if (!upd.ready()) return false; runOnUiThread(new Runnable() { @Override public void run() { install(false); } }); return true; }
 
+        /** Otevře v telefonu nastavení režimu Nerušit. */
+        @JavascriptInterface public void dnd() { runOnUiThread(new Runnable() { @Override public void run() {
+            for (String a : new String[]{"android.settings.ZEN_MODE_SETTINGS", android.provider.Settings.ACTION_SOUND_SETTINGS}) try { startActivity(new Intent(a)); return; } catch (RuntimeException ignored) { }
+        } }); }
         @JavascriptInterface public String midiList() { return midi.list(); }
         @JavascriptInterface public void midiBluetooth() { runOnUiThread(new Runnable() { @Override public void run() {
             if (Build.VERSION.SDK_INT < 31) { if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, REQ_BT); else midi.bluetooth(); }

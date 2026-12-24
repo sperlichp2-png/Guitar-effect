@@ -5,14 +5,14 @@
 #include <sstream>
 #include <chrono>
 namespace gtr {
-enum { G_IN, G_OUT, G_BYPASS, G_LITE, G_TUNERMUTE, G_REF, G_NOCAB, NG };
+enum { G_IN, G_OUT, G_BYPASS, G_LITE, G_TUNERMUTE, G_REF, G_NOCAB, G_PEDAL, NG };   // G_NOCAB: 1 bez reproboxu, 2 bez reproboxu i aparátu; G_PEDAL: hlasitost nohou
 struct Rig { std::vector<std::shared_ptr<Fx>> c; float level = 1; };
 
 class Engine {
 public:
     std::atomic<float> g[NG]; Looper loop; Drums drums; Track track; Fifo wet, dry; std::atomic<bool> rec{false}, recTools{true}; Bands meas; std::atomic<bool> measOn{false};
     std::atomic<float> inMax{0}, inPeak{0}, outPeak{0}, cpu{0}, cpuMax{0}; float tunerBuf[8192] = {0}; std::atomic<int> tunerPos{0};
-    Engine() { const float d[NG] = {0, -6, 0, 1, 0, 440, 0}; for (int i = 0; i < NG; i++) g[i] = d[i]; inHp.hp(30, .7, SR); cur = new Rig(); }
+    Engine() { const float d[NG] = {0, -6, 0, 1, 0, 440, 0, 1}; for (int i = 0; i < NG; i++) g[i] = d[i]; inHp.hp(30, .7, SR); cur = new Rig(); }
     ~Engine() { delete cur; delete pend.exchange(nullptr); delete trash.exchange(nullptr); }
 
     // --- knihovna (UI vlákno) ---
@@ -42,15 +42,15 @@ public:
     // --- zvukové vlákno ---
     void process(const float *in, float *L, float *R, int n) {
         auto t0 = std::chrono::steady_clock::now(); if (pend.load() && fade < .002f && !trash.load()) { Rig *r = pend.exchange(nullptr); if (r) { trash = cur; cur = r; } }
-        float ip = 0, op = 0, gi = db(g[G_IN]), go = db(g[G_OUT]); bool byp = g[G_BYPASS] > .5f, mute = g[G_TUNERMUTE] > .5f, nocab = g[G_NOCAB] > .5f, rc = rec, rt = recTools, ms = measOn;
+        float ip = 0, op = 0, gi = db(g[G_IN]), go = db(g[G_OUT]); bool byp = g[G_BYPASS] > .5f, mute = g[G_TUNERMUTE] > .5f, rc = rec, rt = recTools, ms = measOn; const int skip = (int) (g[G_NOCAB] + .5f); const float pt = clampf(g[G_PEDAL], 0, 1);
         for (int off = 0; off < n; off += NB) {
             const int m = std::min(NB, n - off); float *l = L + off, *r = R + off; const bool hold = pend.load() != nullptr && !trash.load();
             for (int i = 0; i < m; i++) {
                 float x = in[off + i]; if (!std::isfinite(x)) x = 0; int tp = tunerPos.load(std::memory_order_relaxed); tunerBuf[tp] = x; tunerPos.store((tp + 1) & 8191, std::memory_order_relaxed);
                 if (rc) dry.push(x); x = inHp.run(x) * gi; ip = std::max(ip, std::fabs(x)); l[i] = r[i] = x;
             }
-            bool st = false; if (!byp) for (auto &f : cur->c) if (!(nocab && f->cabinet())) f->host(l, r, m, st); const float lv = byp ? 1.f : cur->level;
-            for (int i = 0; i < m; i++) { fade += ((hold ? 0.f : 1.f) - fade) * .012f; float k = lv * fade * (mute ? 0.f : 1.f); l[i] *= k; r[i] *= k; if (!std::isfinite(l[i]) || !std::isfinite(r[i])) { l[i] = r[i] = 0; bad = true; } l[i] = clampf(l[i], -4, 4); r[i] = clampf(r[i], -4, 4); if (ms) meas.add(.5f * (l[i] + r[i])); }
+            bool st = false; if (!byp) for (auto &f : cur->c) if (!f->own() || f->own() > skip) f->host(l, r, m, st); const float lv = byp || skip > 1 ? 1.f : cur->level;
+            for (int i = 0; i < m; i++) { fade += ((hold ? 0.f : 1.f) - fade) * .012f; ped += (pt - ped) * .003f; float k = lv * fade * ped * (mute ? 0.f : 1.f); l[i] *= k; r[i] *= k; if (!std::isfinite(l[i]) || !std::isfinite(r[i])) { l[i] = r[i] = 0; bad = true; } l[i] = clampf(l[i], -4, 4); r[i] = clampf(r[i], -4, 4); if (ms) meas.add(.5f * (l[i] + r[i])); }
             if (rc && !rt) for (int i = 0; i < m; i++) { wet.push(limit(l[i])); wet.push(limit(r[i])); }
             loop.run(l, r, m); drums.run(l, r, m); track.run(l, r, m);
             for (int i = 0; i < m; i++) { if (rc && rt) { wet.push(limit(l[i])); wet.push(limit(r[i])); } l[i] = limit(l[i] * go); r[i] = limit(r[i] * go); op = std::max(op, std::max(std::fabs(l[i]), std::fabs(r[i]))); }
@@ -74,7 +74,7 @@ public:
     std::vector<float> testDi;                            // krátký úsek kytary pro srovnání hlasitosti
 private:
     std::mutex mx; std::map<std::string, std::shared_ptr<ModelData>> models; std::map<std::string, std::shared_ptr<IrData>> irs; std::map<int, std::shared_ptr<Fx>> byUid; std::map<int, std::string> keys;
-    Rig *cur; std::atomic<Rig *> pend{nullptr}, trash{nullptr}; float fade = 0; Biquad inHp; bool bad = false;
+    Rig *cur; std::atomic<Rig *> pend{nullptr}, trash{nullptr}; float fade = 0, ped = 1; Biquad inHp; bool bad = false;
     void bind(Fx &f, const std::string &a, const std::string &b, bool lite) {
         auto net = [&](const std::string &n, float &t) -> std::shared_ptr<Net> { auto i = models.find(n); if (i == models.end()) return nullptr; t = i->second->trim; return std::shared_ptr<Net>(Net::make(*i->second, lite)); };
         if (auto *x = dynamic_cast<Amp *>(&f)) { x->a = net(a, x->ta); x->b = b.empty() ? nullptr : net(b, x->tb); }

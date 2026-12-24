@@ -1,7 +1,6 @@
-- **Nově: hraní do velkého aparátu.** V Nastavení → Zvuková karta přepni „Co je na konci kabelu“ na Kytarový aparát. Appka vynechá reprobox, protože aparát má vlastní. Zapojení je v Návodu.
-- **Vstup na zvukovce:** appka začíná na vstupu 1. Když je kytara ve druhém, přepne se sama.
-- **Hraní na pozadí** bez povoleného mikrofonu mohl Android ukončit i s celou appkou. Opraveno.
-- **Videa:** rychlost, hlasitost a smyčka nastavené během načítání se už neztratí.
-- Dlouhý stisk pedálu už nenechá pedál „přilepený“ k prstu.
-- Při výměně podkresu nebo cvičení za hry nemůže prasknout zvuk ani naskočit špatné místo.
-- Chybová hláška u aktualizace nezakrývá tlačítko pro stažení.
+- **Nožní přepínač krok za krokem:** v Nastavení → Nožní pedály sešlápneš tlačítka, přejedeš expresním pedálem a vybereš rozložení. Každé tlačítko umí krátký stisk i podržení.
+- **Kvákadlo a hlasitost jedním pedálem:** tlačítko zapne kvákadlo a pedál ho ovládá, jinak řídí hlasitost. Zvuku bez kvákadla ho appka přidá.
+- **Bluetooth pedál se připojí sám** po spuštění i po výpadku. Když vypadne, hlasitost se vrátí naplno.
+- Pozná se obrácený pedál i přepínač, který drží stav. Co zapneš nohou, se nehlásí jako neuložená úprava.
+- **Aparát, jen pedály:** nový režim pro zapojení do vstupu INPUT, třeba u Katana 50. V Návodu je zapojení Boss Katana první generace.
+- Když při hraní vypadne kabel zvukovky, appka po zapojení začne hrát sama.

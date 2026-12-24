@@ -53,8 +53,7 @@ with SP() as p:
     J("onNative('import',{id:'u:ab-plexi.nam',n:'Plexi 1968 – G6',k:'amp',t:3,src:'TONE3000, tomas'})");assert 'u:ab-plexi.nam' in J('cur.r.map(b=>b.a).join()')
     for i,t in enumerate(['tun','loop','drum','trk','rec','match']): J("t=>{tl=t;page('too')}",t);(J('HZ=110.4') if t=='tun' else None);sh(f'9{t}')
     J("onNative('track','Skladba.mp3');ST.tt=48000*200;ST.tp=48000*50");sh('9trk2');J("tl='match';page('too');match()");g.wait_for_timeout(8300);print('match',J("cur.r.map(b=>b.t).join()"))
-    g.click('nav [data-p=set]');J("learn='loop';onNative('key',[93,1])");assert J("map.find(m=>m.s==='k93').a")=='loop';J("act('next')");J("onNative('midi',[176,64,127])")
-    J("map.push({s:'c11',a:'exp'});dirty=false;pick('zakk');onNative('midi',[176,11,127])");assert J("cur.r.find(b=>b.t==='wah').v[1]")==1
+    g.click('nav [data-p=set]');exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'ui_nohy.py')).read())
     J("importJson(JSON.stringify({studio:1,zvuky:[{n:'X|<b>',r:[{t:'amp',a:'marshall-jcm800\\n1|x',v:[9,.5]},{t:'zle',v:[]}]}]}))");print('import',J('JSON.stringify(user[user.length-1].r)'));assert J("pg==='rig'&&qf==='user'");J("importJson('nesmysl')")
     exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'ui_skola.py')).read())
     # návod: kapitoly, hledání, odkazy
@@ -82,7 +81,7 @@ with SP() as p:
     # kytara v druhém vstupu, než je zvolený: appka přepne sama; hluk na obou nepřepíná
     J("dev.ch=0;ST.c1=.001;ST.c2=.2");g.wait_for_timeout(2500);assert J('dev.ch')==1 and 'vstupu 2' in g.inner_text('#toast span');J("dev.ch=0;ST.c1=.05;ST.c2=.2");g.wait_for_timeout(2000);assert J('dev.ch')==0;J("ST.c1=.2;ST.c2=.001")
     # výstup do kytarového aparátu vynechá reprobox
-    J("shut();page('set');sop=new Set(['dev']);settings();LOG=[]");g.locator('text=Kytarový aparát').first.click();assert J("opt.amp")==1 and J("LOG.some(x=>x[0]==='global'&&x[1]===6&&x[2]===1)"),J('LOG');sh('amp');J("page('rig')");assert J("(mute(cur.r.find(b=>b.t==='cab'))||[''])[0]").startswith('Reprobox teď appka');J("opt.amp=0;save('opt',opt);globals()")
+    J("shut();page('set');sop=new Set(['dev']);settings();LOG=[]");g.locator('text=Aparát, zvuk z appky').first.click();assert J("opt.amp")==1 and J("LOG.some(x=>x[0]==='global'&&x[1]===6&&x[2]===1)"),J('LOG');sh('amp');J("page('rig')");assert J("(mute(cur.r.find(b=>b.t==='cab'))||[''])[0]").startswith('Reprobox teď appka');J("opt.amp=0;save('opt',opt);globals()")
     # dlouhý stisk pedálu, když prst už zmizel: nic nespadne a nezůstane tažení
     J("page('rig');view('board')");assert J("(()=>{const e=document.querySelector('.pd[data-i=\"0\"]');e.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:77,clientX:50,clientY:300}));return !!e})()");g.wait_for_timeout(700);assert J("!drag");J("view('list')")
     # praskání nabídne zklidnění

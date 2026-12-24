@@ -16,7 +16,7 @@ struct Fx {
     virtual void upd() {}
     virtual void prep() {}                               // delší výpočet po změně, volá ho vlákno s nastavením
     virtual void run(float *L, float *R, int n, bool &st) = 0;
-    virtual bool cabinet() const { return false; }       // reprobox: do kytarového aparátu se vynechá
+    virtual int own() const { return 0; }                // 1 reprobox, 2 aparát: skutečný kytarový aparát je má vlastní
     virtual bool tails() const { return false; }          // blok si řeší vypnutí sám, dozvuk doznívá
     void set(int i, float v) { if (i >= 0 && i < NP && std::isfinite(v)) { tgt[i] = v; ver++; } }
     void host(float *L, float *R, int n, bool &st) {
@@ -133,7 +133,7 @@ struct Capture : Fx {                                     // nasnímaná krabič
     }
 };
 struct Amp : Fx {                                         // gain,basy,středy,výšky,presence,hlasitost,utažení | druhý aparát: gain2, poměr, šířka
-    std::shared_ptr<Net> a, b; float ta = 0, tb = 0; Biquad eq[2][4], dc[2]; OnePole tight; float g1 = 1, g2 = 1, vol = 1;
+    std::shared_ptr<Net> a, b; float ta = 0, tb = 0; Biquad eq[2][4], dc[2]; OnePole tight; float g1 = 1, g2 = 1, vol = 1; int own() const override { return 2; }
     void upd() override {
         g1 = db((p[0] - .5f) * 30); g2 = db((p[7] - .5f) * 30); vol = db((p[5] - .5f) * 30); tight.set(10 + 290 * p[6] * p[6], SR);
         for (int c = 0; c < 2; c++) { dc[c].hp(25, .7, SR); eq[c][0].peak(110, .7, (p[1] - .5f) * 24, SR); eq[c][1].peak(650, .7, (p[2] - .5f) * 24, SR); eq[c][2].peak(2600, .8, (p[3] - .5f) * 24, SR); eq[c][3].highshelf(4500, (p[4] - .5f) * 24, SR); }
@@ -152,7 +152,7 @@ struct Amp : Fx {                                         // gain,basy,středy,v
     }
 };
 struct Cab : Fx {                                         // poměr IR B, dolní řez Hz, horní řez Hz, hlasitost dB, rozprostření
-    Fir f[4]; bool a = false, b = false; Biquad lo[2], hi[2], hi2[2]; float lv = 1; bool cabinet() const override { return true; }
+    Fir f[4]; bool a = false, b = false; Biquad lo[2], hi[2], hi2[2]; float lv = 1; int own() const override { return 1; }
     void load(int k, const IrData &d) { for (int c = 0; c < 2; c++) { Fir &x = f[2 * k + c]; const auto &s = c && !d.r.empty() ? d.r : d.l; x.n = std::min((int) s.size(), (int) Fir::MAXN); std::copy(s.begin(), s.begin() + x.n, x.h.begin()); } (k ? b : a) = true; }
     void upd() override { for (int c = 0; c < 2; c++) { lo[c].hp(std::max(20.f, p[1]), .7, SR); hi[c].lp(clampf(p[2], 1000, 20000), .55, SR); hi2[c].lp(clampf(p[2] * 1.1f, 1000, 20000), 1.2, SR); } lv = db(p[3]); }
     void run(float *L, float *R, int n, bool &st) override {

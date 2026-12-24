@@ -23,8 +23,12 @@ const NAVOD=[
  ['h','Bedny místo sluchátek'],
  'Aktivní studiové bedny zapoj do dvou výstupů vzadu, hlasitost řídí knoflík **OUTPUT**.',
  ['h','Do velkého kytarového aparátu'],
- ['1','V Nastavení → Zvuková karta přepni **Co je na konci kabelu** na **Kytarový aparát**. Appka vynechá reprobox, protože aparát má vlastní.','Hlasitost na aparátu i **OUTPUT** na kartě stáhni na nulu.','Kytarovým kabelem propoj levý výstup vzadu na kartě s konektorem **RETURN** (FX, efektová smyčka) na aparátu. Hraje pak zvuk z appky a aparát ho jen zesílí.','Nemá RETURN? Zapoj do běžného vstupu, na aparátu nastav čistý kanál a **OUTPUT** přidávej opatrně. Aparát k zvuku přidá svoji barvu.'],
+ ['1','V Nastavení → Zvuková karta přepni **Co je na konci kabelu** na **Aparát, zvuk z appky**. Appka vynechá reprobox, protože aparát má vlastní.','Hlasitost na aparátu i **OUTPUT** na kartě stáhni na nulu.','Kytarovým kabelem propoj levý výstup vzadu na kartě s konektorem **RETURN** (FX, efektová smyčka) na aparátu. Hraje pak zvuk z appky a aparát ho jen zesílí.','Nemá RETURN? Zapoj do běžného vstupu, na aparátu nastav čistý kanál a **OUTPUT** přidávej opatrně. Aparát k zvuku přidá svoji barvu.'],
  ['!','Nikdy nepropojuj výstup aparátu pro reproduktor (SPEAKER OUT) se zvukovkou. Zničil bys ji.'],
+ ['h','Boss Katana první generace'],
+ ['-','**Katana 100 a Head** mají vzadu smyčku SEND/RETURN. Zapoj levý výstup karty do **RETURN**. V programu Boss Tone Studio zapni SEND/RETURN, polohu dej **POST REV** a režim **SERIES**.','**Katana 50** smyčku nemá. Zapoj kartu do vstupu **INPUT** a začni s **Aparát, jen pedály**: Katana dělá aparát, appka pedály.','Chceš i na Katana 50 aparáty z appky? Vyber **Aparát, zvuk z appky**, na Kataně typ **ACOUSTIC** nebo **CLEAN**, GAIN nízko, tóny na střed a efekty vypnuté.','Vstup AUX IN na kytaru nepoužívej, bývá tichý a zastřený.'],
+ ['h','Před hraním do aparátu'],
+ ['-','Zapni v telefonu **Nerušit**, jinak zpráva cinkne do aparátu.','Telefon nabij. Karta si bere proud z něj a zabere jeho konektor.','Když aparát při nabíjení telefonu brumí, nabíječku odpoj.'],
  ['h','Baterie'],
  'Karta si bere proud z telefonu. Na delší hraní se hodí USB-C rozbočovač s nabíjením, do kterého zapojíš nabíječku i kartu.']],
 ['aparat','Co je na hlavní obrazovce','Odshora dolů',[
@@ -112,13 +116,20 @@ const NAVOD=[
 ['podium','Pódium','Velká tlačítka na hraní',[
  ['-','Čtyři varianty, předchozí a další zvuk na velkých tlačítkách.','Nahoře běží ladička.','**Vypnout efekty** pustí čistou kytaru, **Tempo** naťukáš prstem.'],
  'Které zvuky šipky procházejí, nastavíš v Nastavení → Nožní pedály. Na koncert si je označ hvězdičkou a vyber **Oblíbené**.',['>','Otevřít Pódium','pod']]],
-['nohy','Nožní pedály','USB nebo Bluetooth',[
- 'Funguje MIDI pedál přes USB i Bluetooth a taky levný Bluetooth pedál na otáčení stránek.',
- ['1','USB pedál zapoj. Bluetooth MIDI najdi tlačítkem v appce. Pedál na otáčení stránek spáruj v nastavení telefonu.','V Nastavení → Nožní pedály vyber funkci, třeba **Další zvuk**.','Klepni na **Přiřadit sešlápnutím** a sešlápni pedál.'],
- 'Expresní pedál přiřaď k funkci **Expresní pedál**, ovládá kvákadlo, whammy a hlasitost.',['>','Otevřít nožní pedály','set-ped']]],
+['nohy','Nožní pedály','Přepínač, kvákadlo a hlasitost nohou',[
+ 'Nejlíp poslouží **Bluetooth MIDI přepínač** se čtyřmi tlačítky a zdířkou pro **expresní pedál**. Zvuková karta zabere jediný USB konektor telefonu, proto je Bluetooth jednodušší než kabel.',
+ ['h','Zapojení'],
+ ['1','Expresní pedál zapoj do zdířky EXP nebo PEDAL na přepínači.','Přepínač zapni a v Nastavení → Nožní pedály klepni na **Najít Bluetooth MIDI pedál**. Příště se připojí sám.','Klepni na **Nastavit krok za krokem**. Postupně sešlápni tlačítka, pak přejeď expresním pedálem.','Vyber, co mají tlačítka dělat, a potvrď.'],
+ ['h','Kvákadlo a hlasitost jedním pedálem'],
+ ['-','Kvákadlo vypnuté: expresní pedál řídí hlasitost, na patě je ticho.','Kvákadlo zapneš tlačítkem. Pedál pak hýbe kvákadlem a hlasitost jde naplno.','Po vypnutí kvákadla se hlasitost chytí, až pedál došlápneš na špičku. Zvuk tak neskočí.','Když zvuk kvákadlo nemá, appka ho přidá sama.','Se dvěma expresními pedály dej jednomu **Jen hlasitost** a druhému **Jen kvákadlo**. To se zapne pohybem a na patě vypne.'],
+ ['h','Dobré vědět'],
+ ['-','Každé tlačítko umí dvě věci, krátký stisk a podržení. Pedál musí posílat i puštění (režim momentary).','**Varianty** přepínají víc efektů najednou. Kvákadlo při změně varianty zůstane zapnuté.','Co zapneš nohou, se nehlásí jako neuložená úprava.','Když se pedál odpojí, hlasitost se vrátí naplno.','Funguje i USB MIDI pedál přes rozbočovač a levný Bluetooth pedál na otáčení stránek. Ten spáruj v nastavení telefonu.'],
+ ['>','Otevřít nožní pedály','set-ped']]],
 ]],
 ['Když něco nejde',[
 ['potize','Řešení potíží','Nehraje, praská, brumí, zpožďuje',[
+ ['h','Pedál nereaguje'],
+ ['-','V Nastavení → Nožní pedály je dole **Poslední signál**. Když se při sešlápnutí nemění, pedál není připojený.','Bluetooth pedál může být spojený s jinou aplikací. Zavři ji a dej **Najít** znovu.','Přepínač zabírá jen každé druhé sešlápnutí? Přiřaď ho znovu, appka pozná, že drží stav.','Expresní pedál jde obráceně? Klepni na jeho řádek v seznamu.','Expresní pedál se skoro nehýbe? Potřebuje stereo (TRS) konektor. Zkus přepínač polarity na pedálu.'],
  ['h','Není nic slyšet'],
  ['-','Svítí vlevo nahoře kontrolka? Když ne, klepni na **Zapnout**.','Hýbe se vstup, ale výstup ne? Zapni aparát a přidej Hlasitost.','Se zapojenou kartou jde zvuk do ní. Sluchátka patří do karty, ne do telefonu.'],
  ['h','Ukázka hraje, kytara ne'],
