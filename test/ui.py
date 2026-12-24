@@ -55,6 +55,16 @@ with SP() as p:
     g.click('nav [data-p=set]');J("learn='loop';onNative('key',[93,1])");assert J("map.find(m=>m.s==='k93').a")=='loop';J("act('next')");J("onNative('midi',[176,64,127])")
     J("map.push({s:'c11',a:'exp'});dirty=false;pick('zakk');onNative('midi',[176,11,127])");assert J("cur.r.find(b=>b.t==='wah').v[1]")==1
     J("importJson(JSON.stringify({studio:1,zvuky:[{n:'X|<b>',r:[{t:'amp',a:'marshall-jcm800\\n1|x',v:[9,.5]},{t:'zle',v:[]}]}]}))");print('import',J('JSON.stringify(user[user.length-1].r)'));assert J("pg==='rig'&&qf==='user'");J("importJson('nesmysl')")
+    # návod: kapitoly, hledání, odkazy
+    g.click('nav [data-p=set]');g.locator('#p-set .op',has_text='Zapojení karty').click();assert g.is_visible('#man') and g.locator('#man .ch').count()==20;sh('m1')
+    J("manual('karta')");g.wait_for_timeout(200);assert g.locator('#man .ch[open]').count()==1;sh('m2');J("document.querySelector('#man .bd').scrollTop+=620");sh('m3');J("manual('slovnik')");sh('m4');J("manual('potize')");sh('m5')
+    for d in J("NAVOD.flatMap(g=>g[1].map(c=>c[0]))"): J("d=>manual(d)",d);assert g.locator('#man .ch[open] > div > *').count()>0,d
+    g.fill('#man input','praská');assert 0<g.locator('#man .ch').count()<20 and 'Řešení potíží' in g.inner_text('#man .bd');g.fill('#man input','xyzq');assert g.locator('#man .ch').count()==0
+    for k in J("NAVOD.flatMap(g=>g[1].flatMap(c=>c[3].filter(b=>b[0]==='>').map(b=>b[2])))"):
+        J("k=>{manual('start');manGo(k)}",k);assert not g.is_visible('#man'),k
+        if k.startswith('set-'): assert g.locator(f'#p-set [data-s="{k[4:]}"][open]').count()==1,k
+        J("document.querySelectorAll('.sh.on').forEach(e=>e.classList.remove('on'));gs=null")
+    J("page('too')");g.click('#p-too .hw');assert g.is_visible('#man');J("onNative('back','')");assert not g.is_visible('#man');J("setSrc('auto')")
     # aktualizace
     g.click('nav [data-p=set]');J("sop.add('upd');settings();onUpd({st:'info',code:18,name:'1.0.18',notes:'',size:1})");assert not J('isNew()') and not g.is_visible('#bs')
     J("updCheck(true);onNative('upd',{st:'info',code:18,name:'1.0.18',notes:'',size:1})");assert 'nejnovější' in g.inner_text('#toast span')
@@ -73,9 +83,9 @@ with SP() as p:
     m=J('M_');z=b.new_page(viewport={'width':393,'height':800});z.on('pageerror',lambda e:er.append(str(e)));z.add_init_script("window.VR='21|1.0.21';window.MEM="+json.dumps(m)+';'+STUB);z.goto('file://'+R+'index.html');assert 'Aktualizováno na 1.0.21' in z.inner_text('#toast span');z.click('#toast button');assert z.locator('#bs .nt').count()==2 and not z.evaluate('isNew()');z.close()
     for w_,h_ in ((360,640),(320,568),(412,915)):
         q.set_viewport_size({'width':w_,'height':h_})
-        for t in ["page('rig');view('list')","view('board')","page('lib')","page('too')","page('set');sop=new Set(['vol','dev','lat','ped']);settings()","page('rig');palette()","document.querySelector('#pal').classList.remove('on');guide()","onNative('back','');stage();document.querySelector('#stage').classList.add('on')","onNative('back','');srcSheet()","shut();welcome()"]:
+        for t in ["page('rig');view('list')","view('board')","page('lib')","page('too')","page('set');sop=new Set(['vol','dev','lat','ped']);settings()","page('rig');palette()","document.querySelector('#pal').classList.remove('on');guide()","onNative('back','');stage();document.querySelector('#stage').classList.add('on')","onNative('back','');srcSheet()","shut();welcome()","NAVOD.flatMap(g=>g[1]).forEach(c=>manual(c[0]));document.querySelectorAll('#man .ch').forEach(e=>e.open=true)"]:
             q.evaluate(t);q.wait_for_timeout(80);z=q.evaluate("w=>[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.right>w+1||r.left<-1)&&!e.closest('.sc')&&!e.closest('svg')&&!e.closest('#hro')}).map(e=>e.tagName+'.'+e.className).slice(0,4)",w_);assert not z,(w_,t,z)
             c_=q.evaluate("[...document.querySelectorAll('button')].filter(e=>e.offsetParent&&e.scrollWidth>e.clientWidth+1&&!e.closest('.sc')&&e.id!=='org').map(e=>e.textContent.slice(0,30))");
             if c_: print('orez',w_,t[:20],c_)
-        q.evaluate("document.querySelector('#wel').classList.remove('on')")
+        q.evaluate("document.querySelectorAll('.sh.on').forEach(e=>e.classList.remove('on'))")
     print('chyby',er);b.close()

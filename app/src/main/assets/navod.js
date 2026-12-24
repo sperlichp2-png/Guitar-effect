@@ -1,0 +1,119 @@
+'use strict';
+// Návod v aplikaci. Kapitola: [id, název, podtitul, bloky].
+// Blok: 'text' odstavec, ['1',…] kroky, ['-',…] odrážky, ['k',[co,popis],…] slovníček, ['!',text] upozornění, ['>',popisek,akce] tlačítko, ['h',text] mezititulek, ['pedaly'] seznam pedálů z napoveda.js.
+// **tučně** jsou názvy tlačítek a vypínačů přesně tak, jak je uživatel vidí.
+const NAVOD=[
+['Začínáme',[
+['start','Začni bez kytary','Dvě minuty, stačí sluchátka',[
+ ['1','Zapoj do telefonu drátová sluchátka. Reproduktor telefonu rozdíly mezi aparáty smaže.','Vlevo nahoře klepni na **Zapnout**. Začne hrát nahraná kytara a vpravo nahoře uvidíš **Ukázka**.','V seznamu klepni na jiný zvuk. Hraje pořád tatáž kytara, jen přes jiný aparát a pedály.','Polož prst na knoflík aparátu a táhni nahoru nebo dolů. Zvuk se mění hned.','Klepni na **Pedály** a nášlapným tlačítkem dole na pedálu ho zapni nebo vypni.'],
+ ['!','Nic nepokazíš. Jakmile něco změníš, objeví se pod názvem **Vrátit původní**.'],
+ 'Jinou ukázku vybereš vpravo nahoře klepnutím na **Ukázka**.',
+ ['>','Pustit ukázku','demo']]],
+['karta','Zapoj kytaru přes UMC202HD','Od rozbalení po první akord',[
+ ['h','Co k tomu potřebuješ'],
+ ['-','Kartu a USB kabel s koncovkou USB-B, bývá v krabici.','Redukci z USB-C na USB-A (prodává se jako OTG), nebo rovnou kabel z USB-C na USB-B.','Kytarový kabel a drátová sluchátka. Karta má velký sluchátkový otvor 6,3 mm, k malému konektoru je potřeba redukce.'],
+ ['h','Nastav kartu, než ji zapojíš'],
+ ['k',['LINE / INST','U vstupu s kytarou přepni na INST.'],['PAD','Vypnutý. Zeslabuje vstup, zapni ho jen tehdy, když CLIP svítí i s GAIN úplně vlevo.'],['DIRECT MONITOR','Vypnutý. Jinak přes efekt uslyšíš i čistou kytaru.'],['+48V (vzadu)','Vypnuté. Je jen pro studiové mikrofony.'],['GAIN a PHONES','Obojí úplně vlevo, tedy ztlumené.']],
+ ['h','Zapojení'],
+ ['1','Propoj kartu s telefonem. Rozsvítí se na ní POWER.','Kytaru zapoj do **INPUT 1**, sluchátka do **PHONES**. Hlasitost na kytaře vytoč naplno.','Appka ohlásí, že vidí USB kartu. Klepni na **Hrát na kytaru**. Když neohlásí nic, klepni vpravo nahoře na **Ukázka** a vyber **Moje kytara**.','Android se zeptá na mikrofon. Povol ho, bez toho nepustí ani zvuk z karty.','Hraj silné akordy a na kartě přidávej **GAIN 1**. SIG má při hraní blikat, CLIP se nesmí rozsvítit ani při nejsilnějším úderu.','V průvodci brnkni na struny, vstup se najde sám. Potom klepni na **Změřit** a šest sekund hraj naplno.','Teprve teď pomalu přidávej **PHONES**.'],
+ ['!','Před nasazením sluchátek vždycky stáhni PHONES. Zkreslené zvuky umí být nečekaně hlasité.'],
+ ['>','Spustit průvodce','guide'],
+ ['h','Když změníš kytaru nebo GAIN'],
+ 'Pusť průvodce znovu a dej **Změřit**. Aparáty reagují na sílu signálu, takže špatně změřená síla znamená moc nebo málo zkreslení.',
+ ['h','Bedny místo sluchátek'],
+ 'Aktivní studiové bedny zapoj do dvou výstupů vzadu, hlasitost řídí knoflík **OUTPUT**. U kytarového komba použij vstup RETURN a v řetězci vypni **Reprobox**, protože kombo má vlastní.',
+ ['h','Baterie'],
+ 'Karta si bere proud z telefonu. Na delší hraní se hodí USB-C rozbočovač s nabíjením, do kterého zapojíš nabíječku i kartu.']],
+['aparat','Co je na hlavní obrazovce','Odshora dolů',[
+ ['k',['Zapnout','Spustí a zastaví zvuk. Kontrolka svítí, když hraje.'],['vstup a výstup','Síla signálu. Zelená je v pořádku, žlutá silná, červená už je přebuzená.'],['Hraje','Ukázka, nebo Kytara. Klepnutím přepneš.'],['Název a šipky','Předchozí a další zvuk. Funguje i přejetí prstem do strany.'],['Vrátit původní','Ukáže se po změně a vrátí zvuk, jak byl.'],['Sedm knoflíků','Nejdůležitější ovládání zvuku, který právě hraje.'],['Základ, Sloka, Refrén, Sólo','Čtyři varianty jednoho zvuku.'],['Seznam zvuků a Pedály','Přepínají spodní část obrazovky.'],['Šipky vedle Uložit','Krok zpět a krok znovu.'],['Uložit','Zesvětlá do zlata, když máš neuložené změny.']]]],
+]],
+['Zvuk',[
+['zvuky','Vyber si zvuk','Seznam, hledání, oblíbené',[
+ ['-','Klepnutím v seznamu zvuk hned hraje.','Štítky nad seznamem ho zúží, třeba **Rock**, **Metal** nebo **Čisté**. Dají se posouvat do strany.','Lupa hledá podle kytaristy, stylu, aparátu i pedálu. Zkus „metal“, „Fender“ nebo „chorus“.','Hvězdička přidá zvuk mezi **Oblíbené**.'],
+ 'Názvy kytaristů říkají, čím se zvuk inspiroval. Ladil jsem je podle jejich vybavení a popisů, ne podle nahrávek. Jak se ke konkrétní nahrávce přiblížit, najdeš v kapitole Kopie barvy.',
+ ['>','Otevřít seznam zvuků','list']]],
+['knofliky','Dolaď si ho','Co dělá který knoflík',[
+ ['-','Táhni prstem nahoru nebo doprava a přidáváš, dolů nebo doleva ubíráš.','Během otáčení vidíš hodnotu a co knoflík dělá.','Dvojklep vrátí knoflík do výchozí polohy.'],
+ ['k',['Gain','Zkreslení. Doprostřed znamená přesně tak, jak byl aparát nahraný.'],['Basy','Spodek a hutnost.'],['Středy','Díky nim je kytara slyšet v kapele.'],['Výšky','Jas a ostrost.'],['Ozvěna','Opakování tónu. Úplně vlevo je vypnutá.'],['Dozvuk','Prostor kolem kytary. Úplně vlevo je vypnutý.'],['Hlasitost','Hlasitost tohoto zvuku, zkreslení nemění.']],
+ ['h','Postup, který funguje'],
+ ['1','Vyber zvuk, který je nejblíž tomu, co chceš.','Nastav Gain. Skoro vždy stačí míň, než se zdá.','Srovnej Basy a Středy, až potom Výšky.','Nakonec přidej Ozvěnu a Dozvuk.'],
+ ['h','Když zvuk není ono'],
+ ['k',['Duní','Uber Basy. Když to nestačí, zvedni u Reproboxu Dolní řez.'],['Syčí a řeže','Uber Výšky, nebo u Reproboxu sniž Horní řez.'],['Zaniká','Přidej Středy a uber Gain.'],['Rychlé riffy se slévají','Uber Gain a u aparátu přidej Utažení.'],['Je tenký','Uber Výšky a přidej Basy, nebo vyber jiný Reprobox.'],['V pauzách šumí','Zapni Noise gate a přidej Práh.']]]],
+['pedaly','Pedály a řetězec','Přidat, zapnout, přesunout, vyladit',[
+ 'Signál jde po žlutém kabelu od kytary přes pedály, aparát a reprobox až ke sluchátkům.',
+ ['k',['Zapnout a vypnout','Klepni na nášlapné tlačítko dole na pedálu.'],['Vyladit','Klepni na horní část pedálu. Pod řetězcem se otevře zblízka.'],['Přidat','Klepni na **Přidat**. Na správné místo se zařadí sám.'],['Přesunout','Pedál podrž a přetáhni. Nebo použij Doleva a Doprava pod ním.'],['Odebrat','Tlačítko pod pedálem. Hned potom ho jde vrátit.'],['Vyměnit aparát','Klepni na aparát a pak na Změnit.']],
+ ['h','Na pořadí záleží'],
+ ['-','Před aparát patří gate, kompresor, kvákadlo a zkreslení.','Za reprobox patří chorus, delay a reverb.','Delay před zkresleným aparátem zní rozmazaně. Není to chyba, někdo to tak chce.'],
+ ['!','Noise gate na tónu neuslyšíš, tiší jen šum v pauzách. U ostatních pedálů ti appka napíše, proč se nic neděje, třeba když mají Podíl na nule.'],
+ ['>','Otevřít pedály','board'],['>','Přidat pedál','pal']]],
+['slovnik','Slovníček pedálů','Co dělá každý pedál a jeho knoflíky',[['pedaly']]],
+['varianty','Sloka, refrén, sólo','Čtyři verze jednoho zvuku',[
+ 'Během písničky nemusíš přepínat celý zvuk. Stačí varianta.',
+ ['k',['Základ','Zvuk, jak je.'],['Sloka','Čistší, bez zkreslujících pedálů.'],['Refrén','O něco hlasitější a hutnější.'],['Sólo','Hlasitější, víc středů a ozvěna.']],
+ ['1','Klepni na variantu. Poprvé ji appka sama připraví.','Dolaď ji, jak chceš. Ostatní varianty zůstanou, jak byly.','Klepni na **Uložit**, uloží se všechny čtyři najednou.'],
+ 'Varianty mají společné pedály i pořadí. Liší se v tom, co je zapnuté a jak jsou nastavené knoflíky.']],
+['ulozit','Ukládání a záloha','Ať o nic nepřijdeš',[
+ ['-','**Uložit** vytvoří tvůj zvuk. Najdeš ho pod štítkem **Moje**.','Tovární zvuky se nikdy nepřepíšou.','U vlastního zvuku se appka zeptá, jestli ho přepsat, nebo uložit jako nový.','Tři tečky u vlastního zvuku ho přejmenují, nasdílejí nebo smažou.','Když appku zavřeš uprostřed úprav, příště tě v nich nechá pokračovat.'],
+ ['!','Odinstalování appky smaže vlastní zvuky. Aktualizace přímo z appky je zachová. Zálohu si ulož třeba na Disk Google.'],
+ ['>','Otevřít zálohu','set-bak']]],
+['vybava','Aparáty, krabičky a reproboxy','Výměna a stahování dalších',[
+ ['-','**Aparáty** jsou skutečné zesilovače nasnímané neuronovým modelem.','**Krabičky** jsou skutečné pedály nasnímané stejně.','**Reproboxy** jsou změřené bedny s mikrofonem. Zvuk mění víc, než bys čekal.'],
+ 'Klepnutím ho hned uslyšíš v právě hrajícím zvuku. Proužek u názvu ukazuje, jak moc aparát zkresluje. Začni záložkou **Doporučené**.',
+ ['h','Stáhnout další'],
+ ['k',['TONE3000','Tisíce aparátů zdarma. Jednou si tam založíš účet a do appky vložíš vlastní klíč, postup je přímo na té stránce.'],['Reproboxy z GitHubu','807 beden bez přihlášení. Vyber sadu a klepni na Stáhnout.'],['Ze souboru','Načte .nam, .json, .wav nebo celý .zip z telefonu.']],
+ 'Všechno stažené najdeš ve skupině **Moje stažené**.',
+ ['>','Otevřít Výbavu','lib'],['>','Stáhnout další','get']]],
+]],
+['Nástroje',[
+['tun','Ladička','Běžné ladění E A D G H e',[
+ ['1','Zapni zvuk a přepni na kytaru.','Zahraj jednu strunu a nech ji znít.','Dolaď ji, dokud ručka není v zeleném pruhu a nepíše **Sedí**.'],
+ '**Ztlumit při ladění** vypne zvuk ve sluchátkách. Ladička běží i v Pódiu nahoře.',['>','Otevřít ladičku','too-tun']]],
+['loop','Looper','Hraj sám se sebou',[
+ ['1','Klepni na velké tlačítko a zahraj doprovod.','Druhým klepnutím smyčku uzavřeš, hned začne hrát dokola.','Třetím klepnutím nahraješ další vrstvu.'],
+ '**Vrstva zpět** odebere poslední vrstvu, **Smazat** všechno. Smyčka si pamatuje zvuk, se kterým jsi ji nahrál, takže na sólo můžeš přepnout jiný.',['>','Otevřít looper','too-loop']]],
+['drum','Bicí a metronom','Deset rytmů',[
+ 'Vyber rytmus, nastav tempo a dej **Spustit**. Tempo jde i naťukat prstem. Bicí hrají dál, i když se vrátíš k aparátu.',['>','Otevřít bicí','too-drum']]],
+['trk','Hraní se skladbou','Zpomalení a smyčka úseku',[
+ ['1','**Vybrat skladbu** otevře soubory v telefonu. Musí to být soubor, ze Spotify ani YouTube hrát nejde.','Najdi místo, které chceš cvičit, a dej **Smyčka od**. Na jeho konci dej **Smyčka do**.','Stáhni **Rychlost**. Výška tónů zůstane stejná.'],['>','Otevřít skladbu','too-trk']]],
+['rec','Nahrávání','Do souboru WAV',[
+ 'Velké tlačítko spustí a zastaví nahrávání. Můžeš nahrát jen kytaru, nebo i bicí a skladbu. Nahrávky najdeš v telefonu ve složce Hudba / Aparatove studio.',
+ '**Uložit i čistou kytaru** přidá druhý soubor bez efektů. Později ho jde pustit přes úplně jiný aparát.',['>','Otevřít nahrávání','too-rec']]],
+['match','Kopie barvy','Přibliž se zvuku z nahrávky',[
+ ['1','Vyber skladbu v telefonu.','V záložce **Skladba** si smyčkou označ místo, kde kytara hraje pokud možno sama.','Vyber zvuk, který je vzoru nejblíž zkreslením.','Klepni na **Změřit a dorovnat** a osm sekund hraj něco podobného.'],
+ 'Appka přidá za reprobox ekvalizér, který barvu dorovná. Zkreslení ani efekty nekopíruje, ty nastav sám.',['>','Otevřít kopii barvy','too-match']]],
+]],
+['Na koncert a ke zkoušce',[
+['podium','Pódium','Velká tlačítka na hraní',[
+ ['-','Čtyři varianty, předchozí a další zvuk na velkých tlačítkách.','Nahoře běží ladička.','**Vypnout efekty** pustí čistou kytaru, **Tempo** naťukáš prstem.'],
+ 'Které zvuky šipky procházejí, nastavíš v Nastavení → Nožní pedály. Na koncert si je označ hvězdičkou a vyber **Oblíbené**.',['>','Otevřít Pódium','pod']]],
+['nohy','Nožní pedály','USB nebo Bluetooth',[
+ 'Funguje MIDI pedál přes USB i Bluetooth a taky levný Bluetooth pedál na otáčení stránek.',
+ ['1','USB pedál zapoj. Bluetooth MIDI najdi tlačítkem v appce. Pedál na otáčení stránek spáruj v nastavení telefonu.','V Nastavení → Nožní pedály vyber funkci, třeba **Další zvuk**.','Klepni na **Přiřadit sešlápnutím** a sešlápni pedál.'],
+ 'Expresní pedál přiřaď k funkci **Expresní pedál**, ovládá kvákadlo, whammy a hlasitost.',['>','Otevřít nožní pedály','set-ped']]],
+]],
+['Když něco nejde',[
+['potize','Řešení potíží','Nehraje, praská, brumí, zpožďuje',[
+ ['h','Není nic slyšet'],
+ ['-','Svítí vlevo nahoře kontrolka? Když ne, klepni na **Zapnout**.','Hýbe se vstup, ale výstup ne? Zapni aparát a přidej Hlasitost.','Se zapojenou kartou jde zvuk do ní. Sluchátka patří do karty, ne do telefonu.'],
+ ['h','Ukázka hraje, kytara ne'],
+ ['-','Vpravo nahoře musí být **Kytara**.','Bliká na kartě při hraní SIG? Když ne, zkontroluj kabel, hlasitost na kytaře a GAIN.','SIG bliká, ale v appce je ticho: Nastavení → Zvuková karta a přepni **Vstup 1** nebo **Vstup 2**.','Povol appce mikrofon v nastavení telefonu.'],
+ ['h','Telefon kartu nevidí'],
+ ['-','Svítí na ní POWER? Redukce musí umět OTG, nabíjecí nestačí.','Kartu odpoj a znovu zapoj, když už je appka spuštěná.','Když se odpojuje nebo POWER nesvítí, nemá dost proudu. Pomůže USB rozbočovač s vlastním napájením.'],
+ ['h','Slyším i čistou kytaru'],
+ 'Na kartě vypni **DIRECT MONITOR**.',
+ ['h','Zvuk praská nebo se seká'],
+ ['-','Nastavení → Praskání a zpoždění, volbu posuň doprava.','Vypni v telefonu úsporný režim baterie a zavři náročné appky.','Dva aparáty najednou jsou nejnáročnější. Zkus zvuk s jedním.','V Praskání a zpoždění je vidět zátěž a výpadky. Snímek téhle obrazovky je pro opravu nejužitečnější.'],
+ ['h','Cítím zpoždění'],
+ ['-','Nastavení → Praskání a zpoždění, volbu posuň doleva, dokud zvuk nezačne praskat.','Nepoužívej Bluetooth sluchátka, zpožďují o desetiny sekundy.','Skutečné zpoždění tam jde i změřit.'],
+ ['h','Brumí to nebo šumí'],
+ ['-','Zapni **Noise gate**.','Zkus odpojit nabíječku telefonu, bývá častým zdrojem brumu.','Odstup si s kytarou od monitoru, zdrojů a zářivek.','Uber Gain, zkreslení šum zesiluje.'],
+ ['h','I čistý zvuk chrčí'],
+ 'Na kartě svítí CLIP. Uber **GAIN**, a když to nestačí, zapni **PAD**. Potom pusť průvodce a znovu změř sílu signálu.',
+ ['h','Zapnu pedál a nic se nestane'],
+ 'Podívej se, jestli má dost **Podílu**, a poslouchej ve sluchátkách. Noise gate je slyšet jen v pauzách.',
+ ['>','Praskání a zpoždění','set-lat'],['>','Zvuková karta','set-dev']]],
+['verze','Aktualizace','Nová verze přímo z appky',[
+ 'Appka se po spuštění sama podívá, jestli je venku nová verze. Ručně to jde v Nastavení → Aktualizace, tam najdeš i číslo své verze. Zvuky a nastavení při tom zůstanou.',['>','Otevřít aktualizace','set-upd']]],
+]],
+];
+if(typeof module!=='undefined')module.exports={NAVOD};

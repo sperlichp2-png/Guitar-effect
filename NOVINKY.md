@@ -1,3 +1,4 @@
-- Když zvuk upravíš, objeví se pod jeho názvem tlačítko Vrátit původní.
-- Rozmyslíš se? Hned potom jde úpravy zase vrátit.
-- U vlastních zvuků si vybereš, jestli chceš svůj uložený, nebo tovární, ze kterého vznikl.
+- V Nastavení je podrobný návod: zapojení karty UMC202HD, ovládání, pedály, nástroje i řešení potíží.
+- V návodu se dá hledat a tlačítka tě dovedou rovnou na místo, o kterém čteš.
+- U nástrojů a ve Výbavě je odkaz Jak na to.
+- Průvodce připojením popisuje vypínače na UMC202HD.
