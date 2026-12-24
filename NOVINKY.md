@@ -1,7 +1,6 @@
-- **Podkresy ke slavným sólům:** 53 písniček od Metallicy, Guns N’ Roses, Queen, Pink Floyd, AC/DC a dalších. Videa z YouTube hrají v okně appky a ty přes ně slyšíš svoji kytaru. Když některé YouTube v appce nepustí, otevřeš ho v aplikaci YouTube a kytara hraje dál.
-- **Volné hraní:** 42 méně známých podkresů na improvizaci podle nálady a tóniny.
-- V přehrávači opakuješ úsek dokola, zpomalíš na 50 nebo 75 %, vidíš stupnici na hmatníku a jedním klepnutím nastavíš zvuk kytaristy.
-- **Kapela v appce** umí 43 stylů místo 12, od doomu po bossa novu. Hraje bez internetu a v libovolné tónině.
-- Hmatník ukáže pentatoniku, blues, celou stupnici i mody.
-- **Vlastní videa:** v YouTube dej Sdílet a vyber Aparátové studio.
-- Ve škole jsou pryč dva odkazy na videa, která už na YouTube nejsou.
+- **Red Special:** nový blok přepočítá tvou kytaru na tři snímače Briana Maye. Každý jde vypnout a obrátit mu fázi, stejně jako na jeho kytaře.
+- **Devět poloh podle skladeb:** Bohemian Rhapsody, Don’t Stop Me Now, Killer Queen, Another One Bites the Dust a další.
+- **Sedm zvuků Briana Maye** místo tří. Všechny jsou nově postavené na jiném snímku Voxu: míň ostré, zpěvnější a čistí se hlasitostí na kytaře.
+- **Výměna aparátu** je hned na hlavní obrazovce. V nabídce Slavné je přes dvacet aparátů s popisem, kdo na ně hrál.
+- **Vox AC30 s treble boosterem** si stáhneš z TONE3000 jedním klepnutím (potřebuje účet zdarma).
+- Podkresy k Queen nabízejí zvuk podle konkrétní písničky.

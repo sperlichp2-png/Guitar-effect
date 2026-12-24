@@ -13,7 +13,7 @@ with SP() as p:
     assert g.is_visible('#wel') and NM()=='Brian May'; g.click('#w-demo'); assert not g.is_visible('#wel') and J('ST.on')==1 and J('src')=='auto' and J("load('seen',0)")==1
     for i in J('F.map(p=>p.id)'): J('i=>pick(i)',i)
     # seznam
-    J("pick('nofx')");assert g.locator('#qi .qr').count()==86;g.locator('#qi .qr button').first.scroll_into_view_if_needed();g.locator('#qi .qr').nth(3).locator('button').first.click();assert NM()==g.locator('#qi .qr.on b').inner_text();[g.click('#nxt') for _ in range(9)]
+    J("pick('nofx')");assert g.locator('#qi .qr').count()==90;g.locator('#qi .qr button').first.scroll_into_view_if_needed();g.locator('#qi .qr').nth(3).locator('button').first.click();assert NM()==g.locator('#qi .qr.on b').inner_text();[g.click('#nxt') for _ in range(9)]
     vis="(()=>{const o=document.querySelector('#qi .on'),L=document.querySelector('#qi');return o.offsetTop>=L.scrollTop&&o.offsetTop+o.offsetHeight<=L.scrollTop+L.clientHeight})()";assert J(vis)
     s0=NM();c=g.locator('#nm').bounding_box();g.mouse.move(c['x']+200,c['y']+40);g.mouse.down();g.mouse.move(c['x']+60,c['y']+42,steps=4);g.mouse.up();assert NM()!=s0,'přejetí prstem'
     g.locator('#qi .qr.on .st').click();assert J('fav.size')==1;J("qf='fav';quick()");assert g.locator('#qi .qr').count()==1;J("qf='all';quick()")
@@ -37,7 +37,7 @@ with SP() as p:
     J("dirty=false;pick('zakk')");g.click('.seg [data-v=board]');sh(3);T=lambda i:g.locator('#gr .pd').nth(i).bounding_box();a=T(0);g.mouse.click(a['x']+40,a['y']+30);assert J('sel')==0 and J('cur.r[0].on')==1;g.wait_for_timeout(500);J("document.querySelector('main').scrollTop=0");a=T(0);g.mouse.click(a['x']+40,a['y']+95);assert J('cur.r[0].on')==0 and 'tiší šum' in g.inner_text('#toast span');J("toggle(cur.r[0]);putIn(blk('eq'),1);toggle(cur.r[1]);toggle(cur.r[1])");assert 'na nule' in g.inner_text('#toast span');J("dirty=false;pick('zakk')")
     J("document.querySelector('main').scrollTop=0");a=T(0);c=T(2);o=J('cur.r.map(b=>b.t).join()');g.mouse.move(a['x']+20,a['y']+80);g.mouse.down();g.wait_for_timeout(450);g.mouse.move(c['x']+30,c['y']+50,steps=5);g.mouse.up();assert J('cur.r.map(b=>b.t).join()')!=o;print(o,'->',J('cur.r.map(b=>b.t).join()'))
     for i in range(J('cur.r.length')): J('i=>{sel=i;draw()}',i)
-    J("dirty=false;pick('may');sel=1;draw()");k=g.locator('#ed .k').first;k.scroll_into_view_if_needed();q=k.bounding_box();g.mouse.move(q['x']+30,q['y']+30);g.mouse.down();g.mouse.move(q['x']+30,q['y']-60,steps=4);assert 'Gain' in g.inner_text('#ro');g.mouse.up()
+    J("dirty=false;pick('may');sel=cur.r.findIndex(b=>b.t==='drv');draw()");k=g.locator('#ed .k').first;k.scroll_into_view_if_needed();q=k.bounding_box();g.mouse.move(q['x']+30,q['y']+30);g.mouse.down();g.mouse.move(q['x']+30,q['y']-60,steps=4);assert 'Gain' in g.inner_text('#ro');g.mouse.up()
     # paleta: zařazení na místo, vrácení
     J("dirty=false;pick('slash');palette()");sh(4);n=J('cur.r.length');g.locator('#pal .pr').nth(3).click();assert J("cur.r[sel].t==='drv'&&sel<cur.r.indexOf(amps())") and J('cur.r.length')==n+1;g.click('#toast button');assert J('cur.r.length')==n
     J("palette(1)");g.locator('#pal .pr').nth(3).click();assert J('cur.r[1].t')=='drv'
@@ -59,7 +59,7 @@ with SP() as p:
     exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'ui_skola.py')).read())
     # návod: kapitoly, hledání, odkazy
     g.click('nav [data-p=man]');assert g.is_visible('#man');J("onNative('back','')")
-    g.click('nav [data-p=set]');g.locator('#p-set .op',has_text='Zapojení karty').click();assert g.is_visible('#man') and g.locator('#man .ch').count()==22;sh('m1')
+    g.click('nav [data-p=set]');g.locator('#p-set .op',has_text='Zapojení karty').click();assert g.is_visible('#man') and g.locator('#man .ch').count()==23;sh('m1')
     J("manual('karta')");g.wait_for_timeout(200);assert g.locator('#man .ch[open]').count()==1;sh('m2');J("document.querySelector('#man .bd').scrollTop+=620");sh('m3');J("manual('slovnik')");sh('m4');J("manual('potize')");sh('m5')
     for d in J("NAVOD.flatMap(g=>g[1].map(c=>c[0]))"): J("d=>manual(d)",d);assert g.locator('#man .ch[open] > div > *').count()>0,d
     g.fill('#man input','praská');assert 0<g.locator('#man .ch').count()<20 and 'Řešení potíží' in g.inner_text('#man .bd');g.fill('#man input','xyzq');assert g.locator('#man .ch').count()==0

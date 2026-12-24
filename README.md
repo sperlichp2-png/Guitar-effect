@@ -12,7 +12,7 @@ Kytarové studio do Androidu: kytara → USB zvuková karta → telefon → sluc
 APK najdeš v **Releases**. Sestaví ho GitHub Actions po každé změně větve `main`.
 
 ## Kde co je
-- `app/src/main/cpp/` – zvuk: `fx.h` bloky, `engine.h` řetězec, `tools.h` looper, bicí a skladba, `skola.h` přehrávání tabulatur, poslech úderů a podkresy, `native.cpp` napojení na Android
+- `app/src/main/cpp/` – zvuk: `fx.h` bloky, `engine.h` řetězec, `tools.h` looper, bicí a skladba, `rsp.h` snímače Red Special (model polohy, sériového zapojení a fáze, kontrola `test/redspecial.cpp`), `skola.h` přehrávání tabulatur, poslech úderů a podkresy, `native.cpp` napojení na Android
 - `app/src/main/assets/` – ovládání, presety, modely, reproboxy, ukázky
 - `tools/` – příprava modelů (`pack.py`), beden (`bedny.py`), ukázek (`ukazky.py`) a ladění presetů (`ladeni.py`)
 - `app/src/main/assets/g/` – textury a součástky, kreslí je `tools/grafika.py`; ikona je z `tools/ikona.html`

@@ -31,7 +31,7 @@ const skW=()=>Math.min(innerWidth,680)-44;
 function skEnter(){if(skO)return;skO=1;skLive=on?1:0;if(dOn){dOn=false;drumsGo()}if(tr.play){tr.play=0;trk()}if(!live())N.source(0)}
 function skLeave(){skStop();$('#les').classList.remove('on');if(!skO)return;skO=0;skV=[];skT=null;skZ='';send();demo();if(!skLive&&on)stop();if(pg==='sko')schoolPage()}
 function skOn(){if(on||want)return;if(live()&&!usbIn()){src='auto';srcName()}start()}
-let skZ='';function skSound(z){z=SK.own?'':z;if(z===skZ)return;skZ=z;if(!z)return send();const p=byId(z);N.rig(rigText(cl(p.r).map(b=>({...b,id:uid++,v:FX[b.t].p.map((q,i)=>b.v[i]??q.d)})),p.lev||0))}
+let skZ='';function skSound(z){z=SK.own?'':z;if(z===skZ)return;skZ=z;if(!z)return send();const p=byId(z);N.rig(rigText(gtr(cl(p.r).map(b=>({...b,id:uid++,v:FX[b.t].p.map((q,i)=>b.v[i]??q.d)}))),p.lev||0))}
 let skTok=0;const skHear=()=>{skTok++;N.lesson('4 90',3,0,-1,0)},skOnce=ms=>{const t=++skTok;setTimeout(()=>{if(t===skTok&&skO)N.lesson('',0,0,-1,0)},ms)};
 function skStop(){skTok++;if(P&&P.mode){P.mode=0;clearInterval(P.iv);cancelAnimationFrame(P.raf);N.lesson('',0,0,-1,0);P.ui()}if(skT&&skT.off)skT.off()}
 const needG=()=>toast('Na tohle potřebuju slyšet kytaru.',0,'Připojit',()=>{skLeave();guide()});

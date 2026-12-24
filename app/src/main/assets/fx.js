@@ -4,7 +4,10 @@ const pc=v=>(v*10).toFixed(1).replace('.',','),dB=v=>(v>0?'+':'')+(Math.abs(v)<1
 const K=(k,n,d,a=0,b=1,f=pc)=>({k,n,d,a,b,f}),O=(k,n,d,o)=>({k,n,d,o});
 const VOICES=['Treble booster','Čistý boost','Tube Screamer','Super Overdrive','Klon','Bluesbreaker','Distortion','RAT','Muff','Fuzz Face','Oktávový fuzz','Švédský metal'];
 const EQN=['63','125','250','400','700','1,2k','2k','3,2k','5k','8k'],KEYS=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','H'];
+// Red Special: polohy přepínačů podle skladeb [název, další, krk, střed, kobylka]; 0 vypnutý, 1 zapnutý, 2 obrácená fáze (seznam: Guitar World)
+const RSQ=[['Riffy','Tie Your Mother Down, Hammer to Fall, One Vision',0,1,1],['Bohemian Rhapsody – sólo','Také sóla Somebody to Love, Save Me a We Are the Champions',1,2,0],['Don’t Stop Me Now – sólo','Také sólo Spread Your Wings',1,1,0],['Killer Queen – sólo','Druhá půlka sóla, jen krk',1,0,0],['Stone Cold Crazy','Také riff Keep Yourself Alive',2,0,1],['Another One Bites the Dust','Čisté funkové sekání',2,1,1],['You Take My Breath Away','Sólo, všechny tři snímače',1,1,1],['I Want to Break Free','Sólo naživo',1,0,1],['Now I’m Here','Části hlavního riffu',0,0,1]];
 const FX={
+ rsp:{n:'Red Special',g:'Kytara',c:'#8a241b',p:[O('src','Tvoje kytara',0,['Humbucker u kobylky','Singl u kobylky','Humbucker u krku','Singl u krku']),O('n','Krk',0,['Vypnutý','Zapnutý','Obrácený']),O('m','Střed',1,['Vypnutý','Zapnutý','Obrácený']),O('b','Kobylka',1,['Vypnutý','Zapnutý','Obrácený']),K('vol','Hlasitost',1),K('tone','Tón',1)]},
  gate:{n:'Noise gate',g:'Dynamika',c:'#5d6a70',p:[K('thr','Práh',-58,-85,-20,dB),K('rel','Dojezd',.4)]},
  comp:{n:'Kompresor',g:'Dynamika',c:'#3d7ea6',p:[K('sus','Sustain',.45),K('att','Náběh',.5),K('mix','Podíl',1),K('lev','Hlasitost',0,-15,15,dB)]},
  vol:{n:'Volume pedál',g:'Dynamika',c:'#4a4f52',exp:0,p:[K('lev','Hlasitost',1),K('swell','Pozvolný náběh',0),K('min','Minimum',0)]},
@@ -31,10 +34,10 @@ const FX={
  rev:{n:'Reverb',g:'Prostor',c:'#4b6f8f',p:[O('type','Druh',2,['Místnost','Sál','Deska','Pružina','Shimmer']),K('dec','Délka',.4),K('tone','Tón',.55),K('mix','Podíl',.2),K('pre','Předstih',15,0,120,ms),O('hold','Zmrazit',0,['Ne','Ano'])]},
  dbl:{n:'Zdvojení',g:'Prostor',c:'#5f7f5a',p:[K('time','Odstup',.4),K('wide','Šířka',.7)]},
 };
-const FXG=['Zkreslení','Aparát a bedna','Dynamika','Filtry','Modulace','Výška tónu','Prostor'];
+const FXG=['Kytara','Zkreslení','Aparát a bedna','Dynamika','Filtry','Modulace','Výška tónu','Prostor'];
 const PCOL=['#cfd2c9','#d8d8d8','#3f9a4b','#d9b21e','#b99a4a','#4a78b5','#d9731e','#2c2c2c','#7d8a92','#4568b0','#6a4bb0','#30343a'];
 let UID=1;
 const blk=(t,o={},a='',b='',on=1)=>({id:UID++,t,on,a,b,v:FX[t].p.map(p=>o[p.k]??p.d)});
 const bname=(b,cat)=>b.t==='drv'?VOICES[b.v[0]]:(b.t==='cap'||b.t==='amp')&&b.a?(cat&&cat[b.a]||{n:b.a}).n:FX[b.t].n;
 const rigText=(r,lev)=>[lev,...r.map(b=>[b.id,b.t,b.on?1:0,b.a||'',b.b||'',b.v.map(x=>+x.toFixed(4)).join(',')].join('|'))].join('\n');
-if(typeof module!=='undefined')module.exports={FX,FXG,VOICES,EQN,KEYS,blk,bname,rigText};
+if(typeof module!=='undefined')module.exports={RSQ,FX,FXG,VOICES,EQN,KEYS,blk,bname,rigText};

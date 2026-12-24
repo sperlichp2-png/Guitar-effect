@@ -46,6 +46,11 @@ const NAVOD=[
  ['-','Před aparát patří gate, kompresor, kvákadlo a zkreslení.','Za reprobox patří chorus, delay a reverb.','Delay před zkresleným aparátem zní rozmazaně. Není to chyba, někdo to tak chce.'],
  ['!','Noise gate na tónu neuslyšíš, tiší jen šum v pauzách. U ostatních pedálů ti appka napíše, proč se nic neděje, třeba když mají Podíl na nule.'],
  ['>','Otevřít pedály','board'],['>','Přidat pedál','pal']]],
+['red','Red Special a Brian May','Přepínače snímačů a zvuky z písniček',[
+ 'Blok **Red Special** je první v řetězci zvuků Brian May. Přepočítá zvuk tvé kytary na tři snímače zapojené za sebou, jak je má jeho kytara. Každý jde vypnout a každému jde obrátit fáze.',
+ ['1','V **Seznamu zvuků** vyber některý z Brianů. **Brian May – sólo** je zvuk z Bohemian Rhapsody.','Přepni na **Pedály** a klepni na **Red Special**.','Dole nastav **Čím hraješ ty**. Nejlíp to funguje se snímačem u kobylky.','Vyber polohu podle skladby, nebo si snímače přepni sám.'],
+ ['!','Brian May nepřepíná aparáty. Zkreslení čistí hlasitostí na kytaře a varianta **Sloka** to udělá za tebe. Se skutečnou kytarou stáhni její knoflík.'],
+ 'Aparát je skutečný Vox AC15, menší bratr AC30. Snímek opravdového AC30 naplno s treble boosterem si můžeš stáhnout ve **Výbavě** na kartě **Stáhnout**.',['>','Otevřít zvuky','list']]],
 ['slovnik','Slovníček pedálů','Co dělá každý pedál a jeho knoflíky',[['pedaly']]],
 ['varianty','Sloka, refrén, sólo','Čtyři verze jednoho zvuku',[
  'Během písničky nemusíš přepínat celý zvuk. Stačí varianta.',

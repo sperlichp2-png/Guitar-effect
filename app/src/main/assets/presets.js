@@ -3,14 +3,18 @@
 if(typeof require!=='undefined')Object.assign(globalThis,require('./fx.js'));
 const {F,applyTuning}=(()=>{
 const V30='v30-i5',FEN='eminence',VOX='univerzal-b',GRB='celestion',MES='mesa';
-const gt=(t=-56)=>blk('gate',{thr:t}),am=(a,o)=>blk('amp',o,a),cb=(a,o,b='')=>blk('cab',o,a,b),dv=(v,g,t,l,on=1)=>blk('drv',{voice:v,gain:g,tone:t,lev:l},'','',on),cp=(a,o,on=1)=>blk('cap',o,a,'',on),
+const rs=(n,m,b,o={})=>blk('rsp',{n,m,b,...o}),gt=(t=-56)=>blk('gate',{thr:t}),am=(a,o)=>blk('amp',o,a),cb=(a,o,b='')=>blk('cab',o,a,b),dv=(v,g,t,l,on=1)=>blk('drv',{voice:v,gain:g,tone:t,lev:l},'','',on),cp=(a,o,on=1)=>blk('cap',o,a,'',on),
  dl=(time,mix,o={},on=1)=>blk('dly',{time,mix,...o},'','',on),rv=(type,mix,o={},on=1)=>blk('rev',{type,mix,...o},'','',on);
 const F=[];const P=(id,g,n,note,di,r,tags='')=>F.push({id,g,n,note,di,r,tags,lev:0});
 // ---------- KYTARISTÉ ----------
 let G='Kytaristé';
-P('may',G,'Brian May','Vox naplno a treble booster. Hlasitostí na kytaře se čistí.','brit',[gt(-62),dv(0,.55,.45,.62),am('vox-ac15-top-boost',{gain:.62,mid:.56}),cb(VOX,{mix:.35},GRB),dl(420,.25,{mode:4},0),rv(2,.14,{dec:.45})],'queen vox rock');
-P('may-echa',G,'Brian May – kánon','Dvě echa po 800 ms vlevo a vpravo. Hraj proti nim.','solo',[gt(-62),dv(0,.5,.45,.62),am('vox-ac15-top-boost',{gain:.6,mid:.6}),cb(VOX),dl(800,.8,{mode:4,fb:.35,tone:.75}),rv(2,.1)],'queen');
-P('may-sbor',G,'Brian May – kytarový sbor','Harmonizér v tónině přidá druhou a třetí kytaru.','solo',[gt(-60),dv(0,.5,.45,.62),am('vox-ac15-top-boost',{gain:.58,mid:.6}),cb(VOX),blk('har',{key:9,scale:1,int:6,mix:.75,wide:.8}),rv(2,.16)],'queen harmonie');
+P('may',G,'Brian May','Kobylka a střed ve fázi, treble booster a Vox naplno. Čistí se hlasitostí na kytaře.','brit',[rs(0,1,1),gt(-62),dv(0,.68,.5,.68),am('vox-ac15-nastaveni-1',{gain:.8}),cb(VOX,{mix:.45},GRB),dl(420,.25,{mode:4},0),rv(2,.14,{dec:.45})],'queen vox rock');
+P('may-solo',G,'Brian May – sólo','Jako v Bohemian Rhapsody: krk a střed s obrácenou fází.','solo',[rs(1,2,0),gt(-64),dv(0,.85,.5,.7),am('vox-ac15-nastaveni-1',{gain:.88}),cb(VOX,{mix:.45},GRB),dl(330,.12,{mode:1,fb:.2,tone:.5}),rv(2,.17,{dec:.5})],'queen vox lead somebody to love champions');
+P('may-jemne',G,'Brian May – jemné sólo','Krk a střed ve fázi. Kulatý tón skoro jako housle.','slide',[rs(1,1,0),gt(-64),dv(0,.6,.4,.65),am('vox-ac15-nastaveni-1',{gain:.76}),cb(GRB,{mix:.35},VOX),rv(2,.17,{dec:.5})],'queen dont stop me now spread your wings killer queen');
+P('may-riff',G,'Brian May – ostrý riff','Kobylka a krk s obrácenou fází. Kousavé jako Telecaster.','hotrod',[rs(2,0,1),gt(-60),dv(0,.6,.55,.66),am('vox-ac15-nastaveni-1',{gain:.78}),cb(VOX,{mix:.3},GRB),rv(0,.12)],'queen stone cold crazy keep yourself alive');
+P('may-funk',G,'Brian May – čistý funk','Všechny tři snímače, krk obrácený a kytara ztlumená.','stroke',[rs(2,1,1,{vol:.8}),blk('comp',{sus:.45}),am('vox-ac15-nastaveni-2',{gain:.5}),cb(VOX),rv(0,.1)],'queen another one bites the dust');
+P('may-echa',G,'Brian May – kánon','Dvě echa po 800 ms vlevo a vpravo. Hraj proti nim.','solo',[rs(0,1,1),gt(-62),dv(0,.7,.5,.68),am('vox-ac15-nastaveni-1',{gain:.82}),cb(VOX,{mix:.45},GRB),dl(800,.8,{mode:4,fb:.35,tone:.75}),rv(2,.1)],'queen');
+P('may-sbor',G,'Brian May – kytarový sbor','Tříhlas v tónině a úzké pásmo malého tranzistorového aparátku.','solo',[rs(1,1,0),gt(-60),dv(0,.7,.45,.66),am('vox-ac15-nastaveni-1',{gain:.8}),cb(GRB,{low:210,high:4300}),blk('har',{key:9,scale:1,int:6,mix:.75,wide:.8}),rv(2,.16)],'queen harmonie');
 P('zakk',G,'Zakk Wylde','Marshall s krabičkou SD-1 a lehkým chorusem.','groove',[gt(-54),blk('wah',{pos:.6},'','',0),cp('boss-sd-1',{lev:2}),am('marshall-jcm800',{gain:.58,tight:.3}),cb(GRB,{mix:.5},V30),blk('cho',{rate:.18,depth:.4,mix:.5}),rv(0,.18)],'ozzy black label metal');
 P('zakk-solo',G,'Zakk Wylde – sólo','Kvákadlo zapnuté, delay a víc gainu.','hammer',[gt(-56),blk('wah',{pos:.62,q:.35}),cp('boss-sd-1',{lev:4}),am('marshall-jcm800',{gain:.62,mid:.55}),cb(V30),dl(420,.22),rv(2,.12)],'ozzy');
 P('slash',G,'Slash','Marshall JCM800, skoro bez efektů.','hotrod',[gt(-58),blk('wah',{pos:.55},'','',0),am('marshall-jcm800',{gain:.5,mid:.55}),cb(GRB,{mix:.45},V30),dl(440,.2,{},0),rv(0,.18)],'guns n roses');

@@ -14,6 +14,7 @@ struct Fx {
     Fx() { for (auto &t : tgt) t = 0.f; }
     virtual ~Fx() = default;
     virtual void upd() {}
+    virtual void prep() {}                               // delší výpočet po změně, volá ho vlákno s nastavením
     virtual void run(float *L, float *R, int n, bool &st) = 0;
     virtual bool tails() const { return false; }          // blok si řeší vypnutí sám, dozvuk doznívá
     void set(int i, float v) { if (i >= 0 && i < NP && std::isfinite(v)) { tgt[i] = v; ver++; } }
@@ -387,10 +388,13 @@ struct Acoustic : Fx {                                    // tělo, lesk, hlasit
     void upd() override { a.hp(70, .7, SR); b.peak(190, 1.2, 9 * p[0], SR); c.peak(850, .7, -10, SR); e.peak(4200, .9, 9 * p[1], SR); f.highshelf(7000, 10 * p[1], SR); lv = db(p[2]); }
     void run(float *L, float *R, int n, bool &st) override { toMono(L, R, n, st); for (int i = 0; i < n; i++) { float x = f.run(e.run(c.run(b.run(a.run(L[i]))))); d.push(x); L[i] = lv * (x + p[0] * (.28f * d.at(211) - .22f * d.at(347) + .16f * d.at(523))); } fromMono(L, R, n, st); }
 };
+}
+#include "rsp.h"
+namespace gtr {
 inline std::shared_ptr<Fx> makeFx(const std::string &t) {
 #define T(n, C) if (t == n) return std::make_shared<C>();
     T("gate", Gate) T("comp", Comp) T("wah", Wah) T("drv", Drive) T("cap", Capture) T("amp", Amp) T("dual", Amp) T("cab", Cab) T("eq", Eq) T("cho", Chorus) T("pha", Phaser) T("fla", Flanger) T("trm", Trem) T("vib", Vibe)
-    T("rot", Rotary) T("rng", Ring) T("oct", Octaver) T("pit", Pitch) T("har", Harmony) T("dly", Delay) T("rev", Reverb) T("vol", Volume) T("dbl", Doubler) T("lof", LoFi) T("aco", Acoustic)
+    T("rot", Rotary) T("rng", Ring) T("oct", Octaver) T("pit", Pitch) T("har", Harmony) T("dly", Delay) T("rev", Reverb) T("vol", Volume) T("dbl", Doubler) T("lof", LoFi) T("aco", Acoustic) T("rsp", RedSpecial)
 #undef T
     return nullptr;
 }
