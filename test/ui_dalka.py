@@ -22,7 +22,7 @@ P.stdin.write('Q\n');P.stdin.flush();P.wait();P=subprocess.Popen(['java','-cp','
 with SP() as p:
     b=p.chromium.launch(executable_path=CH,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required']);er=[]
     def new(w,h,**k):
-        c=b.new_context(viewport={'width':w,'height':h},has_touch=True,device_scale_factor=1.5);q=c.new_page();q.on('pageerror',lambda e:er.append((e.stack or str(e))[:300]));return q
+        c=b.new_context(viewport={'width':w,'height':h},has_touch=True,device_scale_factor=1.5,locale='cs-CZ');q=c.new_page();q.on('pageerror',lambda e:er.append((e.stack or str(e))[:300]));return q
     t=new(393,800);out=lambda s:(P.stdin.write(s+'\n'),P.stdin.flush())
     t.expose_function('pyS',lambda s,x,d:out(f"S {x} {1 if d else 0} {s}"));t.expose_function('pyT',lambda i,s:out(f"T {i} {s}"))
     t.add_init_script(STUB+f";{{const A0=window.A;window.INF={{on:1,port:{port},code:'048213',n:0,a:['192.168.1.23']}};window.A=new Proxy({{}},{{get:(o,k)=>k==='dalSend'?(s,x,d)=>pyS(s,x,!!d):k==='dalTo'?(i,s)=>pyT(i,s):k==='dalInfo'?()=>JSON.stringify(INF):A0[k]}})}}")
@@ -73,6 +73,9 @@ with SP() as p:
     RJ('DL.ws.close()');W(150,r);assert r.is_visible('#odp');r.screenshot(path=O+'/ud6.png');T("dirty=false;pick('may')");W(2200,r);assert not r.is_visible('#odp') and RJ('cur.id')=='may' and same()
     # ztmavení displeje telefonu: ovládání běží dál, dvojí dotek rozsvítí
     T('LOG=[];dark()');t.wait_for_timeout(100);assert t.is_visible('#tma') and T("LOG.some(x=>x[0]==='dim'&&x[1]===true)");RJ("pick('korn')");W(300,r);assert T('cur.id')=='korn';t.click('#tma');t.click('#tma');assert T("document.querySelector('#tma')===null")
+    # tablet s jiným jazykem než telefon: stejný stav, jen přeložený; stránka s kódem taky
+    c=b.new_context(viewport={'width':820,'height':1180},locale='en-US');q=c.new_page();q.on('pageerror',lambda e:er.append(str(e)[:300]));q.goto(U+'/');assert 'Enter the code' in q.inner_text('form') and q.inner_text('button')=='Connect'
+    boot();q.goto(U+'/?k=048213');W(900,q);QJ=q.evaluate;assert QJ('LNG')=='en' and QJ('DL.on') and q.inner_text('nav button:last-child')=='Settings' and T('LNG')=='cs';QJ("pick('may-solo')");W(400,q);assert T('cur.id')=='may-solo'==QJ('cur.id') and q.inner_text('#nm b')=='Brian May – solo' and t.inner_text('#nm b')=='Brian May – sólo' and T('JSON.stringify(cur)')==QJ('JSON.stringify(cur)');q.screenshot(path=O+'/ud9.png')
     # nový kód odpojí všechny
     out('N');W(1800,r);assert T('dalN')==0
     # úzké a široké displeje bez přetečení

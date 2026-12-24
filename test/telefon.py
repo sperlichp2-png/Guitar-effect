@@ -24,6 +24,10 @@ def snim(n,e='',t=1.2):
     try: open(f'/tmp/vysl/{n}.png','wb').write(subprocess.run('adb exec-out screencap -p',shell=True,capture_output=True,timeout=25).stdout); ok=True
     except subprocess.TimeoutExpired: ok=False
     print(f'INFO  {time.time()-T0:5.0f} s snimek {n} za {time.time()-a:.1f} s, okno odpovida: {J("1+1")==2}',file=out,flush=True); return ok
+# virtuální telefon je anglicky: appka se má sama otevřít anglicky, zbytek zkoušky běží česky
+ck(J("LNG+'|'+document.querySelector('#w-demo b').textContent+'|'+(document.querySelector('nav button:last-child')||{}).innerText")=='en|I just want to listen for now|Settings','jazyk podle telefonu: '+str(J("LNG+'|'+document.querySelector('#w-demo b').textContent+'|'+(document.querySelector('nav button:last-child')||{}).innerText"))); snim('0-anglicky')
+def jazyk(l,pred="save('lang','%s')"): J(pred%l if '%s' in pred else pred); J("setTimeout(()=>location.reload(),50);0") if '%s' in pred else 0; time.sleep(1.5); return wait(f"typeof LNG!=='undefined'&&LNG==='{l}'&&document.readyState==='complete'&&typeof cur!=='undefined'&&!!cur",25)
+ck(jazyk('cs') is not None,'prepnuti do cestiny')
 import os
 if os.environ.get('STYL'): J("(()=>{const e=document.createElement('style');e.textContent="+json.dumps(os.environ['STYL'])+";document.head.append(e)})()")
 ck(J("document.querySelector('#wel').classList.contains('on')")==True,'uvitani pri prvnim spusteni'); snim('1-uvitani'); snim('2-poslech',"document.querySelector('#w-demo').click()",5)
@@ -31,7 +35,8 @@ ck(J("document.fonts.check('20px Stitek')&&document.fonts.check('20px Barlow')")
 snim('3-pedaly',"pick('zakk');view('board')"); snim('4-ladeni',"sel=1;draw();document.querySelector('main').scrollTop=9999"); snim('5-podium',"page('pod')"); snim('6-vybava',"onNative('back','');page('lib')"); snim('7-nastaveni',"page('set')"); J("page('rig');view('list')"); snim('8-seznam')
 r=J("(async()=>{let n=0,t0=performance.now(),l=t0,m=0;return await new Promise(r=>{const f=t=>{n++;m=Math.max(m,t-l);l=t;performance.now()-t0>4000?r([Math.round(n/4),Math.round(m)]):requestAnimationFrame(f)};requestAnimationFrame(f)})})()"); print('INFO  snimku za sekundu, nejdelsi mezera ms:',r,file=out,flush=True)
 J("window.EV=[];const _o=onNative;onNative=(e,d)=>{EV.push([e,typeof d==='string'?d:JSON.stringify(d)]);return _o(e,d)};if(!on)start()"); ck(wait('on') is not None,'zvuk bezi')
-r=J("(async()=>{const R=[];for(const p of F){pick(p.id);let o=0,s;for(let i=0;i<10;i++){await new Promise(r=>setTimeout(r,90));s=JSON.parse(A.status());o=Math.max(o,s.out||0)}R.push([p.id,+o.toFixed(2),+s.cpu.toFixed(2)])}return R})()")
+r=[]
+for k in range(0,J("F.length"),12): r+=J("(async()=>{const R=[];for(const p of F.slice(%d,%d)){pick(p.id);let o=0,s;for(let i=0;i<10;i++){await new Promise(r=>setTimeout(r,90));s=JSON.parse(A.status());o=Math.max(o,s.out||0)}R.push([p.id,+o.toFixed(2),+s.cpu.toFixed(2)])}return R})()"%(k,k+12))
 ck(isinstance(r,list) and len(r)>80 and all(x[1]>.01 for x in r),f'prepnuti {len(r)} zvuku, ticho u {[x[0] for x in r if x[1]<=.01]}, zatez {min(x[2] for x in r)} az {max(x[2] for x in r)}'); ck(not J("EV.some(e=>e[0]==='missing')"),'zadny soubor nechybi')
 mer="(async()=>{A.measure(1);await new Promise(r=>setTimeout(r,2600));return A.measure(0).split(',').slice(0,10).map(Number)})()"
 J("setSrc('power');pick('angus')"); time.sleep(1.5); m0=J(mer); J("setOn(cur.r.find(b=>b.t==='cab'),0)"); time.sleep(.4); m1=J(mer); J("setOn(cur.r.find(b=>b.t==='cab'),1);setP(amps(),'treble',.05)"); time.sleep(.4); m2=J(mer); roz=lambda a,b:max(abs(x-y) for x,y in zip(a,b)); ck(roz(m0,m1)>6,f'vypnuti reproboxu meni zvuk o {roz(m0,m1):.0f} dB'); ck(roz(m0,m2)>4,f'knoflik vysky meni zvuk o {roz(m0,m2):.0f} dB'); J("dirty=false;setSrc('auto')")
@@ -69,7 +74,7 @@ J("onNative('midi',[176,23,127]);onNative('midi',[176,23,0])"); [(J(f"onNative('
 J("window.MS=[];(o=>{window.onNative=function(e,d){if(e==='midiState')MS.push(d);return o(e,d)}})(onNative);A.midiBluetooth()"); time.sleep(4); print('INFO  hledani pedalu',J("JSON.stringify(MS)"),file=out,flush=True); ck(len(json.loads(J("JSON.stringify(MS)") or '[]'))>0,'hledani Bluetooth pedalu odpovi'); J("map=[];volSet(1)")
 # ovládání z jiného zařízení: skutečný server v telefonu, přes adb se k němu připojí počítač jako tablet
 J("dalSheet()"); time.sleep(1); inf=json.loads(J("N.dalInfo()")); ck(inf['on']==1 and len(inf['code'])==6 and len(inf['a'])>0,f"server pro tablet: {inf['a']}"); snim('15-tablet'); J("shut()")
-import subprocess as sp, urllib.request as ur; sp.run(['adb','forward','tcp:8777',f"tcp:{inf['port']}"]); pg=ur.urlopen(f"http://127.0.0.1:8777/?k={inf['code']}",timeout=15).read().decode(); ck('const DST=' in pg and '"user"' not in pg.split('const DST=')[1][:0] and 't3k' not in pg,'stranka pro tablet'); ck('const DST=' not in ur.urlopen('http://127.0.0.1:8777/?k=1',timeout=15).read().decode(),'bez kodu nic')
+import subprocess as sp, urllib.request as ur; sp.run(['adb','forward','tcp:8777',f"tcp:{inf['port']}"]); pg=ur.urlopen(f"http://127.0.0.1:8777/?k={inf['code']}",timeout=15).read().decode(); ck('const DST=' in pg and '"t3"' not in pg,'stranka pro tablet'); ck('const DST=' not in ur.urlopen('http://127.0.0.1:8777/?k=1',timeout=15).read().decode(),'bez kodu nic')
 wt=websocket.create_connection(f"ws://127.0.0.1:8777/ws?k={inf['code']}",origin='http://127.0.0.1:8777',timeout=15)
 def wz(t):
     for _ in range(200):
@@ -89,4 +94,5 @@ sh("adb shell am start -a android.intent.action.SEND -t text/plain --es android.
 J("tr.play=0;trk();EV=[];A.recToTrack(recs[0].u)"); wait("EV.some(e=>e[0]==='track')"); J("tr.play=1;trk();A.transpose(3)"); time.sleep(1.5); ck((J("JSON.parse(A.status()).tp") or 0)>10000,'transponovana skladba hraje'); J("tr={n:'',play:0,sp:1,v:.7,a:-1,b:-1};trk();page('rig')")
 for p in ['rig','lib','too','sko','set']: ck(not str(J(f"page('{p}')")).startswith('VYJIMKA'),'stranka '+p)
 ck(sh('adb shell pidof cz.sperlich.kytara')==pid,'appka nespadla'); print('chyb zatim',bad,file=out,flush=True)
+J("dirty=false;pick('slash');page('set');if(!on)start()"); wait('on'); z0=J("JSON.parse(A.status()).on"); ck(jazyk('de',"[...document.querySelectorAll('#p-set button')].find(b=>b.textContent==='Deutsch').click()") is not None,'prepnuti do nemciny v nastaveni'); time.sleep(2); ck(J("(document.querySelector('nav button:last-child')||{}).innerText")=='Optionen' and J("cur.id")=='slash' and J("!document.querySelector('#wel.on')")==True,'po prepnuti zustal zvuk a neni uvitani'); ck(z0==1 and J("JSON.parse(A.status()).on")==1 and wait('on',5) is not None,'po prepnuti jazyka hraje dal'); snim('16-nemecky',"page('rig');view('list')"); ck(jazyk('cs') is not None,'zpatky do cestiny')
 J("dirty=false;setSrc('auto')"); snim('9-pruvodce',"guide()"); J("onNative('back','')"); ck(J('src')=='auto','pruvodce bez karty vrati ukazku'); print('chyb',bad,file=out); out.close()

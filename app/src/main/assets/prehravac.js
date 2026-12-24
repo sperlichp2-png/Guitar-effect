@@ -5,7 +5,7 @@ const pbSave=()=>save('podklady',pb),keyT=(k,min)=>k===null||k===undefined?'':`$
 // styl volného hraní: [zvuk, podobná kapela, rada]
 const JAMT={blu:['king','mollblues','Zahraj větu, mlč stejně dlouho a pak odpověz.'],pohoda:['s-cisty','ctyri','Málo zkreslení a hodně pauz.'],bal:['gilmour','prog','Začni jedním tónem na takt a teprve pak přidávej.'],hard:['slash-solo','hard','Krátké věty, pevný rytmus.'],met:['s-metal','galop','Rozděl si to: čtyři takty melodie, čtyři takty běhů.'],funk:['s-funk','funk','Rytmus je tu důležitější než výběr tónů.'],mody:['satriani','jeden','Drž se tónů, které modus odlišují od obyčejné stupnice.']};
 const PB={sola:SOLA.map(([a,n,key,min,st,z,pd,t,v])=>({a,n,key,min,st,z,pd,t,v})),jam:JAMY.map(([n,key,min,st,id,len,a])=>({a,n,key,min,st,z:JAMT[st][0],pd:JAMT[st][1],t:JAMT[st][2],v:[['Celý podkres',id,len]]}))};
-for(const l of Object.values(PB))for(const p of l)p.q=norm([p.a,p.a.replace(/\W/g,''),p.n,keyT(p.key,p.min),STYLY[p.st]].join(' ').replace(/[’‘]/g,"'"));
+for(const l of Object.values(PB))for(const p of l)p.q=norm([p.a,p.a.replace(/\W/g,''),p.n,keyT(p.key,p.min),T(keyT(p.key,p.min)),STYLY[p.st],T(STYLY[p.st])].join(' ').replace(/[’‘]/g,"'"));
 const myVid=m=>({a:'Moje podkresy',n:m.n||'Video '+m.id,key:null,min:1,st:'',z:'',pd:'',t:'',v:[['Video',m.id]],my:m});
 const ytFind=t=>{const m=String(t).match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})(?![\w-])/);return m?m[1]:''};
 const ytSearch=t=>N.link('https://www.youtube.com/results?search_query='+encodeURIComponent(t+' guitar backing track'));
@@ -46,7 +46,7 @@ function onYt(d){let o;try{o=JSON.parse(d)}catch(e){return}if(!yt||!o||typeof o!
  if('t'in o){yt.t=n(o.t);yt.d=n(o.d);const s=n(o.s);if(s!==yt.s){yt.s=s;ytBtns()}}}
 const ytLoop=()=>{N.ytDo('loop',yt.a,yt.b);ytBtns()};
 function ytDraw(){const {p,i}=yt,B=$('#yt .bd'),top=B.scrollTop,ov=pb.k[p.v[0][1]],key=ov?ov[0]:p.key,min=ov?ov[1]:p.min,setK=(k,m)=>{const id=p.v[0][1];if(k===p.key&&m===p.min)delete pb.k[id];else pb.k[id]=[k,m];pbSave();ytDraw()};$('#yt .hd b').textContent=p.n;B.replaceChildren();
- B.append(el('p','ysu',p.my?p.a:`${p.a}. ${p.t}`));if(p.v.length>1)B.append(chips(p.v.map((v,k)=>[v[0]+(v[2]?' '+v[2]:''),k]),i,k=>ytOpen(p,k)));
+ B.append(elT('p','ysu',p.a,p.my?'':'. ',p.my?'':p.t));if(p.v.length>1)B.append(chips(p.v.map((v,k)=>[v[0]+(v[2]?' '+v[2]:''),k]),i,k=>ytOpen(p,k)));
  const r=el('div','row ctl');r.append(bt('− 5 s',()=>N.ytDo('seek',Math.max(0,yt.t-5),0)),Object.assign(bt('Přehrát',()=>N.ytDo(yt.s===1||yt.s===3?'pause':'play',0,0),'btn pri'),{id:'ytp'}),bt('+ 5 s',()=>N.ytDo('seek',yt.t+5,0)));
  const l=el('div','row');l.append(Object.assign(bt('',()=>{yt.a=yt.t;if(yt.b<=yt.a)yt.b=-1;ytLoop()}),{id:'yta'}),Object.assign(bt('',()=>{if(yt.a<0)yt.a=0;yt.b=yt.t;if(yt.b<yt.a+1)yt.b=-1;ytLoop()}),{id:'ytb'}),bt('Zrušit',()=>{yt.a=yt.b=-1;ytLoop()}));
  B.append(r,l,tabs([['50 % tempa',.5],['75 % tempa',.75],['Plné tempo',1]],yt.r,v=>{yt.r=v;N.ytDo('rate',v,0);ytDraw()},3),sld('Hlasitost',pb.vol,0,100,v=>Math.round(v)+' %',v=>{pb.vol=Math.round(v);pbSave();N.ytDo('vol',pb.vol,0)}));
@@ -59,7 +59,7 @@ addEventListener('resize',()=>{if(ytO&&yt)N.ytMove(...ytRect())});
 // ---------- kapela v appce ----------
 function band2(D){const p=pkP(),s=pk.s[p.id]||0,b=pk.b[p.id]||p.b,mine=tr.pk===p.id,key=(p.k+s+120)%12,B=podkBars(p),A=podkA(p),pl=mine&&tr.play;if(pb.c!==p.c&&!band2.c)pb.c=p.c;band2.c=1;
  D.append(chips(PKC,pb.c,v=>{pb.c=v;pbSave();tools()},true),chips(PODK.filter(q=>q.c===pb.c).map(q=>[q.n,q.id]),p.id,v=>{const w=tr.pk&&(tr.play||pkB);pk.id=v;save('podkres',pk);if(w){tr.play=0;trk();pkMake(1)}tools()},true));
- D.append(h3(p.n,'cn bn2'),el('p','',`${p.l}. ${p.t}`),bt(pkB?'Skládám kapelu…':pl?'Zastavit':'Spustit kapelu',()=>{if(pkB)return;if(pl){tr.play=0;trk();tools()}else{pkMake(1);tools()}},'pad cn'+(pl?' play':'')));
+ D.append(h3(p.n,'cn bn2'),elT('p','',p.l,'. ',p.t),bt(pkB?'Skládám kapelu…':pl?'Zastavit':'Spustit kapelu',()=>{if(pkB)return;if(pl){tr.play=0;trk();tools()}else{pkMake(1);tools()}},'pad cn'+(pl?' play':'')));
  D.append(h3('Tónina'),stp('Tónina',keyT(key,p.min),semiT(s),d=>{pk.s[p.id]=Math.max(-6,Math.min(6,s+d));pkSet()}),h3('Tempo'),stp('Tempo',b,'dob za minutu',d=>{pk.b[p.id]=Math.max(p.lo,Math.min(p.hi,b+d*4));pkSet()}));
  const g=el('div','bars');g.id='pkg';B.slice(0,A.length>1&&A[0][0]===A[1][0]?B.length/2:B.length).forEach(x=>{const c=el('div');x.c.forEach(q=>c.append(el('span','',chN(key,q,p.min))));g.append(c)});D.append(h3('Akordy'),g,h3('Čím hrát sólo'),scale(p,s,tools),sndBtn(p.s,tools));
  D.append(h3('Kdo hraje'),chips([['Kytara','g'],['Basa','b'],['Bicí','d']],0,k=>{pk.m[k]=pk.m[k]?0:1;pkSet()}));$$('.chips:last-child button',D).forEach((e,i)=>{const o=!!pk.m['gbd'[i]];e.classList.toggle('on',o);e.setAttribute('aria-pressed',o)});D.append(sld('Hlasitost',pk.v,0,1.2,pct,v=>{pk.v=v;save('podkres',pk);if(tr.pk){tr.v=v;trk()}}))}

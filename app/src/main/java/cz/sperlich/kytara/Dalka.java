@@ -52,7 +52,7 @@ final class Dalka {
     private static String newCode() { return String.format(Locale.ROOT, "%06d", new SecureRandom().nextInt(1000000)); }
     String code() { return code; }
     /** Nový kód odpojí všechna zařízení. */
-    String renew() { code = newCode(); for (Client c : clients.values()) c.close(); return code; }
+    String renew() { synchronized (clients) { code = newCode(); for (Client c : clients.values()) c.close(); return code; } }
     boolean running() { ServerSocket s = srv; return s != null && !s.isClosed(); }
     int port() { ServerSocket s = srv; return s == null ? 0 : s.getLocalPort(); }
     int count() { return clients.size(); }
@@ -112,13 +112,13 @@ final class Dalka {
             if (path.equals("/ws")) {
                 String key = h.get("sec-websocket-key"), or = h.get("origin");
                 if (key == null || or == null || !or.equals("http://" + h.get("host")) || !ok(k) || clients.size() >= CLIENTS) { reply(o, "403 Forbidden", "text/plain", "", new byte[0], false); return; }
-                socket(c, in, o, key); return;
+                socket(c, in, o, key, k); return;
             }
             if (path.equals("/")) {
                 byte[] b;
                 if (ok(k)) {
                     String html = new String(all(out.file("index.html")), StandardCharsets.UTF_8);
-                    b = html.replace("<script src=\"fx.js\">", "<script>" + out.boot().replace("<", "\\u003c") + "</script><script src=\"most.js\"></script><script src=\"fx.js\">").getBytes(StandardCharsets.UTF_8);
+                    b = html.replace("<script src=\"i18n.js\">", "<script>" + out.boot().replace("<", "\\u003c") + "</script><script src=\"most.js\"></script><script src=\"i18n.js\">").getBytes(StandardCharsets.UTF_8);
                 } else b = new String(all(out.file("kod.html")), StandardCharsets.UTF_8).replace("@CHYBA@", System.currentTimeMillis() < lock ? "2" : k.isEmpty() ? "0" : "1").getBytes(StandardCharsets.UTF_8);
                 reply(o, "200 OK", "text/html; charset=utf-8", "Cache-Control: no-store\r\nReferrer-Policy: no-referrer\r\nX-Frame-Options: DENY\r\n", b, keep);
             } else {
@@ -152,11 +152,13 @@ final class Dalka {
     void send(String text, int except, boolean droppable) { byte[] b = text.getBytes(StandardCharsets.UTF_8); for (Client c : clients.values()) if (c.id != except) c.put(b, droppable); }
     void sendTo(int id, String text) { Client c = clients.get(id); if (c != null) c.put(text.getBytes(StandardCharsets.UTF_8), false); }
 
-    private void socket(Socket s, InputStream in, OutputStream o, String key) throws IOException {
+    private void socket(Socket s, InputStream in, OutputStream o, String key, String k) throws IOException {
         String a; try { a = b64(MessageDigest.getInstance("SHA-1").digest((key + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11").getBytes(StandardCharsets.US_ASCII))); } catch (java.security.NoSuchAlgorithmException e) { throw new IOException(e); }
         o.write(("HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: " + a + "\r\n\r\n").getBytes(StandardCharsets.US_ASCII)); o.flush();
         s.setSoTimeout(12000);   // stránka se ozývá po třech vteřinách, delší ticho znamená ztracené spojení
-        Client c = new Client(ids.incrementAndGet(), s, o); clients.put(c.id, c); c.start(); out.joined(c.id, clients.size());
+        Client c = new Client(ids.incrementAndGet(), s, o); 
+        // počet se hlásí pod zámkem, jinak by při odchodu dvou zařízení naráz mohla poslední zpráva nést starý počet
+        synchronized (clients) { if (!k.equals(code) || !running()) return; clients.put(c.id, c); c.start(); out.joined(c.id, clients.size()); }
         try {
             ByteArrayOutputStream msg = new ByteArrayOutputStream();
             while (true) {
@@ -171,7 +173,7 @@ final class Dalka {
                 msg.write(d); if (!fin) continue;
                 String t = msg.toString("UTF-8"); msg.reset(); if (!t.equals("p")) out.msg(c.id, t);
             }
-        } finally { c.close(); if (clients.remove(c.id) != null) out.left(c.id, clients.size()); }
+        } finally { c.close(); synchronized (clients) { if (clients.remove(c.id) != null) out.left(c.id, clients.size()); } }
     }
     private static long need(InputStream in, int k) throws IOException { long v = 0; for (int i = 0; i < k; i++) { int b = in.read(); if (b < 0) throw new EOFException(); v = v << 8 | b; } return v; }
     private static void full(InputStream in, byte[] b) throws IOException { int p = 0; while (p < b.length) { int n = in.read(b, p, b.length - p); if (n < 0) throw new EOFException(); p += n; } }

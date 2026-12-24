@@ -111,7 +111,7 @@ public class MainActivity extends Activity {
             @Override public InputStream file(String n) throws IOException { return getAssets().open(n); }
             @Override public String boot() {
                 JSONObject p = new JSONObject(), o = new JSONObject();   // jen vyjmenovaná nastavení, přihlášení k TONE3000 mezi nimi není
-                try { for (String k : new String[]{"user", "fav", "opt", "glob", "lib", "bpm", "qf", "dp", "src", "cur"}) { String v = prefs.getString(k, ""); if (!v.isEmpty()) p.put(k, v); } p.put("seen", "1"); o.put("k", dalka.code()).put("p", p).put("d", new Bridge().devices()).put("v", upd.version()).put("m", midi.list()); } catch (JSONException ignored) { }
+                try { for (String k : new String[]{"user", "fav", "opt", "glob", "lib", "bpm", "qf", "dp", "src", "cur", "lang"}) { String v = prefs.getString(k, ""); if (!v.isEmpty()) p.put(k, v); } p.put("seen", "1"); o.put("k", dalka.code()).put("p", p).put("d", new Bridge().devices()).put("v", upd.version()).put("m", midi.list()); } catch (JSONException ignored) { }
                 return "const DST=" + o;
             }
             @Override public void joined(int id, int n) { dal("in", id, n); }

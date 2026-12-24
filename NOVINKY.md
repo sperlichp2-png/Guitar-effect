@@ -1,6 +1,5 @@
-- **Nožní přepínač krok za krokem:** v Nastavení → Nožní pedály sešlápneš tlačítka, přejedeš expresním pedálem a vybereš rozložení. Každé tlačítko umí krátký stisk i podržení.
-- **Kvákadlo a hlasitost jedním pedálem:** tlačítko zapne kvákadlo a pedál ho ovládá, jinak řídí hlasitost. Zvuku bez kvákadla ho appka přidá.
-- **Bluetooth pedál se připojí sám** po spuštění i po výpadku. Když vypadne, hlasitost se vrátí naplno.
-- Pozná se obrácený pedál i přepínač, který drží stav. Co zapneš nohou, se nehlásí jako neuložená úprava.
-- **Aparát, jen pedály:** nový režim pro zapojení do vstupu INPUT, třeba u Katana 50. V Návodu je zapojení Boss Katana první generace.
-- Když při hraní vypadne kabel zvukovky, appka po zapojení začne hrát sama.
+- **Ovládání z tabletu nebo druhého telefonu:** telefon nech u kytary na zemi. V Nastavení → Ovládat z tabletu nebo jiného telefonu ukáže kód, tablet ho načte a otevře stejné ovládání v prohlížeči. Nic se na něj neinstaluje. Stačí společná Wi-Fi nebo hotspot, internet není potřeba.
+- **Displej u kytary jde ztmavit**, šetří to baterii a zvuk hraje dál.
+- **Doporučené vybavení:** v Nastavení i v Návodu je seznam s cenami, odkazy, obrázkem zapojení a odškrtáváním. Je v něm i bezpečné napájení na dlouhé hraní.
+- **Angličtina a němčina:** celá appka včetně školy a návodu. Přepneš je v Nastavení → Jazyk, tóny se anglicky píšou B místo H.
+- Na tabletu je seznam zvuků a pedály vedle sebe.

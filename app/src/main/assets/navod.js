@@ -8,6 +8,7 @@ const NAVOD=[
  ['1','Zapoj do telefonu drátová sluchátka. Reproduktor telefonu rozdíly mezi aparáty smaže.','Vlevo nahoře klepni na **Zapnout**. Začne hrát nahraná kytara a vpravo nahoře uvidíš **Ukázka**.','V seznamu klepni na jiný zvuk. Hraje pořád tatáž kytara, jen přes jiný aparát a pedály.','Polož prst na knoflík aparátu a táhni nahoru nebo dolů. Zvuk se mění hned.','Klepni na **Pedály** a nášlapným tlačítkem dole na pedálu ho zapni nebo vypni.'],
  ['!','Nic nepokazíš. Jakmile něco změníš, objeví se pod názvem **Vrátit původní**.'],
  'Jinou ukázku vybereš vpravo nahoře klepnutím na **Ukázka**.',
+ 'Appka se otevře v jazyce telefonu. Češtinu, angličtinu a němčinu přepneš v Nastavení → Jazyk.',
  ['>','Pustit ukázku','demo']]],
 ['karta','Zapoj kytaru přes UMC202HD','Od rozbalení po první akord',[
  ['h','Co k tomu potřebuješ'],
