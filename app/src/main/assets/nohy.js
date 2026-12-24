@@ -4,7 +4,7 @@ const VN=['Základ','Sloka','Refrén','Sólo'];
 const ACT=[['Zvuky',[['prev','Předchozí zvuk'],['next','Další zvuk'],...VN.map((n,i)=>['s'+i,'Varianta '+n]),['sol','Sólo tam a zpět']]],
  ['Efekty',[['wah','Kvákadlo'],['fdrv','Zkreslení'],['fmod','Chorus, phaser a podobné'],['fdly','Ozvěna'],['frev','Dozvuk'],['byp','Vypnout všechny efekty'],['tap','Naťukat tempo'],...Array.from({length:8},(_,i)=>['b'+i,`${i+1}. pedál v řetězci`])]],
  ['Nástroje',[['tun','Ladička potichu'],['loop','Looper: hlavní'],['lstop','Looper: stop'],['lundo','Looper: vrstva zpět'],['drum','Bicí'],['play','Skladba: přehrát a pauza']]],
- ['Expresní pedál',[['exp','Hlasitost, a když je zapnuté, tak kvákadlo'],['xvol','Jen hlasitost'],['xwah','Jen kvákadlo, zapne se pohybem']]]],
+ ['Expresní pedál',[['exp','Hlasitost i kvákadlo'],['xvol','Jen hlasitost'],['xwah','Jen kvákadlo, zapne se pohybem']]]],
  AN=Object.fromEntries(ACT.flatMap(g=>g[1])),isX=a=>a==='exp'||a[0]==='x',
  SN=s=>({k:'tlačítko ',c:'MIDI CC ',n:'MIDI nota ',p:'MIDI program '})[s[0]]+s.slice(1);
 const GR={fdrv:['drv','cap'],fmod:['cho','pha','fla','rot','vib','trm'],fdly:['dly'],frev:['rev']};
@@ -79,7 +79,7 @@ function footX(){const m=el('p','ft','Přejeď expresním pedálem od paty ke š
  footSheet('Expresní pedál',m,b,bt('Nemám ho',()=>{unlearn();footLay()},'btn w'));
  learn={x:1,p:(v,bad)=>{i.style.transform=`scaleX(${v})`;if(bad)m.textContent=XW},f:(s,d)=>{fw.x={s,...d};N.tick();footLay()}}}
 function footLay(){const n=fw.sw.length;if(!n&&!fw.x){shut();return}const few=n&&n<4,L=few?LAS[n]:LAY[fw.lay].slice(2),T=el('div','ftab');
- fw.sw.forEach((x,i)=>{const r=el('div'),h=!x.l&&L[1][i];r.append(el('i','',i+1),el('b','',AN[L[0][i]]));if(h)r.append(el('small','','Podržet: '+AN[h]));T.append(r)});if(fw.x){const r=el('div');r.append(el('i','','↕'),el('b','',n&&L[0].includes('wah')||n&&L[1].includes('wah')?'Hlasitost. Zapnuté kvákadlo ho převezme.':'Kvákadlo, zapne se pohybem'));T.append(r)}
+ fw.sw.forEach((x,i)=>{const r=el('div'),h=!x.l&&L[1][i];r.append(el('i','',i+1),el('b','',AN[L[0][i]]));if(h)r.append(el('small','','Podržet: '+AN[h]));T.append(r)});if(fw.x){const r=el('div');r.append(el('i','','↕'),el('b','',n&&L[0].includes('wah')||n&&L[1].includes('wah')?'Hlasitost, při zapnutém kvákadle kvákadlo':'Kvákadlo, zapne se pohybem'));T.append(r)}
  const N_=[];if(n>=4)N_.push(chips(LAY.map((l,i)=>[l[0],i]),fw.lay,v=>{fw.lay=v;footLay()}),el('p','',LAY[fw.lay][1]));N_.push(T);if(fw.sw.some(x=>x.l))N_.push(el('p','','Některá tlačítka drží stav nebo neposílají puštění, proto na nich dlouhý stisk nejde. V aplikaci pedálu jim můžeš nastavit režim momentary.'));
  N_.push(bt('Použít',()=>{map=[];fw.sw.forEach((x,i)=>{assign(x.s,L[0][i],x);if(!x.l&&L[1][i])assign(x.s,L[1][i],x,1)});if(fw.x)assign(fw.x.s,n?'exp':'xwah',fw.x);mapSave();shut();if(pg==='set')settings();toast('Pedál je nastavený.',1)},'btn w pri'),bt('Začít znovu',foot,'btn w'));footSheet('Co budou dělat',...N_)}
 // ---------- část v Nastavení ----------
