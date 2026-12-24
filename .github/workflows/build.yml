@@ -22,7 +22,7 @@ jobs:
         env: { KLIC_BASE64: '${{ secrets.KLIC_BASE64 }}', KLIC_TAJNE: '${{ secrets.KLIC_HESLO }}' }
         run: |
           mkdir -p ~/podpis
-          if [ -n "$KLIC_BASE64" ]; then printf %s "$KLIC_BASE64" | tr -d '[:space:]' | base64 -d > ~/podpis/studio.keystore; printf %s "$KLIC_TAJNE" | tr -d '[:space:]' > ~/podpis/heslo; keytool -list -keystore ~/podpis/studio.keystore -storepass:file ~/podpis/heslo -alias studio > /dev/null && echo "Trvalý klíč je v pořádku"; fi
+          if [ -n "$KLIC_BASE64" ]; then printf %s "$KLIC_BASE64" | tr -d '[:space:]' | base64 -d > ~/podpis/studio.keystore; printf %s "$KLIC_TAJNE" | tr -d '[:space:]' > ~/podpis/heslo; keytool -list -keystore ~/podpis/studio.keystore -storepass:file ~/podpis/heslo -alias studio > /dev/null && echo "Trvalý klíč je v pořádku" && echo "TRVALY=1" >> $GITHUB_ENV; fi
           if [ ! -f ~/podpis/studio.keystore ]; then
             openssl rand -hex 24 | tr -d '\n' > ~/podpis/heslo
             keytool -genkeypair -keystore ~/podpis/studio.keystore -storepass "$(cat ~/podpis/heslo)" -keypass "$(cat ~/podpis/heslo)" -alias studio -keyalg RSA -keysize 2048 -validity 12000 -dname "CN=Aparatove studio"
@@ -34,7 +34,12 @@ jobs:
       - run: cp app/build/outputs/apk/release/app-release.apk aparatove-studio.apk
       - uses: actions/upload-artifact@v4
         with: { name: apk, path: aparatove-studio.apk }
+      # Appka se umí aktualizovat jen na verzi se stejným podpisem. Bez trvalého klíče proto vyjde jen předběžná verze,
+      # kterou appka nenabízí; podepíše a zveřejní ji tools/podepsat.sh.
       - name: Vydat
         if: github.ref == 'refs/heads/main'
         env: { GH_TOKEN: '${{ github.token }}' }
-        run: gh release create "v1.0.${{ github.run_number }}" aparatove-studio.apk --title "Aparátové studio 1.0.${{ github.run_number }}" --notes "Stáhni aparatove-studio.apk do telefonu a nainstaluj."
+        run: |
+          V="1.0.${{ github.run_number }}"
+          if [ -n "$TRVALY" ]; then gh release create "v$V" aparatove-studio.apk --title "Aparátové studio $V" --notes-file NOVINKY.md
+          else mv aparatove-studio.apk k-podpisu.apk; gh release create "v$V" k-podpisu.apk --prerelease --title "Aparátové studio $V (čeká na podpis)" --notes-file NOVINKY.md; fi

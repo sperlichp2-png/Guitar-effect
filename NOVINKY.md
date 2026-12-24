@@ -1,0 +1,2 @@
+- Appka se umí aktualizovat sama: novou verzi najde, stáhne, ověří a nainstaluje. Zvuky i nastavení zůstanou.
+- Po aktualizaci ti ukáže, co je nového.

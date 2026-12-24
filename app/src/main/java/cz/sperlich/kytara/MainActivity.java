@@ -63,6 +63,7 @@ public class MainActivity extends Activity {
     private AudioManager am;
     private SharedPreferences prefs;
     private Midi midi;
+    private Updater upd;
     private String fileKind = "nam", saveText = "";
     private volatile boolean typing, background, running;
     private final Map<String, Float> trims = new HashMap<>();
@@ -81,6 +82,7 @@ public class MainActivity extends Activity {
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
         am = (AudioManager) getSystemService(AUDIO_SERVICE);
         prefs = getSharedPreferences("studio", MODE_PRIVATE);
+        upd = new Updater(this, new Updater.Out() { @Override public void say(JSONObject o) { sayRaw("upd", o.toString()); } });
         rigs.execute(new Runnable() { @Override public void run() {
             try (BufferedReader r = new BufferedReader(new InputStreamReader(getAssets().open("trims.txt")))) { String l; while ((l = r.readLine()) != null) { String[] p = l.split(" "); if (p.length == 2) trims.put(p[0], Float.parseFloat(p[1])); } } catch (IOException ignored) { }
             try (InputStream in = getAssets().open("demo/riff.wav")) { Native.testDi(readAll(in)); } catch (IOException ignored) { }
@@ -317,6 +319,12 @@ public class MainActivity extends Activity {
             byte[] r = new byte[48]; new SecureRandom().nextBytes(r); int f = Base64.URL_SAFE | Base64.NO_WRAP | Base64.NO_PADDING; String v = Base64.encodeToString(r, f);
             try { return v + " " + Base64.encodeToString(MessageDigest.getInstance("SHA-256").digest(v.getBytes(StandardCharsets.US_ASCII)), f); } catch (java.security.NoSuchAlgorithmException e) { return ""; }
         }
+
+        // aktualizace appky
+        @JavascriptInterface public String version() { return upd.version(); }
+        @JavascriptInterface public void updCheck() { io.execute(new Runnable() { @Override public void run() { upd.check(); } }); }
+        @JavascriptInterface public void updGet() { io.execute(new Runnable() { @Override public void run() { upd.get(); } }); }
+        @JavascriptInterface public boolean updInstall() { if (!upd.ready()) return false; runOnUiThread(new Runnable() { @Override public void run() { try { startActivity(upd.installer()); } catch (RuntimeException e) { say("noInstall", ""); } } }); return true; }
 
         @JavascriptInterface public String midiList() { return midi.list(); }
         @JavascriptInterface public void midiBluetooth() { runOnUiThread(new Runnable() { @Override public void run() {
