@@ -1,0 +1,3 @@
+INFO      8 s snimek g za 2.3 s, okno odpovida: True
+INFO     20 s snimek h za 2.6 s, okno odpovida: True
+zije 2
