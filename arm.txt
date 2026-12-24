@@ -1,0 +1,133 @@
+Model name:                              Neoverse-N2
+WaveNet 88 ks: jadro 5.6 %, nase 4.1 %. LSTM 34 ks: 1.8 %. chyb 0
+== rychla cesta
+nic               0.06 %
+brana             0.02 %
+kompresor         0.06 %
+kvakadlo          0.03 %
+ekvalizer         0.10 %
+zkresleni TS      0.28 %
+zkresleni HM2     0.59 %
+zkresleni Muff    0.44 %
+aparat WaveNet    1.01 %
+aparat LSTM       4.18 %
+krabicka          4.14 %
+reprobox          0.86 %
+dva mikrofony     1.71 %
+chorus            0.13 %
+delay             0.23 %
+reverb            0.37 %
+shimmer           0.44 %
+harmonizer        0.13 %
+whammy            0.08 %
+oktaver           0.06 %
+zdvojeni          0.09 %
+== obecne jadro
+nic               0.06 %
+brana             0.02 %
+kompresor         0.06 %
+kvakadlo          0.03 %
+ekvalizer         0.10 %
+zkresleni TS      0.28 %
+zkresleni HM2     0.59 %
+zkresleni Muff    0.44 %
+aparat WaveNet    1.00 %
+aparat LSTM       5.67 %
+krabicka          5.60 %
+reprobox          0.86 %
+dva mikrofony     1.71 %
+chorus            0.14 %
+delay             0.23 %
+reverb            0.36 %
+shimmer           0.44 %
+harmonizer        0.13 %
+whammy            0.08 %
+oktaver           0.06 %
+zdvojeni          0.09 %
+blink 11.2
+s-skate 10.8
+nofx-2 10.8
+johnson 10.2
+srv 10.1
+satriani 10.0
+cobain 9.8
+iommi 8.8
+petrucci 8.2
+s-thrash 8.1
+s-death 8.1
+slash-solo 8.0
+zakk 7.8
+s-metal 7.5
+malmsteen 7.1
+zakk-solo 7.0
+may 7.0
+gilmour 7.0
+s-shoegaze 6.9
+white 6.8
+s-fusion 6.6
+hetfield 6.6
+s-grunge 6.5
+s-doom 6.5
+s-djent 6.5
+slash 6.4
+s-rock 6.4
+nofx 6.4
+hendrix-vibe 6.4
+hendrix 6.2
+e-synth 6.2
+may-sbor 6.1
+may-echa 6.1
+evh 6.0
+e-pozpatku 6.0
+blink-cisty 6.0
+summers 5.9
+s-surf 5.9
+s-rocknroll 5.9
+s-hardrock 5.9
+page 5.9
+gilmour-cisty 5.9
+e-dvanact 5.9
+e-ambient 5.9
+bellamy 5.9
+vai 5.8
+frusciante 5.8
+edge 5.8
+e-sekane 5.8
+s-worship 5.7
+s-garage 5.7
+s-blues 5.7
+buckethead 5.7
+billie 5.7
+s-jc 5.6
+s-funk 5.6
+s-cisty 5.6
+offspring 5.6
+morello 5.6
+marr 5.6
+knopfler 5.6
+dimebag 5.6
+s-punk 5.5
+ramones 5.5
+mustaine 5.5
+gibbons 5.5
+clapton 5.5
+s-dumble 5.4
+s-britpop 5.4
+king 5.4
+e-robot 5.4
+angus 5.4
+s-country 4.3
+hammett 3.9
+s-indie 3.7
+korn 3.7
+s-jazz 3.6
+rammstein 3.4
+page-santana 2.6
+e-shimmer 2.6
+s-lead 2.5
+e-basa 2.1
+e-leslie 2.0
+scholz 1.7
+e-radio 0.8
+e-akustika 0.6
+prumer 5.97326
