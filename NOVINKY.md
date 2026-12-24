@@ -1,4 +1,4 @@
 - **Oprava aktualizací:** když se appka mezi nalezením a stažením nové verze zavřela, tlačítko Aktualizovat přestalo fungovat. Teď si adresu zjistí znovu sama.
-- Po povolení instalace telefon appku ukončí. Rozdělaná instalace se teď sama otevře, jakmile se vrátíš.
+- Když telefon chce povolit instalaci, stačí to povolit a vrátit se. Instalace se otevře sama, i kdyby se appka mezitím zavřela.
 - Aktualizace projde, i když GitHub odmítá dotazy z tvé sítě.
 - Chyba zůstane napsaná v okně a přibylo tlačítko **Stáhnout v prohlížeči**.

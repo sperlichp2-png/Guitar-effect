@@ -160,7 +160,7 @@ public class MainActivity extends Activity {
         }
     }
 
-    /** Instalace nové verze. Poprvé Android chce povolení; jakmile ho dostane, appku sám ukončí, proto se rozdělaná instalace pamatuje. */
+    /** Instalace nové verze. Poprvé Android chce povolení a některé telefony při něm appku ukončí, proto se rozdělaná instalace pamatuje. */
     private void install(boolean asked) {
         if (!asked && !getPackageManager().canRequestPackageInstalls()) {
             prefs.edit().putBoolean("updPerm", true).commit(); say("updPerm", "");
