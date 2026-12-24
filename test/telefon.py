@@ -26,7 +26,7 @@ def snim(n,e='',t=1.2):
     print(f'INFO  {time.time()-T0:5.0f} s snimek {n} za {time.time()-a:.1f} s, okno odpovida: {J("1+1")==2}',file=out,flush=True); return ok
 ck(J("document.querySelector('#wel').classList.contains('on')")==True,'uvitani pri prvnim spusteni'); snim('1-uvitani'); snim('2-poslech',"document.querySelector('#w-demo').click()",5)
 ck(J("document.fonts.check('20px Stitek')&&document.fonts.check('20px Barlow')")==True,'vlastni pisma'); ck(J("Promise.all(['kozenka','platno','zrno','prouzky','dirky','kov','prkna','knof-c','knof-k','spinac','krabicka','kontrolka','repro'].map(n=>new Promise(r=>{const i=new Image;i.onload=()=>r(1);i.onerror=()=>r(0);i.src='g/'+n+'.webp'}))).then(a=>a.every(Boolean))")==True,'textury')
-snim('3-pedaly',"pick('zakk');view('board')"); snim('4-ladeni',"sel=1;draw();document.querySelector('main').scrollTop=9999"); snim('5-podium',"page('pod')"); snim('6-vybava',"onNative('back','');page('lib')"); snim('7-nastaveni',"page('set')"); ck(snim('8-pruvodce',"guide()"),'pruvodce se vykresli'); J("onNative('back','');page('rig');view('list')"); snim('9-seznam'); ck(J('src')=='auto','pruvodce bez karty vrati ukazku')
+snim('3-pedaly',"pick('zakk');view('board')"); snim('4-ladeni',"sel=1;draw();document.querySelector('main').scrollTop=9999"); snim('5-podium',"page('pod')"); snim('6-vybava',"onNative('back','');page('lib')"); snim('7-nastaveni',"page('set')"); J("page('rig');view('list')"); snim('8-seznam')
 r=J("(async()=>{let n=0,t0=performance.now(),l=t0,m=0;return await new Promise(r=>{const f=t=>{n++;m=Math.max(m,t-l);l=t;performance.now()-t0>4000?r([Math.round(n/4),Math.round(m)]):requestAnimationFrame(f)};requestAnimationFrame(f)})})()"); print('INFO  snimku za sekundu, nejdelsi mezera ms:',r,file=out,flush=True)
 J("window.EV=[];const _o=onNative;onNative=(e,d)=>{EV.push([e,typeof d==='string'?d:JSON.stringify(d)]);return _o(e,d)};if(!on)start()"); ck(wait('on') is not None,'zvuk bezi')
 r=J("(async()=>{const R=[];for(const p of F){pick(p.id);let o=0,s;for(let i=0;i<10;i++){await new Promise(r=>setTimeout(r,90));s=JSON.parse(A.status());o=Math.max(o,s.out||0)}R.push([p.id,+o.toFixed(2),+s.cpu.toFixed(2)])}return R})()")
@@ -45,4 +45,5 @@ J("A.stop()"); time.sleep(.5); e=J("(()=>{const m=devs().find(d=>d.in&&d.kind===
 J("EV=[];A.rig('0\\n7|amp|1|neexistuje||1,1')"); ck(wait("EV.some(e=>e[0]==='missing')",5) is not None,'chybejici soubor ohlasen')
 ck(J("page('rig');qf='all';view('list');(e=>{e.firstChild.click();return cur.id===e.dataset.id})(document.querySelectorAll('#qi .qr')[7])")==True,'rychly seznam zvuku');
 for p in ['rig','lib','too','set']: ck(not str(J(f"page('{p}')")).startswith('VYJIMKA'),'stranka '+p)
-ck(sh('adb shell pidof cz.sperlich.kytara')==pid,'appka nespadla'); print('chyb',bad,file=out); out.close()
+ck(sh('adb shell pidof cz.sperlich.kytara')==pid,'appka nespadla'); print('chyb zatim',bad,file=out,flush=True)
+J("dirty=false;setSrc('auto')"); snim('9-pruvodce',"guide()"); J("onNative('back','')"); ck(J('src')=='auto','pruvodce bez karty vrati ukazku'); print('chyb',bad,file=out); out.close()
