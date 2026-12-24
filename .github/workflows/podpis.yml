@@ -1,0 +1,17 @@
+name: Zveřejnit podepsanou verzi
+# Větev vydani obsahuje jen podepsaný soubor a číslo verze, posílá ji tools/podepsat.sh. Zveřejní se jen soubor s trvalým podpisem.
+on: { push: { branches: [vydani] } }
+permissions: { contents: write }
+jobs:
+  vydat:
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}', OTISK: 9403d2c2643f8c4ae498912af90624dd1e4b3a779ea912bf0c7921fcafaf65c3 }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          V=$(tr -cd 'v0-9.' < verze.txt); B=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          $B/apksigner verify --min-sdk-version 29 --print-certs aparatove-studio.apk | tee c.txt; grep -q "$OTISK" c.txt
+          $B/zipalign -c 4 aparatove-studio.apk; $B/aapt2 dump badging aparatove-studio.apk | grep -q "name='cz.sperlich.kytara'.*versionName='${V#v}'"
+          gh release upload "$V" aparatove-studio.apk --clobber
+          gh release edit "$V" --title "Aparátové studio ${V#v}" --prerelease=false --latest
+          gh release delete-asset "$V" k-podpisu.apk --yes || true
