@@ -27,16 +27,21 @@ const stp=(t,v,sub,f)=>{const r=el('div','tp'),c=el('span');c.append(el('b','cn'
 function scale(p,semi,redraw){const w=el('div'),b=podkBox(p,semi,pb.sc),n=el('div','ppr');n.innerHTML=neck(b.dots,b.a,5,skW());w.append(tabs([['Pentatonika','pent'],['Blues','blues'],[p.mod?'Celý modus':'Celá stupnice','cela']],pb.sc,v=>{pb.sc=v;pbSave();redraw()},3),par(`**${b.name[0].toUpperCase()+b.name.slice(1)}**, ukazovák na pražec **${b.f}**. Červené tečky jsou základní tón, na něm věty končí.`),n);return w}
 const sndBtn=(z,f)=>{const s=byId(z);return bt(cur.id===z?`Hraješ zvukem ${s.n}`:`Nastavit zvuk ${s.n}`,()=>{pick(z);f()},'btn w')};
 // ---------- přehrávač ----------
-function ytOpen(p,i=0){const q=p.v[i];yt={p,i,id:q[1],s:-1,t:0,d:0,a:-1,b:-1,r:1};if(!ytO){ytO=1;if(dOn){dOn=false;drumsGo()}if(tr.play){tr.play=0;trk()}if(!live())N.source(0);else if(usbIn()&&!on&&!want)start()}
- $('#toast').style.display='none';$('#yt').classList.add('on');$('#yt .bd').scrollTop=0;ytDraw();if(q[3])return ytFail('Autor dovolil přehrávat tohle video jen v aplikaci YouTube.');ytGo()}
+// YouTube v popředí: s připojenou kytarou nechá zvuk běžet, po návratu se nastavení vrátí
+let ytBg=0;function ytApp(){if(live()&&on&&!opt.bg){N.background(true);ytBg=1}N.ytDo('pause',0,0);N.link(ytUrl(yt.id))}const ytBack=()=>{if(ytBg){ytBg=0;N.background(opt.bg)}};
+function ytOpen(p,i=0,bad=[]){const q=p.v[i];yt={p,i,bad,id:q[1],s:-1,t:0,d:0,a:-1,b:-1,r:1};if(!ytO){ytO=1;if(dOn){dOn=false;drumsGo()}if(tr.play){tr.play=0;trk()}if(!live())N.source(0);else if(usbIn()&&!on&&!want)start()}
+ $('#toast').style.display='none';$('#yt').classList.add('on');$('#yt .bd').scrollTop=0;ytDraw();if(q[3])return ytNo();ytGo()}
+// video, které YouTube v appce nepustí: zkusí se další verze, pak zbývá aplikace YouTube
+function ytNo(){const {p,i}=yt,bad=[...yt.bad,i],k=p.v.findIndex((v,j)=>!bad.includes(j)&&!v[3]);if(k<0)return ytFail(YTNO);ytOpen(p,k,bad);toast(`Verzi „${p.v[i][0]}“ YouTube v appce nepustil, zkouším „${p.v[k][0]}“.`,1)}
+const YTNO='YouTube tohle video uvnitř appky nepustí. V aplikaci YouTube hrát může, kytara přitom poběží dál.';
 const ytRect=()=>{const r=$('#ytv').getBoundingClientRect();return[r.left,r.top,r.width,r.height,innerWidth]};
 function ytGo(){const id=yt.id;$('#ytv').replaceChildren(el('p','','Načítám video…'));if(navigator.onLine===false)return ytFail('Telefon není připojený k internetu.');N.ytOpen(id,...ytRect());N.ytDo('vol',pb.vol,0);clearTimeout(yt.w);yt.w=setTimeout(()=>{if(yt&&yt.id===id&&!yt.ok)ytFail('Video se nenačetlo. Zkontroluj internet.',1)},15000)}
-function ytFail(t,again){N.ytClose();const v=$('#ytv'),r=el('div','row');if(again)r.append(bt('Zkusit znovu',ytGo));r.append(bt('Otevřít v YouTube',()=>N.link(ytUrl(yt.id)),'btn pri'));v.replaceChildren(el('p','',t),r)}
+function ytFail(t,again){N.ytClose();const v=$('#ytv'),r=el('div','row');if(again)r.append(bt('Zkusit znovu',ytGo));r.append(bt('Otevřít v YouTube',ytApp,'btn pri'));v.replaceChildren(el('p','',t),r)}
 function ytLeave(){if(!ytO)return;clearTimeout(yt&&yt.w);N.ytClose();$('#yt').classList.remove('on');ytO=0;yt=null;demo();if(pg==='too'&&tl==='bck')tools()}
 const ytBtns=()=>{const a=$('#ytp');if(!a||!yt)return;a.textContent=yt.s===1||yt.s===3?'Pauza':'Přehrát';$('#yta').textContent=yt.a>=0?'Od '+mmss(yt.a):'Smyčka od';$('#ytb').textContent=yt.b>0?'Do '+mmss(yt.b):'Smyčka do'};
 // zprávy z přehrávače: čas, stav, název a chyby. Obsah je cizí, proto se z něj berou jen čísla a text.
 function onYt(d){let o;try{o=JSON.parse(d)}catch(e){return}if(!yt||!o||typeof o!=='object')return;const n=x=>typeof x==='number'&&isFinite(x)?x:0;
- if(o.e){const e=String(o.e);if(yt.ok&&e==='net')return;clearTimeout(yt.w);return ytFail({100:'Video už na YouTube není.',101:'Autor dovolil přehrávat tohle video jen v aplikaci YouTube.',150:'Autor dovolil přehrávat tohle video jen v aplikaci YouTube.',net:'Nedostanu se na YouTube. Zkontroluj internet.'}[e]||`Video tady nejde přehrát (chyba ${e.slice(0,12)}).`,e==='net'||e==='5')}
+ if(o.e){const e=String(o.e);if(yt.ok&&e==='net')return;clearTimeout(yt.w);if(e==='100'||e==='101'||e==='150')return ytNo();return ytFail({net:'Nedostanu se na YouTube. Zkontroluj internet.'}[e]||`Video tady nejde přehrát (chyba ${e.slice(0,12)}).`,e==='net'||e==='5')}
  if(o.ok&&!yt.ok){yt.ok=1;clearTimeout(yt.w)}if(typeof o.n==='string'&&o.n&&yt.p.my&&!yt.p.my.n){yt.p.my.n=o.n.slice(0,90);pbSave();yt.p.n=yt.p.my.n;$('#yt .hd b').textContent=yt.p.n}
  if('t'in o){yt.t=n(o.t);yt.d=n(o.d);const s=n(o.s);if(s!==yt.s){yt.s=s;ytBtns()}}}
 const ytLoop=()=>{N.ytDo('loop',yt.a,yt.b);ytBtns()};
@@ -49,7 +54,7 @@ function ytDraw(){const {p,i}=yt,B=$('#yt .bd'),top=B.scrollTop,ov=pb.k[p.v[0][1
  B.append(stp('Tónina',key===null?'?':keyT(key,min),key===null?'nastav tóninu':ov&&p.key!==null?'upravená, původně '+keyT(p.key,p.min):p.my?'':'nesedí o půltón? Posuň ji',d=>setK(key===null?4:(key+d+12)%12,min)));if(p.key===null&&key!==null)B.append(tabs([['Moll',1],['Dur',0]],min,m=>setK(key,m),2));
  if(key!==null)B.append(scale({k:key,min},0,ytDraw));if(p.z)B.append(sndBtn(p.z,ytDraw));
  if(p.pd){const q=PODK.find(x=>x.id===p.pd);B.append(h3('V jiné tónině'),par(`Video transponovat nejde. Kapela **${q.n}** přímo v appce má podobnou náladu a tóninu i tempo jí změníš.`),bt('Hrát s kapelou v appce',()=>{pk.id=q.id;if(key!==null){const g=q.min===min?key:min?key+3:key+9;pk.s[q.id]=((g-q.k)%12+18)%12-6}save('podkres',pk);pb.v='kap';pb.c=q.c;pbSave();ytLeave();pkMake(1);tl='bck';page('too')},'btn w'))}
- B.append(bt('Otevřít v YouTube',()=>N.link(ytUrl(yt.id)),'btn w'));if(p.my)B.append(bt('Odebrat z mých',()=>{const o=pb.my;pb.my=o.filter(m=>m.id!==p.my.id);pbSave();ytLeave();toast('Video je odebrané.',1,'Vrátit',()=>{pb.my=o;pbSave();tools()})},'btn w'));ytBtns();B.scrollTop=top}
+ B.append(bt('Otevřít v YouTube',ytApp,'btn w'));if(p.my)B.append(bt('Odebrat z mých',()=>{const o=pb.my;pb.my=o.filter(m=>m.id!==p.my.id);pbSave();ytLeave();toast('Video je odebrané.',1,'Vrátit',()=>{pb.my=o;pbSave();tools()})},'btn w'));ytBtns();B.scrollTop=top}
 addEventListener('resize',()=>{if(ytO&&yt)N.ytMove(...ytRect())});
 // ---------- kapela v appce ----------
 function band2(D){const p=pkP(),s=pk.s[p.id]||0,b=pk.b[p.id]||p.b,mine=tr.pk===p.id,key=(p.k+s+120)%12,B=podkBars(p),A=podkA(p),pl=mine&&tr.play;if(pb.c!==p.c&&!band2.c)pb.c=p.c;band2.c=1;

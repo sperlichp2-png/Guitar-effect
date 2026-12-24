@@ -83,6 +83,7 @@ const NAVOD=[
  ['h','Přehrávač'],
  'Sóla a volné hraní jsou videa z YouTube, potřebují internet. Hrají přímo v appce a ty přes ně slyšíš svoji kytaru.',
  ['1','Vyber písničku. Když má víc verzí, přepneš je pod videem.','Dej **Nastavit zvuk**, appka vybere zvuk podle kytaristy.','Těžké místo zavři do smyčky: **Smyčka od** a **Smyčka do**.','Zpomal na 50 nebo 75 % a tempo vrať, až to půjde čistě.'],
+ 'Některá videa YouTube uvnitř jiné appky nepustí. Studio pak zkusí další verzi, nebo nabídne **Otevřít v YouTube**. S připojenou kytarou tě přes to uslyšíš dál.',
  ['!','Tóny nesedí o půltón? Kapely jako Guns N’ Roses často ladí níž. Posuň **Tóninu** pod videem o jeden půltón dolů a hmatník se přepíše.'],
  ['h','Přidání vlastního videa'],
  'V aplikaci YouTube dej u videa **Sdílet** a vyber **Aparátové studio**. Video se uloží do části **Moje**. Tóninu si k němu nastavíš jednou a appka si ji pamatuje.',

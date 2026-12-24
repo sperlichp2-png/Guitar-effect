@@ -1,4 +1,4 @@
-- **Podkresy ke slavným sólům:** 53 písniček od Metallicy, Guns N’ Roses, Queen, Pink Floyd, AC/DC a dalších. Videa z YouTube hrají přímo v appce a ty přes ně slyšíš svoji kytaru.
+- **Podkresy ke slavným sólům:** 53 písniček od Metallicy, Guns N’ Roses, Queen, Pink Floyd, AC/DC a dalších. Videa z YouTube hrají v okně appky a ty přes ně slyšíš svoji kytaru. Když některé YouTube v appce nepustí, otevřeš ho v aplikaci YouTube a kytara hraje dál.
 - **Volné hraní:** 42 méně známých podkresů na improvizaci podle nálady a tóniny.
 - V přehrávači opakuješ úsek dokola, zpomalíš na 50 nebo 75 %, vidíš stupnici na hmatníku a jedním klepnutím nastavíš zvuk kytaristy.
 - **Kapela v appce** umí 43 stylů místo 12, od doomu po bossa novu. Hraje bez internetu a v libovolné tónině.
