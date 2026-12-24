@@ -1,0 +1,17 @@
+name: Zátěž na ARM
+on: { push: { branches: [mereni] }, workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  arm:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: third_party, key: "knihovny-${{ hashFiles('tools/knihovny.sh') }}" }
+      - run: tools/knihovny.sh
+      - run: |
+          sudo apt-get -qq install -y clang llvm > /dev/null; mkdir -p vysl; lscpu | grep -E "Model name|MHz" > vysl/arm.txt
+          test/build.sh test/site.cpp /tmp/site && test/build.sh test/zatez.cpp /tmp/zatez && test/build.sh test/render.cpp /tmp/render
+          (/tmp/site app/src/main/assets/amp/[mbdlp]*.bin; /tmp/zatez; /tmp/zatez x; node tools/presety.js vse > /tmp/v.txt; /tmp/render /tmp/v.txt | sort -k4 -n -r | awk '{print $1,$4; s+=$4}END{print "prumer",s/NR}') >> vysl/arm.txt 2>&1 || true
+          cd vysl; git init -qb vysledky-arm; git add -A; git -c user.name=bot -c user.email=bot@example.com commit -qm "Zátěž na ARM"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" vysledky-arm
