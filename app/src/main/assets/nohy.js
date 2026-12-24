@@ -47,17 +47,20 @@ function swi(s,down){said(s);if(learn)return learnSw(s,down);const M=map.filter(
  else if(o){clearTimeout(o.t);delete sws[s];if(M.some(m=>m.h)&&!o.h)fire(s,false)}}
 const xval=(m,b)=>{const lo=m.lo??0,hi=m.hi??127;let x=hi>lo?(b-lo)/(hi-lo):0;if(m.inv)x=1-x;return Math.min(1,Math.max(0,x*1.06-.03))};
 function cc(a,b){const s='c'+a;if(a>119)return;if(learn){said(s,b);return learnCc(s,b)}const m=map.find(m=>m.s===s&&isX(m.a));if(m){said(s,b);return expo(m.a,xval(m,b))}const o=b>=64,M=map.find(m=>m.s===s);if(o||sws[s]||M&&M.l)swi(s,o);else said(s,b)}
-function prg(a){const s='p'+a;said(s);if(learn)return learnDone(s,1);if(map.some(m=>m.s===s))return fire(s,false);const l=pool();if(l[a])pick(l[a].id)}
+// Číslo programu bez přiřazení vybírá zvuk podle pořadí, ale jen dokud si uživatel nepřiřadil vlastní tlačítka: některé pedály posílají program i CC najednou
+function prg(a){const s='p'+a;said(s);if(learn){const L=learn;if(L.x||L.s||performance.now()-lrnT<300)return;clearTimeout(L.q);L.q=setTimeout(()=>{if(learn===L&&!L.s)learnDone(s,1)},250);return}if(map.some(m=>m.s===s))return fire(s,false);if(map.some(m=>!isX(m.a)))return;const l=pool();if(l[a])pick(l[a].id)}
 function midi([st,a,b]){const t=st&0xf0;if(t===0xb0)cc(a,b);else if(t===0x90||t===0x80)swi('n'+a,t===0x90&&b>0);else if(t===0xc0)prg(a)}
 // ---------- učení ----------
-let learn=null;   // {x: čeká na expresní pedál, f: hotovo(zdroj, údaje), p: průběh(0–1)}
-const unlearn=()=>{if(learn){clearTimeout(learn.t);clearInterval(learn.i);learn=null}};
-function learnDone(s,l){const L=learn;if(!L||L.x)return;unlearn();L.f(s,{l:l?1:0})}
-function learnSw(s,down){const L=learn;if(L.x)return;if(down){if(L.s&&L.s!==s)return;L.s=s;clearTimeout(L.t);if(L.w)L.w();L.t=setTimeout(()=>learnDone(s,1),1500)}else if(L.s===s)learnDone(s,0)}
+let lrnT=0,learn=null;   // {x: čeká na expresní pedál, f: hotovo(zdroj, údaje), p: průběh(0–1)}
+const unlearn=()=>{if(learn){clearTimeout(learn.t);clearTimeout(learn.q);clearInterval(learn.i);learn=null}};
+function learnDone(s,l){const L=learn;if(!L||L.x)return;unlearn();lrnT=performance.now();L.f(s,{l:l?1:0})}
+function learnSw(s,down){const L=learn;if(L.x||performance.now()-lrnT<120)return;if(down){if(L.s&&L.s!==s)return;L.s=s;clearTimeout(L.t);if(L.w)L.w();L.t=setTimeout(()=>learnDone(s,1),1500)}else if(L.s===s)learnDone(s,0)}
 function learnCc(s,b){const L=learn,z=(L.z??={}),q=(z[s]??={v:new Set(),lo:127,hi:0});q.v.add(b);q.lo=Math.min(q.lo,b);q.hi=Math.max(q.hi,b);
  if(!L.x){if(q.v.size>3){if(L.s===s){clearTimeout(L.t);L.s=null}if(!q.no){q.no=1;toast('Tohle je expresní pedál. Teď sešlápni přepínač.')}return}return learnSw(s,b>=64)}
  if(q.v.size<4||L.s&&L.s!==s)return;L.s=s;L.b=b;L.at=performance.now();if(L.p)L.p(b/127);L.i??=setInterval(()=>{const q=z[L.s];if(performance.now()-L.at<900)return;if(q.hi-q.lo<40){if(!L.no){L.no=1;L.p&&L.p(L.b/127,1)}return}const d={lo:q.lo,hi:q.hi,inv:L.b<(q.lo+q.hi)/2?1:0};unlearn();L.f(L.s,d)},150)}
-function assign(s,a,d={},h=0){const x=isX(a);map=map.filter(m=>m.s!==s||!x&&!isX(m.a)&&!!m.h!==!!h);if(!x)map.forEach(m=>{if(m.s===s){if(d.l)m.l=1;else delete m.l}});map.push({s,a,...(x?{lo:d.lo,hi:d.hi,inv:d.inv}:{...(d.l?{l:1}:{}),...(h?{h:1}:{})})});save('map',map)}
+function assign(s,a,d={},h=0){const x=isX(a);map=map.filter(m=>m.s!==s||!x&&!isX(m.a)&&!!m.h!==!!h);if(!x)map.forEach(m=>{if(m.s===s){if(d.l)m.l=1;else delete m.l}});map.push({s,a,...(x?{lo:d.lo,hi:d.hi,inv:d.inv}:{...(d.l?{l:1}:{}),...(h?{h:1}:{})})});mapSave()}
+// Bez přiřazeného pedálu nesmí zůstat stažená hlasitost
+const mapSave=()=>{save('map',map);if(volP<1&&!map.some(m=>m.a==='exp'||m.a==='xvol')){volH=false;volSet(1)}};
 const XW='Pedál skoro nemění hodnotu. Zkontroluj, že má stereo (TRS) konektor, a zkus na něm přepínač polarity.';
 // ---------- nastavení krok za krokem ----------
 const LAY=[['Zvuky a kvákadlo','Na písničky, kde měníš sloku a sólo.',['s0','s2','s3','wah','tap','loop'],['prev','next','tun','byp','fdly','lstop']],
@@ -78,11 +81,11 @@ function footX(){const m=el('p','ft','Přejeď expresním pedálem od paty ke š
 function footLay(){const n=fw.sw.length;if(!n&&!fw.x){shut();return}const few=n&&n<4,L=few?LAS[n]:LAY[fw.lay].slice(2),T=el('div','ftab');
  fw.sw.forEach((x,i)=>{const r=el('div'),h=!x.l&&L[1][i];r.append(el('i','',i+1),el('b','',AN[L[0][i]]));if(h)r.append(el('small','','Podržet: '+AN[h]));T.append(r)});if(fw.x){const r=el('div');r.append(el('i','','↕'),el('b','',n&&L[0].includes('wah')||n&&L[1].includes('wah')?'Hlasitost. Zapnuté kvákadlo ho převezme.':'Kvákadlo, zapne se pohybem'));T.append(r)}
  const N_=[];if(n>=4)N_.push(chips(LAY.map((l,i)=>[l[0],i]),fw.lay,v=>{fw.lay=v;footLay()}),el('p','',LAY[fw.lay][1]));N_.push(T);if(fw.sw.some(x=>x.l))N_.push(el('p','','Některá tlačítka drží stav nebo neposílají puštění, proto na nich dlouhý stisk nejde. V aplikaci pedálu jim můžeš nastavit režim momentary.'));
- N_.push(bt('Použít',()=>{map=[];fw.sw.forEach((x,i)=>{assign(x.s,L[0][i],x);if(!x.l&&L[1][i])assign(x.s,L[1][i],x,1)});if(fw.x)assign(fw.x.s,n?'exp':'xwah',fw.x);save('map',map);shut();if(pg==='set')settings();toast('Pedál je nastavený.',1)},'btn w pri'),bt('Začít znovu',foot,'btn w'));footSheet('Co budou dělat',...N_)}
+ N_.push(bt('Použít',()=>{map=[];fw.sw.forEach((x,i)=>{assign(x.s,L[0][i],x);if(!x.l&&L[1][i])assign(x.s,L[1][i],x,1)});if(fw.x)assign(fw.x.s,n?'exp':'xwah',fw.x);mapSave();shut();if(pg==='set')settings();toast('Pedál je nastavený.',1)},'btn w pri'),bt('Začít znovu',foot,'btn w'));footSheet('Co budou dělat',...N_)}
 // ---------- část v Nastavení ----------
 let addA='wah',addH=0;
 function footSec(){const n=[el('p','',mst||(N.midiList()?'Připojeno: '+N.midiList():'USB MIDI pedál stačí zapojit. Bluetooth pedál na otáčení stránek spáruj v nastavení telefonu.')),bt('Nastavit krok za krokem',foot,'btn w pri'),bt('Najít Bluetooth MIDI pedál',()=>N.midiBluetooth(),'btn w'),el('p','','Které zvuky pedál prochází'),chips([['Všechny','all'],['Oblíbené','fav'],['Moje','user']],opt.step,v=>{opt.step=v;save('opt',opt);settings()})];
- for(const m of map){if(!AN[m.a])continue;const r=el('div','it'),b=el('button'),t=el('span');t.append(el('b','',(isX(m.a)?'Expresní pedál: ':'')+AN[m.a]),el('small','',SN(m.s)+(m.h?', podržet':'')+(m.inv?', obráceně':'')));b.append(t);if(isX(m.a))b.onclick=()=>{m.inv=m.inv?0:1;save('map',map);settings();toast('Směr pedálu je otočený.',1)};r.append(b,Object.assign(bt('×',()=>{map=map.filter(y=>y!==m);save('map',map);settings()},'x'),{ariaLabel:'Zrušit '+AN[m.a]}));n.push(r)}
+ for(const m of map){if(!AN[m.a])continue;const r=el('div','it'),b=el('button'),t=el('span');t.append(el('b','',(isX(m.a)?'Expresní pedál: ':'')+AN[m.a]),el('small','',SN(m.s)+(m.h?', podržet':'')+(m.inv?', obráceně':'')));b.append(t);if(isX(m.a))b.onclick=()=>{m.inv=m.inv?0:1;save('map',map);settings();toast('Směr pedálu je otočený.',1)};r.append(b,Object.assign(bt('×',()=>{map=map.filter(y=>y!==m);mapSave();settings()},'x'),{ariaLabel:'Zrušit '+AN[m.a]}));n.push(r)}
  const s=el('select');s.style.width='100%';for(const [g,l] of ACT){const o=document.createElement('optgroup');o.label=g;for(const [v,t] of l)o.append(new Option(t,v));s.append(o)}s.value=addA;s.onchange=()=>{unlearn();addA=s.value;settings()};
  const x=isX(addA),idle=x?'Přiřadit pohybem pedálu':'Přiřadit sešlápnutím',b=bt(learn?'Čekám na pedál…':idle,()=>{if(learn){unlearn();b.textContent=idle;b.classList.remove('pri');return}b.classList.add('pri');b.textContent=x?'Přejeď od paty ke špičce a nech dopředu…':'Teď sešlápni a pusť…';
   learn={x:x?1:0,p:(v,bad)=>{b.textContent=bad?'Rozsah je moc malý, pohni víc':`Pedál ${Math.round(v*100)} %`;if(bad)toast(XW)},f:(z,d)=>{if(d.l&&addH&&!x)toast('Tohle tlačítko neposílá puštění, dlouhý stisk na něm nejde. Přiřadil jsem krátký.');else toast('Přiřazeno.',1);assign(z,addA,d,!x&&addH&&!d.l?1:0);settings()}}},'btn w'+(learn?' pri':''));

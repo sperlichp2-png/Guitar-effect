@@ -71,7 +71,7 @@ final class Midi {
     private int btOpen() { int n = 0; for (MidiDevice m : open.values()) if (bt(m.getInfo()) != null) n++; return n; }
 
     private void openInfo(final MidiDeviceInfo i) {
-        if (i.getOutputPortCount() == 0 || open.containsKey(key(i)) || bt(i) != null && !isKnown(bt(i))) return;
+        if (i.getOutputPortCount() == 0 || open.containsKey(key(i)) || bt(i) != null && (!isKnown(bt(i)) || opening.contains(bt(i).getAddress()))) return;
         try { mm.openDevice(i, new MidiManager.OnDeviceOpenedListener() { @Override public void onDeviceOpened(MidiDevice d) { if (d != null) attach(d); } }, h); } catch (RuntimeException ignored) { }
     }
     private void attach(MidiDevice d) {
