@@ -5,12 +5,23 @@
 #include <thread>
 #include <string>
 #include "engine.h"
+#include <sched.h>
+#include <sys/resource.h>
+#include <cstdio>
 #if defined(__aarch64__)
 static inline void flushDenormals() { uint64_t v; asm volatile("mrs %0, fpcr" : "=r"(v)); v |= (1ull << 24); asm volatile("msr fpcr, %0" : : "r"(v)); }
 #else
 static inline void flushDenormals() {}
 #endif
 using namespace oboe; using gtr::Engine;
+// Zvuk patří na rychlá jádra. Bez toho ho systém po chvíli přesune na úsporná a začne sekat.
+static cpu_set_t bigSet; static int bigCount = -1;
+static void findBig() {
+    double v[16] = {0}, top = 0; int n = 0; for (int pass = 0; pass < 2 && top == 0; pass++) for (int i = 0; i < 16; i++) { char f[96]; snprintf(f, sizeof f, pass ? "/sys/devices/system/cpu/cpu%d/cpufreq/cpuinfo_max_freq" : "/sys/devices/system/cpu/cpu%d/cpu_capacity", i); FILE *h = fopen(f, "r"); if (!h) continue; if (fscanf(h, "%lf", &v[i]) != 1) v[i] = 0; fclose(h); top = std::max(top, v[i]); }
+    CPU_ZERO(&bigSet); int all = 0; for (int i = 0; i < 16; i++) if (v[i] > 0) { all++; if (v[i] >= .7 * top) { CPU_SET(i, &bigSet); n++; } }
+    if (n == all) { CPU_ZERO(&bigSet); n = 0; for (int i = 0; i < 16; i++) if (v[i] > 0 && v[i] >= .97 * top) { CPU_SET(i, &bigSet); n++; } } bigCount = n < all ? n : 0;
+}
+static void fastThread(bool prio) { if (bigCount > 0) sched_setaffinity(0, sizeof bigSet, &bigSet); if (prio) setpriority(PRIO_PROCESS, 0, -19); }
 
 // Zápis WAV ve vlastním vlákně, zvukové vlákno jen plní frontu
 struct Recorder {
@@ -25,14 +36,15 @@ struct Recorder {
 };
 class Audio : public AudioStreamDataCallback, public AudioStreamErrorCallback {
 public:
-    Engine eng; Recorder rec; std::atomic<int> source{0}, inCh{1}, drops{0}; std::atomic<bool> lost{false}; std::atomic<int> testState{0}, extra{0}; std::atomic<float> testMs{0}; std::atomic<float> chPeak[2] = {0, 0}; std::vector<float> demo; std::mutex demoMx;
+    Engine eng; Recorder rec; std::atomic<int> source{0}, inCh{1}, drops{0}; std::atomic<bool> lost{false}; std::atomic<int> testState{0}, extra{0}; std::atomic<float> testMs{0}; std::atomic<float> chPeak[2] = {0, 0}; std::vector<float> demo; std::mutex demoMx; std::atomic<int> core{-1};
     std::string start(int inId, int outId, bool wantIn, bool stereoIn, int bursts) {
-        std::lock_guard<std::mutex> g(mx); closeAll(); lost = false; drops = 0; primed = false; extra = bursts; AudioStreamBuilder o;
+        std::lock_guard<std::mutex> g(mx); closeAll(); lost = false; drops = 0; primed = false; pinned = false; extra = bursts; if (bigCount < 0) findBig(); AudioStreamBuilder o;
         o.setDirection(Direction::Output)->setPerformanceMode(PerformanceMode::LowLatency)->setSharingMode(SharingMode::Exclusive)->setFormat(AudioFormat::Float)->setChannelCount(2)->setSampleRate(48000)->setFormatConversionAllowed(true)->setChannelConversionAllowed(true)
             ->setSampleRateConversionQuality(SampleRateConversionQuality::Medium)->setUsage(Usage::Game)->setDataCallback(this)->setErrorCallback(this);
         if (outId > 0) o.setDeviceId(outId);
         Result r = o.openStream(out); if (r != Result::OK) return std::string("Výstup nejde otevřít: ") + convertToText(r);
-        out->setBufferSizeInFrames(out->getFramesPerBurst() * (bursts > 0 ? bursts : 2));
+        out->setBufferSizeInFrames(out->getFramesPerBurst() * (bursts > 0 ? bursts : wantIn ? 2 : 4)); out->setPerformanceHintEnabled(true);
+        if (!wantIn) { ahW = ahR = 0; ahRun = true; ahT = std::thread([this] { ahead(); }); for (int i = 0; i < 100 && ahW - ahR < LEAD; i++) std::this_thread::sleep_for(std::chrono::milliseconds(4)); }
         if (wantIn) {
             AudioStreamBuilder b; b.setDirection(Direction::Input)->setPerformanceMode(PerformanceMode::LowLatency)->setSharingMode(SharingMode::Exclusive)->setFormat(AudioFormat::Float)->setChannelCount(stereoIn ? 2 : 1)->setSampleRate(48000)->setFormatConversionAllowed(true)->setChannelConversionAllowed(true)
                 ->setSampleRateConversionQuality(SampleRateConversionQuality::Medium)->setInputPreset(InputPreset::VoicePerformance)->setErrorCallback(this);
@@ -45,12 +57,17 @@ public:
     }
     void stop() { std::lock_guard<std::mutex> g(mx); closeAll(); }
     DataCallbackResult onAudioReady(AudioStream *s, void *data, int32_t n) override {
-        flushDenormals(); float *o = (float *) data; const int ch = s->getChannelCount(); AudioStream *is = in.get();
+        flushDenormals(); if (!pinned) { pinned = true; fastThread(false); } core = sched_getcpu(); float *o = (float *) data; const int ch = s->getChannelCount(); AudioStream *is = in.get();
+        if (ahRun) {
+            uint32_t rp = ahR, have = ahW - rp; int m = (int) std::min<uint32_t>(have, n); if (m < n) drops++;
+            for (int i = 0; i < n; i++) { float l = 0, r = 0; if (i < m) { uint32_t k = (rp + i) & (AH - 1); l = ahB[2 * k]; r = ahB[2 * k + 1]; } if (ch == 1) o[i] = .5f * (l + r); else { o[i * ch] = l; o[i * ch + 1] = r; } }
+            ahR = rp + m; if (tuner) tuner->tune(); return DataCallbackResult::Continue;
+        }
         for (int off = 0; off < n; off += 512) {
             int m = std::min(512, (int) n - off); memset(mono, 0, sizeof(float) * m); if (is) readInput(is, m);
             if (testState.load() == 1) latencyTest(m);
             else {
-                if (source == 1) { memset(mono, 0, sizeof(float) * m); std::unique_lock<std::mutex> g(demoMx, std::try_to_lock); if (g.owns_lock() && !demo.empty()) for (int i = 0; i < m; i++) { if (dp >= demo.size() + 24000) dp = 0; mono[i] = dp < demo.size() ? demo[dp] : 0; dp++; } }
+                if (source == 1) demoIn(mono, m);
                 eng.process(mono, L, R, m);
             }
             for (int i = 0; i < m; i++) { if (ch == 1) o[off + i] = .5f * (L[i] + R[i]); else { o[(off + i) * ch] = L[i]; o[(off + i) * ch + 1] = R[i]; } }
@@ -64,13 +81,20 @@ public:
         if (on) { auto lo = out->calculateLatencyMillis(); burst = out->getFramesPerBurst(); fast = out->getPerformanceMode() == PerformanceMode::LowLatency && (!in || in->getPerformanceMode() == PerformanceMode::LowLatency); mmap = out->getSharingMode() == SharingMode::Exclusive; auto x = out->getXRunCount(); if (x) xr = x.value(); if (lo) { lat = lo.value(); if (in) { auto li = in->calculateLatencyMillis(); if (li) lat += li.value(); else lat = -1; } } }
         auto &e = eng; auto num = [](double x) { return std::isfinite(x) ? x : 0.0; };
         j << "{\"on\":" << on << ",\"lost\":" << lost.load() << ",\"live\":" << (in ? 1 : 0) << ",\"lat\":" << num(lat) << ",\"xruns\":" << xr << ",\"drops\":" << drops.load() << ",\"burst\":" << burst << ",\"fast\":" << fast << ",\"mmap\":" << mmap << ",\"in\":" << num(e.inPeak) << ",\"im\":" << num(e.inMax.exchange(0)) << ",\"out\":" << num(e.outPeak) << ",\"cpu\":" << num(e.cpu) << ",\"cpuMax\":" << num(e.cpuMax)
-          << ",\"c1\":" << num(chPeak[0]) << ",\"c2\":" << num(chPeak[1]) << ",\"test\":" << testState.load() << ",\"testMs\":" << num(testMs) << ",\"ls\":" << e.loop.state.load() << ",\"ll\":" << e.loop.len.load() << ",\"lp\":" << e.loop.pos.load() << ",\"lt\":" << e.loop.hasTop.load() << ",\"lm\":" << e.loop.muteTop.load()
+          << ",\"core\":" << core.load() << ",\"big\":" << (bigCount > 0 && core >= 0 && core < 16 && CPU_ISSET(core.load(), &bigSet) ? 1 : 0) << ",\"c1\":" << num(chPeak[0]) << ",\"c2\":" << num(chPeak[1]) << ",\"test\":" << testState.load() << ",\"testMs\":" << num(testMs) << ",\"ls\":" << e.loop.state.load() << ",\"ll\":" << e.loop.len.load() << ",\"lp\":" << e.loop.pos.load() << ",\"lt\":" << e.loop.hasTop.load() << ",\"lm\":" << e.loop.muteTop.load()
           << ",\"beat\":" << e.drums.beat.load() << ",\"tp\":" << e.track.posn.load() << ",\"tt\":" << e.track.total.load() << ",\"tr\":" << e.track.play.load() << ",\"rec\":" << rec.run.load() << "}"; return j.str();
     }
     void startTest() { tN = 0; tRun = 0; tNoise = 0; testMs = 0; testState = 1; }
 private:
     std::mutex mx; std::shared_ptr<AudioStream> in, out; std::unique_ptr<LatencyTuner> tuner; std::vector<float> inBuf; int nIn = 1; bool primed = false; float mono[512], L[512], R[512]; size_t dp = 0; int tN = 0, tRun = 0; float tNoise = 0, tRes[5];
-    void closeAll() { if (out) { out->stop(); out->close(); } if (in) { in->stop(); in->close(); } tuner.reset(); out.reset(); in.reset(); }
+    // Ukázka nepotřebuje okamžitou odezvu, proto se počítá 100 ms napřed ve vlastním vlákně. Krátké zaváhání telefonu pak není slyšet.
+    static constexpr uint32_t AH = 16384, LEAD = 4800; std::vector<float> ahB = std::vector<float>(2 * AH, 0.f); std::atomic<uint32_t> ahW{0}, ahR{0}; std::atomic<bool> ahRun{false}; std::thread ahT; bool pinned = false;
+    void demoIn(float *x, int m) { memset(x, 0, sizeof(float) * m); std::unique_lock<std::mutex> g(demoMx, std::try_to_lock); if (g.owns_lock() && !demo.empty()) for (int i = 0; i < m; i++) { if (dp >= demo.size() + 24000) dp = 0; x[i] = dp < demo.size() ? demo[dp] : 0; dp++; } }
+    void ahead() {
+        flushDenormals(); fastThread(true); float x[192], l[192], r[192];
+        while (ahRun) { uint32_t w = ahW; if (w - ahR >= LEAD) { std::this_thread::sleep_for(std::chrono::milliseconds(3)); continue; } demoIn(x, 192); eng.process(x, l, r, 192); for (int i = 0; i < 192; i++) { uint32_t k = (w + i) & (AH - 1); ahB[2 * k] = l[i]; ahB[2 * k + 1] = r[i]; } ahW = w + 192; }
+    }
+    void closeAll() { if (out) { out->stop(); out->close(); } if (in) { in->stop(); in->close(); } tuner.reset(); out.reset(); in.reset(); if (ahRun) { ahRun = false; if (ahT.joinable()) ahT.join(); } }
     void readInput(AudioStream *is, int m) {
         float *b = inBuf.data(); if (!primed) { while (true) { auto r = is->read(b, 4096, 0); if (!r || r.value() < 4096) break; } primed = true; return; }
         auto r = is->read(b, m, 0); int got = r ? r.value() : 0; if (got < m) drops++; int c = std::min(inCh.load(), 2); float p0 = 0, p1 = 0;

@@ -90,10 +90,10 @@ inline const DrvCfg &drvCfg(int v) {
     return C[v < 0 ? 0 : (v > 11 ? 11 : v)];
 }
 struct Drive : Fx {                                       // druh, gain, tón, hlasitost
-    Oversampler4 os; OnePole hp, lp, lp2, hum, sc; Biquad m1, m2, m3; const DrvCfg *c = &drvCfg(0); float g = 1, lv = 1; int v = 0;
+    Oversampler4 os; OnePole hp, lp, lp2, hum, sc; Biquad m1, m2, m3; const DrvCfg *c = &drvCfg(0); float g = 1, lv = 1, tilt = 1; int v = 0;
     void upd() override {
         v = (int) p[0]; c = &drvCfg(v); g = db(c->gLo + (c->gHi - c->gLo) * p[1]); hp.set(c->hp, OSR); hum.set(30, OSR); lp2.set(9000, OSR);
-        lp.set(c->toneLo * std::pow(c->toneHi / c->toneLo, p[2]), OSR); sc.set(600, OSR); lv = db(-20 + 32 * p[3] + DRVTRIM[v < 0 ? 0 : (v > 11 ? 11 : v)]);
+        lp.set(c->toneLo * std::pow(c->toneHi / c->toneLo, p[2]), OSR); if (!c->clip) { lp.set(1800, OSR); tilt = db((p[2] - .5f) * 18); } sc.set(600, OSR); lv = db(-20 + 32 * p[3] + DRVTRIM[v < 0 ? 0 : (v > 11 ? 11 : v)]);
         if (v == 11) { m1.peak(110, 1.1, 7, OSR); m2.peak(1050, 1.2, 9, OSR); m3.peak(3500, .8, -5, OSR); }
     }
     inline float core(float x) {
@@ -111,7 +111,7 @@ struct Drive : Fx {                                       // druh, gain, tón, h
         }
         if (c->clean > 0 && c->clip != 1) y += c->clean * x;
         if (c->scoop > 0) { float lo = sc.lp(y); y = lo * (1 - .6f * p[2]) + (1 - c->scoop) * .7f * (y - lo) + p[2] * (y - lo); } 
-        y = c->clip ? lp.lp(y) : y;
+        if (c->clip) y = lp.lp(y); else { float lo = lp.lp(y); y = lo + (y - lo) * tilt; }
         if (v == 11) y = m3.run(m2.run(m1.run(y))) * .5f;
         return y * lv;
     }
@@ -321,16 +321,16 @@ struct Harmony : Fx {                                     // tónina 0–11 (C=0
 struct Delay : Fx {                                       // čas ms, opakování, podíl, režim, tón, rozkolísání, ducking
     DelayLine a, b; OnePole t1, t2, h1, h2; Lfo l; float tm = 0, env = 0; int rv = 0; Delay() { a.init(1 << 17); b.init(1 << 17); }
     bool tails() const override { return true; }
-    void upd() override { int m = (int) p[3]; float f = 900 * std::pow(14.f, p[4]) * (m == 2 ? .5f : 1); t1.set(f, SR); t2.set(f, SR); h1.set(m == 2 ? 150 : 90, SR); h2.set(m == 2 ? 150 : 90, SR); }
+    void upd() override { int m = (int) p[3]; float f = 900 * std::pow(14.f, p[4]) * (m == 2 ? .32f : m == 1 ? .62f : 1); t1.set(f, SR); t2.set(f, SR); h1.set(m == 2 ? 150 : 90, SR); h2.set(m == 2 ? 150 : 90, SR); }
     void run(float *L, float *R, int n, bool &st) override {
-        int m = (int) p[3]; float tg = clampf(p[0], 20, 1350) * SR / 1000; if (tm < 1) tm = tg; float fb = clampf(p[1], 0, 1.02f), sl = m == 0 ? .0006f : .00015f, wow = (m == 1 || m == 2 ? 26 : 9) * p[5];
+        int m = (int) p[3]; float tg = clampf(p[0], 20, 1350) * SR / 1000; if (tm < 1) tm = tg; float fb = clampf(p[1], 0, 1.02f), sl = m == 0 ? .0006f : .00015f, wet = 1.5f * p[2] / (1 + .5f * p[2]), wow = (m == 1 ? 60 : m == 2 ? 34 : 9) * p[5];
         for (int i = 0; i < n; i++) {
             float g = ramp(), xl = L[i] * g, xr = R[i] * g, x = .5f * (xl + xr); tm += (tg - tm) * sl; double ph = l.step(m == 1 ? .7f : .45f); float t = tm + wow * (1 + fsin(ph) + .3f * fsin(ph * 5)), ol, orr;
-            env += (std::fabs(x) - env) * (std::fabs(x) > env ? .01f : .0001f); float mix = p[2] * (1 - p[6] * clampf(env * 9, 0, 1) * .85f);
+            env += (std::fabs(x) - env) * (std::fabs(x) > env ? .01f : .0001f); float mix = wet * (1 - p[6] * clampf(env * 9, 0, 1) * .85f);
             if (m == 3) { ol = a.at(t); orr = b.at(t); float q = t1.lp(orr); a.push(softclip(x + fb * h1.hp(q))); b.push(ol); }
             else if (m == 4) { ol = t1.lp(a.at(t)); orr = t2.lp(a.at(std::min(2 * t, 131000.f))) * .9f; a.push(x + fb * .5f * orr); b.push(0); }
             else if (m == 5) { int T = std::max(960, (int) tm); if (++rv >= T) rv = 0; auto rd = [&](int k) { float e = std::min(1.f, std::min(k, T - k) / 480.f); return a.at(1.f + 2 * k) * e; }; ol = orr = t1.lp(rd(rv)); a.push(x + fb * .7f * ol); b.push(0); }
-            else { ol = t1.lp(a.at(t)); orr = t2.lp(b.at(t)); float sat = m == 0 ? 1.f : 1.4f; a.push(m == 0 ? xl + fb * h1.hp(ol) : softclip((xl + fb * h1.hp(ol)) * sat) / sat); b.push(m == 0 ? xr + fb * h2.hp(orr) : softclip((xr + fb * h2.hp(orr)) * sat) / sat); }
+            else { ol = t1.lp(a.at(t)); orr = t2.lp(b.at(t)); float sat = m == 0 ? 1.f : m == 1 ? 2.2f : 3.f; a.push(m == 0 ? xl + fb * h1.hp(ol) : softclip((xl + fb * h1.hp(ol)) * sat) / sat); b.push(m == 0 ? xr + fb * h2.hp(orr) : softclip((xr + fb * h2.hp(orr)) * sat) / sat); }
             L[i] += mix * ol; R[i] += mix * orr;
         }
         if (m >= 3 && m != 5 && p[2] > .001f) st = true;
@@ -345,7 +345,7 @@ struct Reverb : Fx {                                      // druh, délka, tón,
         for (int i = 0; i < K; i++) { len[i] = B[i] * sc; g[i] = p[5] > .5f ? 1.f : std::pow(10.f, -3 * len[i] / (SR * rt)); }
     }
     void run(float *L, float *R, int n, bool &st) override {
-        int m = (int) p[0]; bool hold = p[5] > .5f; float damp = hold ? 1 : .18f + .8f * p[2], mix = p[3];
+        int m = (int) p[0]; bool hold = p[5] > .5f; float damp = hold ? 1 : .18f + .8f * p[2], mix = 1.9f * p[3] / (1 + 1.4f * p[3]);     // dozvuk je znát už od nízkých poloh
         if (mix < .003f && !hold) { for (int i = 0; i < n; i++) ramp(); return; }
         for (int i = 0; i < n; i++) {
             float a = ramp(); float x = hp.run(.5f * (L[i] + R[i]) * a) * (hold ? 0 : 1); pre.push(x); x = pre.at(1 + p[4] * 48);
