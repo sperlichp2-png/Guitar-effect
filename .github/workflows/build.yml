@@ -11,7 +11,7 @@ jobs:
       - name: Knihovny
         run: tools/knihovny.sh
       - name: Test zvukového jádra
-        run: sudo apt-get -qq install -y clang > /dev/null; test/build.sh test/unit.cpp /tmp/unit && /tmp/unit
+        run: sudo apt-get -qq install -y clang > /dev/null; test/build.sh test/unit.cpp /tmp/unit && /tmp/unit && mkdir -p /tmp/noty /tmp/pod && node test/skola.js /tmp/noty && node test/podkresy.js /tmp/pod && test/build.sh test/skola.cpp /tmp/skola && /tmp/skola /tmp/noty /tmp/pod
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - name: NDK a CMake

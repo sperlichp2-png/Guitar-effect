@@ -65,6 +65,10 @@ const NAVOD=[
  ['>','Otevřít Výbavu','lib'],['>','Stáhnout další','get']]],
 ]],
 ['Nástroje',[
+['skola','Kytarová škola','Lekce, tabulatury, videa a teorie',[
+ ['-','Lekce jdou od nuly po styl tvých oblíbených kytaristů. Začít můžeš kdekoli, pořadí je jen doporučení.','**Poslechnout** zahraje cvičení nahranou skutečnou kytarou přes tvůj aparát.','**Hrát s bicími** odpočítá čtyři doby a ukazuje, kde právě jsi. S připojenou kytarou změří, kolik úderů jsi trefil a jak moc kolísáš.','**Po jednom tónu** čeká, dokud nezahraješ správný tón. Bez tempa a bez stresu.'],
+ ['k',['Tempo','Začni tam, kde to zahraješ bez chyby. Appka sama nabídne o pět víc, když ti to jde.'],['Zvuk k lekci','Aparát, který se ke cvičení hodí. Tvůj zvuk se po zavření lekce vrátí.'],['Umím to','Označí lekci. Za den, tři dny, týden a dál ji appka nabídne k opakování.'],['Dnešní cvičení','Střídá novou látku a opakování po pár minutách.'],['Videa','Otevřou se v YouTube. Vybíral jsem je podle názvu, autora a popisu.']],
+ ['>','Otevřít školu','sko']]],
 ['tun','Ladička','Běžné ladění E A D G H e',[
  ['1','Zapni zvuk a přepni na kytaru.','Zahraj jednu strunu a nech ji znít.','Dolaď ji, dokud ručka není v zeleném pruhu a nepíše **Sedí**.'],
  '**Ztlumit při ladění** vypne zvuk ve sluchátkách. Ladička běží i v Pódiu nahoře.',['>','Otevřít ladičku','too-tun']]],
@@ -73,8 +77,14 @@ const NAVOD=[
  '**Vrstva zpět** odebere poslední vrstvu, **Smazat** všechno. Smyčka si pamatuje zvuk, se kterým jsi ji nahrál, takže na sólo můžeš přepnout jiný.',['>','Otevřít looper','too-loop']]],
 ['drum','Bicí a metronom','Deset rytmů',[
  'Vyber rytmus, nastav tempo a dej **Spustit**. Tempo jde i naťukat prstem. Bicí hrají dál, i když se vrátíš k aparátu.',['>','Otevřít bicí','too-drum']]],
+['bck','Podkresy','Kapela, se kterou hraješ sóla',[
+ 'Bicí, basa a doprovodná kytara hrají dokola v náladě známých sól.',
+ ['-','**Tónina** posune celou kapelu až o šest půltónů. Rozsah i akordy se přepíšou s ní.','**Tempo** měníš v rozumném rozmezí pro daný styl.','**Čím hrát sólo** ukáže stupnici a místo na hmatníku přesně pro zvolenou tóninu.','V části **Kapela** vypneš nástroj, který chceš hrát sám.'],
+ ['!','Ladíš o půltón níž jako Slash? Stáhni tóninu o jeden půltón a hraj stejné hmaty.'],
+ ['h','Opravdová písnička'],
+ 'Podkres ke konkrétní písničce najdeš přes hledání na YouTube dole na stránce. Aby appka hrála dál, i když je vepředu YouTube, zapni v Nastavení **Hrát se zhasnutým displejem**. Když máš písničku jako soubor, otevři ji ve **Skladbě**, tam jde zpomalit i transponovat.']],
 ['trk','Hraní se skladbou','Zpomalení a smyčka úseku',[
- ['1','**Vybrat skladbu** otevře soubory v telefonu. Musí to být soubor, ze Spotify ani YouTube hrát nejde.','Najdi místo, které chceš cvičit, a dej **Smyčka od**. Na jeho konci dej **Smyčka do**.','Stáhni **Rychlost**. Výška tónů zůstane stejná.'],['>','Otevřít skladbu','too-trk']]],
+ ['1','**Vybrat skladbu** otevře soubory v telefonu. Musí to být soubor, ze Spotify ani YouTube hrát nejde.','Najdi místo, které chceš cvičit, a dej **Smyčka od**. Na jeho konci dej **Smyčka do**.','Stáhni **Rychlost**. Výška tónů zůstane stejná.','**Transpozicí** posuneš skladbu do jiné tóniny, tempo zůstane.'],['>','Otevřít skladbu','too-trk']]],
 ['rec','Nahrávání','Do souboru WAV',[
  'Velké tlačítko spustí a zastaví nahrávání. Můžeš nahrát jen kytaru, nebo i bicí a skladbu. Nahrávky najdeš v telefonu ve složce Hudba / Aparatove studio.',
  '**Uložit i čistou kytaru** přidá druhý soubor bez efektů. Později ho jde pustit přes úplně jiný aparát.',['>','Otevřít nahrávání','too-rec']]],

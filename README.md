@@ -5,15 +5,18 @@ Kytarové studio do Androidu: kytara → USB zvuková karta → telefon → sluc
 - **Řetězec až 20 bloků** v libovolném pořadí, i dva aparáty zároveň, 4 varianty v každém zvuku (základ, sloka, refrén, sólo)
 - **Přes 80 hotových zvuků** (kytaristé, styly, nálady), vlastní se ukládají, zálohují a sdílejí
 - **Nástroje:** ladička, looper, bicí, hraní se skladbou se zpomalením, nahrávání, dorovnání barvy podle nahrávky
+- **Kytarová škola:** lekce s tabulaturami, které appka zahraje nahranou kytarou a u kterých poslouchá, teorie, odkazy na videa, trenéři a denní plán
+- **Podkresy:** vlastní doprovody s bicími, basou a kytarou, tónina a tempo se dají měnit; transponovat jde i skladba ze souboru
 - **Pedály:** USB a Bluetooth MIDI, pedály na otáčení stránek, expresní pedál
 
 APK najdeš v **Releases**. Sestaví ho GitHub Actions po každé změně větve `main`.
 
 ## Kde co je
-- `app/src/main/cpp/` – zvuk: `fx.h` bloky, `engine.h` řetězec, `tools.h` looper, bicí a skladba, `native.cpp` napojení na Android
+- `app/src/main/cpp/` – zvuk: `fx.h` bloky, `engine.h` řetězec, `tools.h` looper, bicí a skladba, `skola.h` přehrávání tabulatur, poslech úderů a podkresy, `native.cpp` napojení na Android
 - `app/src/main/assets/` – ovládání, presety, modely, reproboxy, ukázky
 - `tools/` – příprava modelů (`pack.py`), beden (`bedny.py`), ukázek (`ukazky.py`) a ladění presetů (`ladeni.py`)
 - `app/src/main/assets/g/` – textury a součástky, kreslí je `tools/grafika.py`; ikona je z `tools/ikona.html`
+- `app/src/main/assets/skola.js` lekce a zápis tabulatur, `podkresy.js` doprovody, `skola-ui.js` obrazovky; nahrávky připravuje `tools/skola_kytara.py`, kontroluje `node test/skola.js`, `node test/podkresy.js` a `test/skola.cpp`
 - `test/` – testy zvukového jádra: `tools/knihovny.sh && test/build.sh test/unit.cpp /tmp/unit && /tmp/unit`, celé ovládání v prohlížeči: `python3 test/ui.py`
 
 ## Podpis APK
@@ -24,6 +27,7 @@ Kód je pod GPL v3 (soubor LICENSE).
 - Modely: [NAM_models](https://github.com/pelennor2170/NAM_models) (GPL v3; Tim R, Phillipe P, Helga B, George B, Tudor N, Mikhail K, Jason Z, Keith B, Sascha S, Peter N, Roman A, Tom C, Luis R), [ToneLibrary](https://github.com/GuitarML/ToneLibrary) (GPL v3), [nam-wasm](https://github.com/tone-3000/nam-wasm) (MIT)
 - Reproboxy: TONE3000 (MIT); Adventure Kid Research & Technology, Kristoffer Ekstrand ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), zkráceno); deer ink studios přes [aidadsp-lv2](https://github.com/AidaDSP/aidadsp-lv2); `v30-jasny` odvozen z NAM_models
 - Ukázky kytary: nam-wasm (MIT; mimo jiné @pippress a @2dor), [GuitarLSTM](https://github.com/GuitarML/GuitarLSTM) (GPL v3), zkráceno
+- Tóny ve škole a kapela v podkresech: [Emilyguitar](https://github.com/sfzinstruments/karoryfer.emilyguitar), [Growlybass](https://github.com/sfzinstruments/karoryfer.growlybass) a [Big Rusty Drums](https://github.com/sfzinstruments/karoryfer.big-rusty-drums), Karoryfer Samples (CC0 1.0), zkráceno
 - Písma: [Barlow](https://github.com/jpt/barlow), Racing Sans One (OFL, znění u souborů v `assets/g`)
 - Knihovny: [NeuralAmpModelerCore](https://github.com/sdatkinson/NeuralAmpModelerCore) (MIT), Eigen (MPL 2.0), nlohmann/json (MIT), [Oboe](https://github.com/google/oboe) (Apache 2.0)
 

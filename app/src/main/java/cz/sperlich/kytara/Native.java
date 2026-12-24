@@ -28,4 +28,11 @@ final class Native {
     static native double recStop();
     static native String measure(int go);
     static native String trackBands(int a, int b);
+    static native boolean schoolBank(byte[] data);
+    static native boolean kitBank(byte[] data);
+    static native boolean band(String text);
+    static native void transpose(float semitones);
+    static native boolean lesson(String text);
+    static native void lessonGo(int mode, int countIn, int pattern, float vol);
+    static native String lessonHits();
 }

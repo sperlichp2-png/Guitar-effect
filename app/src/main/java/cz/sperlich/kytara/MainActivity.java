@@ -65,7 +65,7 @@ public class MainActivity extends Activity {
     private Midi midi;
     private Updater upd;
     private String fileKind = "nam", saveText = "";
-    private volatile boolean typing, background, running;
+    private volatile boolean typing, background, running, schoolReady;
     private final Map<String, Float> trims = new HashMap<>();
     /** Jedno vlákno pro řetězec: pořadí změn musí zůstat zachované. */
     private final ExecutorService rigs = Executors.newSingleThreadExecutor(), io = Executors.newFixedThreadPool(3);
@@ -85,6 +85,7 @@ public class MainActivity extends Activity {
         upd = new Updater(this, new Updater.Out() { @Override public void say(JSONObject o) { sayRaw("upd", o.toString()); } });
         rigs.execute(new Runnable() { @Override public void run() {
             try (BufferedReader r = new BufferedReader(new InputStreamReader(getAssets().open("trims.txt")))) { String l; while ((l = r.readLine()) != null) { String[] p = l.split(" "); if (p.length == 2) trims.put(p[0], Float.parseFloat(p[1])); } } catch (IOException ignored) { }
+            try (InputStream in = getAssets().open("skola/kapela.bin")) { Native.kitBank(readAll(in)); } catch (IOException ignored) { }
             try (InputStream in = getAssets().open("demo/riff.wav")) { Native.testDi(readAll(in)); } catch (IOException ignored) { }
         } });
         if ((getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0) WebView.setWebContentsDebuggingEnabled(true);
@@ -226,6 +227,7 @@ public class MainActivity extends Activity {
         auth.requestFocus();
     }
     private void closeAuth() { if (auth != null) { root.removeView(auth); auth.destroy(); auth = null; } }
+    private static final java.util.Set<String> LINKS = new java.util.HashSet<>(java.util.Arrays.asList("www.youtube.com", "www.justinguitar.com", "troygrady.com", "tomovhxtv.vhx.tv", "martymusic.com", "guitarworld.com", "truefire.com", "onlinekurzyzdarma.cz", "www.frontiersin.org"));
     private static boolean allowed(String u) {
         Uri x = Uri.parse(u); String h = x.getHost();
         return "https".equals(x.getScheme()) && h != null && (h.equals("tone3000.com") || h.endsWith(".tone3000.com") || h.equals("raw.githubusercontent.com"));
@@ -266,6 +268,22 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void param(final int u, final int i, final float v) { rigs.execute(new Runnable() { @Override public void run() { Native.param(u, i, v); } }); }
         @JavascriptInterface public void on(final int u, final boolean v) { rigs.execute(new Runnable() { @Override public void run() { Native.on(u, v); } }); }
         @JavascriptInterface public void demo(final String n) { rigs.execute(new Runnable() { @Override public void run() { if (n.matches("[a-z0-9-]+")) try (InputStream in = getAssets().open("demo/" + n + ".wav")) { Native.demo(readAll(in)); } catch (IOException ignored) { } } }); }
+        /** Kytarová škola: zahraje tabulaturu (mode 1), nebo pustí klikání a poslouchá (2, 3); 0 zastaví. */
+        @JavascriptInterface public void lesson(final String text, final int mode, final int countIn, final int pattern, final float vol) { rigs.execute(new Runnable() { @Override public void run() {
+            if (mode > 0) schoolLoad();
+            if (mode > 0 && !Native.lesson(text)) return;
+            Native.lessonGo(mode, countIn, pattern, vol);
+        } }); }
+        private void schoolLoad() { if (!schoolReady) try (InputStream in = getAssets().open("skola/kytara.bin")) { schoolReady = Native.schoolBank(readAll(in)); } catch (IOException ignored) { } }
+        /** Podkres: spočítá kapelu, dá ji do přehrávače skladeb a ohlásí „band“. */
+        @JavascriptInterface public void band(final String text) { rigs.execute(new Runnable() { @Override public void run() { schoolLoad(); say("band", Native.band(text) ? "ok" : ""); } }); }
+        @JavascriptInterface public void transpose(float s) { Native.transpose(s); }
+        /** Otevře stránku učitele nebo video v prohlížeči či YouTube. */
+        @JavascriptInterface public void link(String u) {
+            Uri x = Uri.parse(u); if (!"https".equals(x.getScheme()) || x.getHost() == null || !LINKS.contains(x.getHost())) return;
+            try { startActivity(new Intent(Intent.ACTION_VIEW, x)); } catch (RuntimeException e) { say("noLink", ""); }
+        }
+        @JavascriptInterface public String lessonHits() { return Native.lessonHits(); }
         @JavascriptInterface public void source(int s) { Native.source(s); }
         @JavascriptInterface public void channel(int c) { Native.channel(c); }
         @JavascriptInterface public float pitch() { return Native.pitch(); }

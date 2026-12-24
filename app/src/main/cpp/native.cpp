@@ -5,6 +5,7 @@
 #include <thread>
 #include <string>
 #include "engine.h"
+#include "skola.h"
 #include <sched.h>
 #include <sys/resource.h>
 #include <cstdio>
@@ -36,7 +37,7 @@ struct Recorder {
 };
 class Audio : public AudioStreamDataCallback, public AudioStreamErrorCallback {
 public:
-    Engine eng; Recorder rec; std::atomic<int> source{0}, inCh{1}, drops{0}; std::atomic<bool> lost{false}; std::atomic<int> testState{0}, extra{0}; std::atomic<float> testMs{0}; std::atomic<float> chPeak[2] = {0, 0}; std::vector<float> demo; std::mutex demoMx; std::atomic<int> core{-1};
+    Engine eng; gtr::School school; Recorder rec; std::atomic<int> source{0}, inCh{1}, drops{0}; std::atomic<bool> lost{false}; std::atomic<int> testState{0}, extra{0}; std::atomic<float> testMs{0}; std::atomic<float> chPeak[2] = {0, 0}; std::vector<float> demo; std::mutex demoMx; std::atomic<int> core{-1};
     std::string start(int inId, int outId, bool wantIn, bool stereoIn, int bursts) {
         std::lock_guard<std::mutex> g(mx); closeAll(); lost = false; drops = 0; primed = false; pinned = false; extra = bursts; if (bigCount < 0) findBig(); AudioStreamBuilder o;
         o.setDirection(Direction::Output)->setPerformanceMode(PerformanceMode::LowLatency)->setSharingMode(SharingMode::Exclusive)->setFormat(AudioFormat::Float)->setChannelCount(2)->setSampleRate(48000)->setFormatConversionAllowed(true)->setChannelConversionAllowed(true)
@@ -68,6 +69,7 @@ public:
             if (testState.load() == 1) latencyTest(m);
             else {
                 if (source == 1) demoIn(mono, m);
+                school.run(mono, m, eng.drums, is != nullptr);
                 eng.process(mono, L, R, m);
             }
             for (int i = 0; i < m; i++) { if (ch == 1) o[off + i] = .5f * (L[i] + R[i]); else { o[(off + i) * ch] = L[i]; o[(off + i) * ch + 1] = R[i]; } }
@@ -82,8 +84,9 @@ public:
         auto &e = eng; auto num = [](double x) { return std::isfinite(x) ? x : 0.0; };
         j << "{\"on\":" << on << ",\"lost\":" << lost.load() << ",\"live\":" << (in ? 1 : 0) << ",\"lat\":" << num(lat) << ",\"xruns\":" << xr << ",\"drops\":" << drops.load() << ",\"burst\":" << burst << ",\"fast\":" << fast << ",\"mmap\":" << mmap << ",\"in\":" << num(e.inPeak) << ",\"im\":" << num(e.inMax.exchange(0)) << ",\"out\":" << num(e.outPeak) << ",\"cpu\":" << num(e.cpu) << ",\"cpuMax\":" << num(e.cpuMax)
           << ",\"core\":" << core.load() << ",\"big\":" << (bigCount > 0 && core >= 0 && core < 16 && CPU_ISSET(core.load(), &bigSet) ? 1 : 0) << ",\"c1\":" << num(chPeak[0]) << ",\"c2\":" << num(chPeak[1]) << ",\"test\":" << testState.load() << ",\"testMs\":" << num(testMs) << ",\"ls\":" << e.loop.state.load() << ",\"ll\":" << e.loop.len.load() << ",\"lp\":" << e.loop.pos.load() << ",\"lt\":" << e.loop.hasTop.load() << ",\"lm\":" << e.loop.muteTop.load()
-          << ",\"beat\":" << e.drums.beat.load() << ",\"tp\":" << e.track.posn.load() << ",\"tt\":" << e.track.total.load() << ",\"tr\":" << e.track.play.load() << ",\"rec\":" << rec.run.load() << "}"; return j.str();
+          << ",\"beat\":" << e.drums.beat.load() << ",\"tp\":" << e.track.posn.load() << ",\"tt\":" << e.track.total.load() << ",\"tr\":" << e.track.play.load() << ",\"rec\":" << rec.run.load() << ",\"sm\":" << school.mode.load() << ",\"sl\":" << school.len.load() << ",\"sp\":" << (long long) (school.posn.load() - (ahRun ? (int64_t) (uint32_t) (ahW - ahR) : 0) - (int64_t) (on && out ? num(outLat()) * 48 : 0)) << "}"; return j.str();
     }
+    double outLat() { auto l = out->calculateLatencyMillis(); return l ? l.value() : 0; }
     void startTest() { tN = 0; tRun = 0; tNoise = 0; testMs = 0; testState = 1; }
 private:
     std::mutex mx; std::shared_ptr<AudioStream> in, out; std::unique_ptr<LatencyTuner> tuner; std::vector<float> inBuf; int nIn = 1; bool primed = false; float mono[512], L[512], R[512]; size_t dp = 0; int tN = 0, tRun = 0; float tNoise = 0, tRes[5];
@@ -92,7 +95,7 @@ private:
     void demoIn(float *x, int m) { memset(x, 0, sizeof(float) * m); std::unique_lock<std::mutex> g(demoMx, std::try_to_lock); if (g.owns_lock() && !demo.empty()) for (int i = 0; i < m; i++) { if (dp >= demo.size() + 24000) dp = 0; x[i] = dp < demo.size() ? demo[dp] : 0; dp++; } }
     void ahead() {
         flushDenormals(); fastThread(true); float x[192], l[192], r[192];
-        while (ahRun) { uint32_t w = ahW; if (w - ahR >= lead) { std::this_thread::sleep_for(std::chrono::milliseconds(3)); continue; } demoIn(x, 192); eng.process(x, l, r, 192); for (int i = 0; i < 192; i++) { uint32_t k = (w + i) & (AH - 1); ahB[2 * k] = l[i]; ahB[2 * k + 1] = r[i]; } ahW = w + 192; }
+        while (ahRun) { uint32_t w = ahW; if (w - ahR >= lead) { std::this_thread::sleep_for(std::chrono::milliseconds(3)); continue; } if (source == 1) demoIn(x, 192); else memset(x, 0, sizeof x); school.run(x, 192, eng.drums, false); eng.process(x, l, r, 192); for (int i = 0; i < 192; i++) { uint32_t k = (w + i) & (AH - 1); ahB[2 * k] = l[i]; ahB[2 * k + 1] = r[i]; } ahW = w + 192; }
     }
     void closeAll() { if (out) { out->stop(); out->close(); } if (in) { in->stop(); in->close(); } tuner.reset(); out.reset(); in.reset(); if (ahRun) { ahRun = false; if (ahT.joinable()) ahT.join(); } }
     void readInput(AudioStream *is, int m) {
@@ -137,9 +140,17 @@ J(void, loop)(JNIEnv *, jclass, jint c) { A()->eng.loop.alloc(); A()->eng.loop.c
 J(void, loopVol)(JNIEnv *, jclass, jfloat v) { A()->eng.loop.vol = v; }
 J(void, drums)(JNIEnv *, jclass, jint p, jfloat bpm, jfloat vol) { auto &d = A()->eng.drums; d.bpm = bpm; d.vol = vol; d.pat = p; }
 J(void, trackData)(JNIEnv *e, jclass, jshortArray a, jint n) { std::vector<int16_t> d((size_t) n); e->GetShortArrayRegion(a, 0, n, d.data()); A()->eng.track.put(std::move(d)); }
-J(void, track)(JNIEnv *, jclass, jint play, jint seek, jfloat speed, jfloat vol, jint a, jint b) { auto &t = A()->eng.track; if (seek >= 0) t.seek = seek; t.speed = speed; t.vol = vol; t.la = a; t.lb = b; t.play = play != 0; }
+J(void, track)(JNIEnv *, jclass, jint play, jint seek, jfloat speed, jfloat vol, jint a, jint b) { auto &t = A()->eng.track; if (seek >= 0) t.seek = seek; t.speed = speed; t.vol = vol; if (!t.wrap) { t.la = a; t.lb = b; } t.play = play != 0; }
 J(jboolean, recStart)(JNIEnv *e, jclass, jstring w, jstring d, jboolean tools) { Str a(e, w), b(e, d); A()->eng.recTools = tools; return A()->rec.start(A()->eng, a.c, b.c); }
 J(jdouble, recStop)(JNIEnv *, jclass) { return A()->rec.stop(A()->eng); }
 // Měření barvy: 1 = začni měřit hraní, 0 = konec a vrať pásma; trackBands = pásma podkladové skladby
 J(jstring, measure)(JNIEnv *e, jclass, jint go) { auto &g = A()->eng; if (go) { g.measOn = false; std::this_thread::sleep_for(std::chrono::milliseconds(30)); g.meas.clear(); g.measOn = true; return e->NewStringUTF(""); } g.measOn = false; std::this_thread::sleep_for(std::chrono::milliseconds(30)); std::ostringstream s; for (float x : g.meas.get()) s << x << ","; return e->NewStringUTF(s.str().c_str()); }
 J(jstring, trackBands)(JNIEnv *e, jclass, jint a, jint b) { auto &t = A()->eng.track; gtr::Bands m; std::lock_guard<std::mutex> g(t.mx); int n = (int) t.d.size() / 2; if (a < 0 || b <= a) { a = 0; b = n; } b = std::min(b, std::min(n, a + 48000 * 60)); for (int i = a; i < b; i++) m.add((t.d[2 * (size_t) i] + t.d[2 * (size_t) i + 1]) / 65536.f); std::ostringstream s; for (float x : m.get()) s << x << ","; return e->NewStringUTF(s.str().c_str()); }
+static gtr::GuitarBank &kit() { static gtr::GuitarBank k; return k; }
+J(jboolean, schoolBank)(JNIEnv *e, jclass, jbyteArray a) { auto b = bytes(e, a); return A()->school.bank.load(b.data(), b.size()); }
+J(jboolean, kitBank)(JNIEnv *e, jclass, jbyteArray a) { auto b = bytes(e, a); if (!kit().load(b.data(), b.size())) return false; A()->eng.drums.kit(kit()); return true; }
+J(jboolean, band)(JNIEnv *e, jclass, jstring s) { Str t(e, s); std::vector<int16_t> o; if (!gtr::Band::render(t.c, A()->school, kit(), o)) return false; A()->eng.track.put(std::move(o), true); return true; }
+J(void, transpose)(JNIEnv *, jclass, jfloat v) { A()->eng.track.semi = v; }
+J(jboolean, lesson)(JNIEnv *e, jclass, jstring s) { Str t(e, s); return A()->school.put(t.c); }
+J(void, lessonGo)(JNIEnv *, jclass, jint m, jint ci, jint pat, jfloat vol) { A()->school.go(m, ci, pat, vol); }
+J(jstring, lessonHits)(JNIEnv *e, jclass) { return e->NewStringUTF(A()->school.takeHits().c_str()); }

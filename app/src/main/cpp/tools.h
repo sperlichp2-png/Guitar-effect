@@ -1,4 +1,7 @@
 #pragma once
+#include <cstring>
+#include <chrono>
+#include <thread>
 // Nástroje kolem kytary: looper, bicí, podkladová skladba, nahrávání, měření barvy
 #include "fx.h"
 #include <array>
@@ -27,8 +30,25 @@ struct Looper {
     void fix() { int N = len, x = 480; for (int i = 0; i < x && i < N; i++) { float t = i / (float) x; for (int c = 0; c < 2; c++) { a[2 * i + c] *= t; a[2 * (N - 1 - i) + c] *= t; } } }   // bez lupnutí na švu
 };
 // Bicí: zvuky se vypočítají při startu, vzory mají 16 kroků na takt
+// Nahrávky skutečných nástrojů (kytara, basa, bicí), bezeztrátově zabalené
+struct GuitarBank {
+    struct T { int kind, midi; float cents; std::vector<float> d; }; std::vector<T> t; std::vector<int> mute;
+    bool load(const uint8_t *b, size_t n) {
+        if (n < 8 || memcmp(b, "KYT1", 4)) return false; auto u = [&](size_t o) { uint32_t v; memcpy(&v, b + o, 4); return v; }; const uint32_t c = u(4); if (c > 500 || 8 + 20 * (size_t) c > n) return false; std::vector<T> o; size_t at = 8 + 20 * (size_t) c;
+        for (uint32_t i = 0; i < c; i++) {
+            size_t h = 8 + 20 * (size_t) i; T x; x.kind = (int) u(h); x.midi = (int) u(h + 4); memcpy(&x.cents, b + h + 8, 4); const uint32_t len = u(h + 12), by = u(h + 16); if (len > 480000 || at + by > n) return false;
+            x.d.resize(len); size_t p = at * 8, end = (at + by) * 8; auto bit = [&]() -> uint32_t { if (p >= end) return 0; uint32_t v = (b[p >> 3] >> (7 - (p & 7))) & 1; p++; return v; }; int64_t v = 0, e = 0;
+            for (uint32_t j = 0, k = 0; j < len; j++) { if (j % 256 == 0) { k = 0; for (int q = 0; q < 4; q++) k = 2 * k + bit(); } uint32_t q = 0; while (bit() && q < 100000) q++; uint32_t r = 0; for (uint32_t z = 0; z < k; z++) r = 2 * r + bit(); q = (q << k) | r; e += (q & 1) ? -(int64_t) (q >> 1) - 1 : (int64_t) (q >> 1); v += e; x.d[j] = v / 4095.f; }
+            at += by; o.push_back(std::move(x));
+        }
+        t = std::move(o); mute.clear(); for (size_t i = 0; i < t.size(); i++) if (t[i].kind == 1) mute.push_back((int) i); return true;
+    }
+    const T *find(int kind, int id) const { for (auto &x : t) if (x.kind == kind && x.midi == id) return &x; return nullptr; }
+    const T *near(int kind, float m) const { const T *a = nullptr; for (auto &x : t) if (x.kind == kind && (!a || std::fabs(x.midi - m) < std::fabs(a->midi - m))) a = &x; return a; }
+    const T *pick(float m, int rr) const { const T *a[2] = {nullptr, nullptr}; float best = 1e9f; for (auto &x : t) if (x.kind == 0) { float d = std::fabs(x.midi - m); if (d < best - .01f) { best = d; a[0] = &x; a[1] = nullptr; } else if (a[0] && x.midi == a[0]->midi && !a[1]) a[1] = &x; } return a[1] && (rr & 1) ? a[1] : a[0]; }
+};
 struct Drums {
-    std::vector<float> s[6]; std::atomic<int> pat{-1}; std::atomic<float> bpm{120}, vol{.6f}; std::atomic<int> beat{-1}; double t = 0; int st = -1, last = -1, bar = 0; struct V { int k = -1, i = 0; float g = 0; } v[12]; int vi = 0;
+    std::vector<float> s[6]; std::atomic<int> pat{-1}; std::atomic<float> bpm{120}, vol{.6f}; std::atomic<int> beat{-1}; std::atomic<float> startAt{0}; double t = 0; int st = -1, last = -1, bar = 0; struct V { int k = -1, i = 0; float g = 0; } v[12]; int vi = 0;
     Drums() {
         uint32_t r = 77; auto ns = [&] { r = r * 1664525u + 1013904223u; return (r >> 16) / 32768.f - 1; }; auto mk = [&](int k, float sec) { s[k].assign((int) (sec * SR), 0.f); return s[k].size(); };
         size_t n = mk(0, .35f); double ph = 0; for (size_t i = 0; i < n; i++) { float x = i / SR; ph += (48 + 130 * std::exp(-x * 42)) / SR; s[0][i] = std::tanh(1.8f * fsin(ph) * std::exp(-x * 11)) + .25f * ns() * std::exp(-x * 400); }
@@ -37,6 +57,7 @@ struct Drums {
         hat(2, .08f, 65); hat(3, .4f, 9); hat(4, 1.4f, 2.6f);
         n = mk(5, .05f); for (size_t i = 0; i < n; i++) { float x = i / SR; s[5][i] = .8f * fsin(1600 * x) * std::exp(-x * 90); }
     }
+    std::atomic<bool> hold{false}; void kit(const GuitarBank &b) { hold = true; std::this_thread::sleep_for(std::chrono::milliseconds(60)); for (auto &q : v) q.k = -1; for (int k = 0; k < 5; k++) if (auto *x = b.find(3, k)) s[k] = x->d; hold = false; }
     static const char *patt(int p, int k) {               // kopák, virbl, hihat, otevřená, crash, klik
         static const char *P[][6] = {
             {"", "", "", "", "", "X...x...x...x..."},                                                    // 0 metronom
@@ -52,8 +73,8 @@ struct Drums {
         return P[p][k];
     }
     void run(float *L, float *R, int n) {
-        int p = pat; if (p != last) { last = p; t = 0; st = -1; bar = 0; } if (p >= 0 && p <= 9) for (int i = 0; i < n; i++) {
-            int k = (int) (t * 4); if (k != st) { st = k; if (k % 4 == 0) beat = k / 4; for (int d = 0; d < 6; d++) { const char *q = patt(p, d); if (*q && q[k] != '.' && !(d == 4 && bar % 4)) { v[vi] = {d, 0, q[k] == 'X' ? 1.f : .6f}; vi = (vi + 1) % 12; } } }
+        if (hold) return; int p = pat; if (p != last) { last = p; t = startAt.exchange(0); st = -1; bar = 0; } if (p >= 0 && p <= 9) for (int i = 0; i < n; i++) {
+            int k = (int) (t * 4); if (t >= 0 && k != st) { st = k; if (k % 4 == 0) beat = k / 4; for (int d = 0; d < 6; d++) { const char *q = patt(p, d); if (*q && q[k] != '.' && !(d == 4 && bar % 4)) { v[vi] = {d, 0, q[k] == 'X' ? 1.f : .6f}; vi = (vi + 1) % 12; } } }
             t += bpm / 60.0 / SR; if (t >= 4) { t -= 4; st = -1; bar++; }
             float y = 0; for (auto &q : v) if (q.k >= 0) { y += q.g * s[q.k][q.i]; if (++q.i >= (int) s[q.k].size()) q.k = -1; } y *= vol * .7f; L[i] += y; R[i] += y;
         }
@@ -62,15 +83,18 @@ struct Drums {
 };
 // Podkladová skladba se změnou rychlosti beze změny výšky (WSOLA)
 struct Track {
-    std::vector<int16_t> d; mutable std::mutex mx; std::atomic<bool> play{false}; std::atomic<float> speed{1}, vol{.7f}; std::atomic<int> seek{-1}, la{-1}, lb{-1}, posn{0}, total{0};
-    double p = 0; static constexpr int W = 1920, H = 960, S = 480; float ov[2 * W] = {0}, out[2 * H]; int oi = H; int prev = -1;
-    void put(std::vector<int16_t> &&x) { play = false; std::lock_guard<std::mutex> g(mx); d = std::move(x); total = (int) (d.size() / 2); p = 0; posn = 0; la = lb = -1; oi = H; prev = -1; memset(ov, 0, sizeof ov); }
-    inline float at(int i, int c) const { return i >= 0 && i < total ? d[2 * (size_t) i + c] / 32768.f : 0; }
+    std::vector<int16_t> d; mutable std::mutex mx; std::atomic<bool> play{false}, wrap{false}; std::atomic<float> speed{1}, vol{.7f}, semi{0}; std::atomic<int> seek{-1}, la{-1}, lb{-1}, posn{0}, total{0};
+    double p = 0, prev = -1; static constexpr int W = 3072, H = 1536, S = 720; float ov[2 * W] = {0}, out[2 * H]; int oi = H;
+    void put(std::vector<int16_t> &&x, bool loop = false) { play = false; std::lock_guard<std::mutex> g(mx); d = std::move(x); total = (int) (d.size() / 2); wrap = loop; p = 0; posn = 0; la = lb = -1; semi = 0; oi = H; prev = -1; memset(ov, 0, sizeof ov); }
+    inline float at(int i, int c) const { const int n = total; if (wrap && n) { i %= n; if (i < 0) i += n; } return i >= 0 && i < n ? d[2 * (size_t) i + c] / 32768.f : 0; }
+    inline float mid(double q, int c) const { int i = (int) std::floor(q); float f = (float) (q - i), a = at(i - 1, c), b = at(i, c), e = at(i + 1, c), h = at(i + 2, c); return b + .5f * f * (e - a + f * (2 * a - 5 * b + 4 * e - h + f * (3 * (b - e) + h - a))); }
+    // Rychlost a výška zvlášť: krátké překryté úseky, další navazuje tam, kde se vlna nejlíp potká; výška = rychlejší čtení úseku
     void hop(float sp) {
-        int c = (int) p, best = 0; if (prev >= 0 && sp != 1.f) { float bs = -1e9f; int want = prev + H; for (int o = -S; o <= S; o += 8) { float s = 0, e = 1e-6f; for (int k = 0; k < H; k += 12) { float a = at(want + k, 0) + at(want + k, 1), b = at(c + o + k, 0) + at(c + o + k, 1); s += a * b; e += b * b; } s = s / std::sqrt(e); if (s > bs) { bs = s; best = o; } } }
-        int q = c + best; for (int i = 0; i < W; i++) { float w = .5f - .5f * std::cos(2 * (float) PI * (i + .5f) / W); ov[2 * i] += w * at(q + i, 0); ov[2 * i + 1] += w * at(q + i, 1); }
+        const double r = semi.load() == 0 ? 1 : std::exp2(semi.load() / 12.0); int best = 0; const bool same = sp == 1.f && r == 1; const int c = (int) p;
+        if (prev >= 0 && !same) { float bs = -1e9f; const double want = prev + H * r; for (int o = -S; o <= S; o += 8) { float s = 0, e = 1e-6f; for (int k = 0; k < H; k += 12) { const int u = (int) (k * r); float a = at((int) want + u, 0) + at((int) want + u, 1), b = at(c + o + u, 0) + at(c + o + u, 1); s += a * b; e += b * b; } s = s / std::sqrt(e); if (s > bs) { bs = s; best = o; } } }
+        const double q = (same ? p : c) + best; for (int i = 0; i < W; i++) { float w = .5f - .5f * std::cos(2 * (float) PI * (i + .5f) / W); if (r == 1) { ov[2 * i] += w * at((int) q + i, 0); ov[2 * i + 1] += w * at((int) q + i, 1); } else { ov[2 * i] += w * mid(q + i * r, 0); ov[2 * i + 1] += w * mid(q + i * r, 1); } }
         memcpy(out, ov, sizeof out); memmove(ov, ov + 2 * H, sizeof(float) * 2 * (W - H)); memset(ov + 2 * (W - H), 0, sizeof(float) * 2 * H); prev = q; p += H * sp; oi = 0;
-        int B = lb, A0 = la; if (A0 >= 0 && B > A0 + W && p >= B) { p = A0; prev = -1; } if (p >= total) { p = 0; prev = -1; if (A0 < 0) play = false; }
+        int B = lb, A0 = la; if (A0 >= 0 && B > A0 + W && p >= B) { p = A0; prev = -1; } if (p >= total) { if (wrap) { p -= total; prev -= total; if (prev + H * r < 0) prev = -1; } else { p = 0; prev = -1; if (A0 < 0) play = false; } }
         posn = (int) p;
     }
     void run(float *L, float *R, int n) {

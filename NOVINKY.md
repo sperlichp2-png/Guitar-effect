@@ -1,5 +1,7 @@
-- V dolním menu je podrobný návod: zapojení karty UMC202HD, ovládání, pedály, nástroje i řešení potíží.
-- V návodu se dá hledat a tlačítka tě dovedou rovnou na místo, o kterém čteš.
-- U nástrojů a ve Výbavě je odkaz Jak na to.
-- Průvodce připojením popisuje vypínače na UMC202HD.
-- Pódium se přesunulo vedle variant, je to tlačítko se dvěma šipkami do rohů.
+- **Kytarová škola** v dolním menu: 59 lekcí od držení trsátka po styl Slashe a Zakka Wylda, 90 cvičení s tabulaturou.
+- Cvičení ti zahraje nahraná skutečná kytara přes tvůj aparát. S připojenou kytarou appka změří přesnost a pozná správné tóny.
+- Teorie srozumitelně, s příklady na poslech, a odkazy na videa učitelů.
+- Trenéři: výměna akordů, dotahování, hmatník a kontrola strun akordu. Dnešní cvičení ti sestaví plán na 15 nebo 30 minut.
+- **Podkresy** v Nástrojích: 12 doprovodů s bicími, basou a kytarou, tónina i tempo podle tebe. Appka ukáže, jakou stupnici hrát.
+- **Skladbu** z telefonu můžeš transponovat bez změny tempa.
+- Bicí jsou teď ze skutečné nahrané soupravy.
