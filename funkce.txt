@@ -1,0 +1,5 @@
+OK    uvitani pri prvnim spusteni
+INFO      4 s snimek 1-uvitani za 2.5 s, okno odpovida: True
+INFO     11 s snimek 2-poslech za 2.1 s, okno odpovida: True
+OK    vlastni pisma
+OK    textury
