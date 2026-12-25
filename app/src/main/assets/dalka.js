@@ -51,7 +51,8 @@ function dalSheet(){clearInterval(dalT);dalI=dalInfo();if(!dalI.on)dalI=(N.dalSt
 // Ztmavení: AMOLED s černou obrazovkou skoro nebere proud, zvuk i pedály běží dál
 function dark(x=1){let e=$('#tma');if(!x){if(e)e.remove();N.dim(false);return}if(e)return;e=el('div','','Dotkni se dvakrát a displej se rozsvítí');e.id='tma';let t0=0;e.onclick=()=>{const t=Date.now();if(t-t0<700)dark(0);t0=t};document.body.append(e);N.dim(true);setTimeout(()=>e.classList.add('z'),2500)}
 const dalCard=()=>card('Ovládat z tabletu nebo jiného telefonu',dalN?`Připojená zařízení: ${dalN}`:'Telefon u kytary nech na zemi a zvuky měň odjinud.',dalSheet,dalN>0);
-if(!RM&&opt.dal===1&&N.dalStart)N.dalStart();
+// Po změně jazyka se stránka načte znovu, připojený tablet ale zůstává
+if(!RM&&opt.dal===1&&N.dalStart){N.dalStart();try{dalN=JSON.parse(N.dalInfo()).n||0}catch(e){}}
 // ---------- vzdálená strana ----------
 if(RM){document.body.classList.add('rm');const say=t=>toast(t),far='Tohle jde jen na telefonu u kytary.';
  start=()=>DL.send({t:'cmd',f:'start',a:[]});stop=()=>DL.send({t:'cmd',f:'stop',a:[]});setSrc=v=>DL.send({t:'cmd',f:'src',a:[v]});guide=()=>say('Kartu připoj na telefonu u kytary.');updStart=()=>{};foot=()=>say(far);

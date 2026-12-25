@@ -5,7 +5,7 @@ const load=(k,d)=>{try{const s=N.load(k);return s?JSON.parse(s):d}catch(e){retur
 let tT;const toast=(t,good,act,f)=>{const e=$('#toast'),b=$('button',e);$('span',e).textContent=t;e.className=good?'good':'';b.textContent=act||'';b.onclick=()=>{e.style.display='none';f()};e.style.display='flex';clearTimeout(tT);tT=setTimeout(()=>e.style.display='none',act?8000:good?3200:6000)};
 // Zapíše text jen při změně. Pamatuje si původní, v jiném jazyce se zobrazený liší.
 // Změna jazyka načte stránku znovu, zvuk přitom běží dál. Bicí a skladba by hrály bez ovládání, proto se zastaví.
-function setLng(v){if(v===LNG)return;if(S.rec){settings();return toast('Nejdřív ukonči nahrávání.')}save('lang',v);if(RM)try{localStorage.setItem('lang',v)}catch(e){}else{if(dOn){dOn=false;drumsGo()}if(tr.play){tr.play=0;trk()}}setTimeout(()=>location.reload(),150)}
+function setLng(v){if(v===LNG)return;if(S.rec){settings();return toast('Nejdřív ukonči nahrávání.')}save('lang',v);if(RM)try{localStorage.setItem('lang',v)}catch(e){}else{if(dOn){dOn=false;drumsGo()}if(tr.play){tr.play=0;trk()}}setTimeout(()=>RM?location.reload():N.reload(),150)}
 const elT=(t,c,...x)=>{const e=el(t,c);e.append(TX(x.map(T).join('')));return e};
 const put=(e,x)=>{if(e&&(e._t!==x||e._d!==e.textContent)){e.textContent=x;e._t=x;e._d=T(x)}};
 const svg=d=>{const x=el('i');x.innerHTML=`<svg viewBox="0 0 24 24">${d}</svg>`;return x.firstChild};

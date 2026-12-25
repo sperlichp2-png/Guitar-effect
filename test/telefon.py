@@ -26,7 +26,7 @@ def snim(n,e='',t=1.2):
     print(f'INFO  {time.time()-T0:5.0f} s snimek {n} za {time.time()-a:.1f} s, okno odpovida: {J("1+1")==2}',file=out,flush=True); return ok
 # virtuální telefon je anglicky: appka se má sama otevřít anglicky, zbytek zkoušky běží česky
 ck(J("LNG+'|'+document.querySelector('#w-demo b').textContent+'|'+(document.querySelector('nav button:last-child')||{}).innerText")=='en|I just want to listen for now|Settings','jazyk podle telefonu: '+str(J("LNG+'|'+document.querySelector('#w-demo b').textContent+'|'+(document.querySelector('nav button:last-child')||{}).innerText"))); snim('0-anglicky')
-def jazyk(l,pred="save('lang','%s')"): J(pred%l if '%s' in pred else pred); J("setTimeout(()=>location.reload(),50);0") if '%s' in pred else 0; time.sleep(1.5); return wait(f"typeof LNG!=='undefined'&&LNG==='{l}'&&document.readyState==='complete'&&typeof cur!=='undefined'&&!!cur",25)
+def jazyk(l,pred="save('lang','%s')"): J(pred%l if '%s' in pred else pred); J("setTimeout(()=>A.reload(),50);0") if '%s' in pred else 0; time.sleep(1.5); return wait(f"typeof LNG!=='undefined'&&LNG==='{l}'&&document.readyState==='complete'&&typeof cur!=='undefined'&&!!cur",25)
 ck(jazyk('cs') is not None,'prepnuti do cestiny')
 import os
 if os.environ.get('STYL'): J("(()=>{const e=document.createElement('style');e.textContent="+json.dumps(os.environ['STYL'])+";document.head.append(e)})()")
@@ -80,7 +80,9 @@ def wz(t):
     for _ in range(200):
         m=json.loads(wt.recv())
         if m['t'] in t: return m
-m=wz('s'); wz(['st']); v=m['v']; i=[b['t'] for b in v['c']['r']].index('amp') if 'amp' in [b['t'] for b in v['c']['r']] else 0; v['c']['r'][i]['v'][0]=.77; t1=time.time(); wt.send(json.dumps({'t':'s','v':v,'b':m['r'],'n':1})); r=wz(['r','s']); dt=(time.time()-t1)*1000; ck(abs(J(f"cur.r[{i}].v[0]")-.77)<1e-6,f'zmena z tabletu, odezva {dt:.0f} ms'); wt.send(json.dumps({'t':'cmd','f':'stop','a':[]})); time.sleep(1.5); ck(json.loads(J("A.status()"))['on']==0,'vypnuti z tabletu'); wt.send(json.dumps({'t':'cmd','f':'start','a':[]})); ck(wait("S.on===1",10) is not None,'zapnuti z tabletu')
+m=wz('s'); wz(['st']); v=m['v']; i=[b['t'] for b in v['c']['r']].index('amp') if 'amp' in [b['t'] for b in v['c']['r']] else 0; v['c']['r'][i]['v'][0]=.77; t1=time.time(); wt.send(json.dumps({'t':'s','v':v,'b':m['r'],'n':1})); r=wz(['r','s'])
+while r.get('n')!=1: r=wz(['r','s'])
+dt=(time.time()-t1)*1000; ck(abs(J(f"cur.r[{i}].v[0]")-.77)<1e-6,f'zmena z tabletu, odezva {dt:.0f} ms'); wt.send(json.dumps({'t':'cmd','f':'stop','a':[]})); time.sleep(1.5); ck(json.loads(J("A.status()"))['on']==0,'vypnuti z tabletu'); wt.send(json.dumps({'t':'cmd','f':'start','a':[]})); ck(wait("S.on===1",10) is not None,'zapnuti z tabletu')
 J("dark()"); time.sleep(1); snim('16-tma'); J("dark(0)"); wt.close(); time.sleep(1); ck(J("dalN")==0,'tablet odpojeny'); J("N.dalStop();opt.dal=0;save('opt',opt)")
 # přehrávač YouTube: když ho YouTube ve virtuálním telefonu zablokuje, není to chyba appky, ale zapíše se to
 J("tr.play=0;trk();pb.v='sola';EV=[];tools();ytOpen(PB.sola[0])"); pl=wait("yt&&yt.s===1&&yt.t>1.5",50); time.sleep(2); er=J("JSON.stringify(EV.filter(e=>e[0]==='yt'&&/\"e\"/.test(e[1])).map(e=>e[1]))"); print('INFO  youtube hraje',pl,'nacteny',J("yt&&yt.ok"),'stav',J("yt&&yt.s"),'cas',J("yt&&yt.t"),'delka',J("yt&&yt.d"),'chyby',er,'text',J("$('#ytv').innerText"),file=out,flush=True); ck('153' not in str(er) and '"e":2' not in str(er).replace('\\',''),'youtube appku pozna'); ck(J("EV.some(e=>e[0]==='yt'&&/\"ok\":1/.test(e[1]))") is True,'prehravac YouTube se nacte'); snim('13-youtube')

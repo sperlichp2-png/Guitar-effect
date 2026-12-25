@@ -345,6 +345,8 @@ public class MainActivity extends Activity {
         @JavascriptInterface public String measure(int go) { return Native.measure(go); }
         @JavascriptInterface public String trackBands(int a, int b) { return Native.trackBands(a, b); }
         @JavascriptInterface public void save(String k, String v) { prefs.edit().putString(k, v).apply(); }
+        // location.reload() WebView bez vlastního klienta tiše ignoruje, stránku proto načte znovu appka
+        @JavascriptInterface public void reload() { runOnUiThread(new Runnable() { @Override public void run() { web.reload(); } }); }
         @JavascriptInterface public String load(String k) { return prefs.getString(k, ""); }
         @JavascriptInterface public String asset(String n) { if (!n.matches("[a-z0-9]+\\.json")) return ""; try (InputStream in = getAssets().open(n)) { return new String(readAll(in), StandardCharsets.UTF_8); } catch (IOException e) { return ""; } }
         @JavascriptInterface public void typing(boolean t) { typing = t; }

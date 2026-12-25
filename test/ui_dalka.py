@@ -25,7 +25,7 @@ with SP() as p:
         c=b.new_context(viewport={'width':w,'height':h},has_touch=True,device_scale_factor=1.5,locale='cs-CZ');q=c.new_page();q.on('pageerror',lambda e:er.append((e.stack or str(e))[:300]));return q
     t=new(393,800);out=lambda s:(P.stdin.write(s+'\n'),P.stdin.flush())
     t.expose_function('pyS',lambda s,x,d:out(f"S {x} {1 if d else 0} {s}"));t.expose_function('pyT',lambda i,s:out(f"T {i} {s}"))
-    t.add_init_script(STUB+f";{{const A0=window.A;window.INF={{on:1,port:{port},code:'048213',n:0,a:['192.168.1.23']}};window.A=new Proxy({{}},{{get:(o,k)=>k==='dalSend'?(s,x,d)=>pyS(s,x,!!d):k==='dalTo'?(i,s)=>pyT(i,s):k==='dalInfo'?()=>JSON.stringify(INF):A0[k]}})}}")
+    t.add_init_script(STUB+f";{{const A0=window.A;window.INF={{on:1,port:{port},code:'048213',n:+(window.name||0),a:['192.168.1.23']}};window.A=new Proxy({{}},{{get:(o,k)=>k==='dalSend'?(s,x,d)=>pyS(s,x,!!d):k==='dalTo'?(i,s)=>pyT(i,s):k==='dalInfo'?()=>JSON.stringify(INF):A0[k]}})}}")
     t.goto('file://'+R+'index.html');T=t.evaluate;T("document.querySelector('#wel').classList.remove('on');save('seen',1);src='auto';start();dirty=false;pick('may')")
     def pump():
         while not Q.empty():
@@ -76,6 +76,8 @@ with SP() as p:
     # tablet s jiným jazykem než telefon: stejný stav, jen přeložený; stránka s kódem taky
     c=b.new_context(viewport={'width':820,'height':1180},locale='en-US');q=c.new_page();q.on('pageerror',lambda e:er.append(str(e)[:300]));q.goto(U+'/');assert 'Enter the code' in q.inner_text('form') and q.inner_text('button')=='Connect'
     boot();q.goto(U+'/?k=048213');W(900,q);QJ=q.evaluate;assert QJ('LNG')=='en' and QJ('DL.on') and q.inner_text('nav button:last-child')=='Settings' and T('LNG')=='cs';QJ("pick('may-solo')");W(400,q);assert T('cur.id')=='may-solo'==QJ('cur.id') and q.inner_text('#nm b')=='Brian May – solo' and t.inner_text('#nm b')=='Brian May – sólo' and T('JSON.stringify(cur)')==QJ('JSON.stringify(cur)');q.screenshot(path=O+'/ud9.png')
+    # telefon po změně jazyka načte stránku znovu: tablet zůstane připojený a dál se s ním srovná
+    T("window.name=String(dalN)");n0=T('dalN');t.add_init_script("M_.opt='{\"dal\":1}';M_.seen='1';M_.lang='\"de\"'");t.reload();W(900,r);assert n0>=2 and T('dalN')==n0 and T('LNG')=='de' and RJ('LNG')=='cs';T("dirty=false;pick('gilmour')");W(400,r);assert RJ('cur.id')=='gilmour';RJ("dirty=false;pick('slash')");W(500,r);assert T('cur.id')=='slash' and T('JSON.stringify(cur)')==RJ('JSON.stringify(cur)')
     # nový kód odpojí všechny
     out('N');W(1800,r);assert T('dalN')==0
     # úzké a široké displeje bez přetečení
