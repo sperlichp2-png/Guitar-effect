@@ -54,8 +54,8 @@ P('rammstein',G,'Rammstein','Studená stěna, tvrdý gate.','metalcore',[gt(-44)
 P('korn',G,'Korn','Podladěné, s vykousnutými středy.','metalcore',[gt(-48),am('mesa-mini-rectifier',{gain:.5,bass:.56,mid:.42,treble:.56}),cb(MES),blk('cho',{rate:.4,depth:.4,mix:.3},'','',0),rv(0,.12)],'nu metal');
 P('gibbons',G,'Billy Gibbons','Křupavé, s kompresí.','honky',[gt(-60),am('friedman-dirty-shirley-crunch',{gain:.45,mid:.58}),cb(GRB),rv(0,.12)],'zz top');
 P('johnson',G,'Eric Johnson','Housle: Tube driver a dvojitá ozvěna.','slide',[gt(-58),cp('ibanez-ts9-vic-gainu',{lev:3}),am('magnatone-super-59-naplno',{gain:.52,treble:.44}),cb(GRB),dl(430,.3,{mode:1,fb:.4}),rv(1,.18)],'cliffs of dover');
-P('bellamy',G,'Matt Bellamy','Fuzz s oktávou, na hraně kontroly.','riff',[gt(-50),dv(10,.55,.6,.55),am('marshall-jcm2000-crunch',{gain:.5}),cb(V30),rv(0,.12)],'muse');
-P('white',G,'Jack White','Oktáva dolů a Muff.','riff',[gt(-54),blk('oct',{d1:.7}),cp('little-big-muff',{lev:-4}),am('fender-deluxe-reverb',{gain:.4,treble:.55}),cb(GRB),rv(3,.12)],'white stripes seven nation');
+P('bellamy',G,'Matt Bellamy','Fuzz s oktávou, na hraně kontroly.','jednohlas',[gt(-50),dv(10,.55,.6,.55),am('marshall-jcm2000-crunch',{gain:.5}),cb(V30),rv(0,.12)],'muse');
+P('white',G,'Jack White','Riff o oktávu níž, skoro jako basa. Refrén přidá Muff, Sólo oktávu nahoru.','jednohlas',[gt(-54),blk('oct',{d1:.85,dry:.5}),cp('little-big-muff',{lev:-4},0),am('fender-deluxe-reverb',{gain:.55,treble:.55}),cb(GRB),rv(3,.12)],'white stripes seven nation');
 P('buckethead',G,'Buckethead','Rychlý lead s killswitchem.','behy',[gt(-50),blk('trm',{rate:9,depth:1,shape:1},'','',0),am('marshall-jcm2000-lead-naplno',{gain:.5}),cb(V30),dl(320,.2),rv(1,.15)],'shred');
 P('marr',G,'Johnny Marr','Zvonivé arpeggio s chorusem.','pluck',[blk('comp',{sus:.5}),am('roland-jc-120',{gain:.52}),cb(VOX),blk('cho',{rate:.22,depth:.5,mix:.5,mode:1}),rv(2,.18)],'smiths');
 P('summers',G,'Andy Summers','Kompresor, flanger a krátké echo.','pluck',[blk('comp',{sus:.6}),am('marshall-jvm-cisty',{gain:.55}),cb(VOX),blk('fla',{rate:.12,depth:.5,fb:.35,mix:.6}),dl(375,.25),rv(2,.15)],'police');
@@ -96,13 +96,57 @@ P('e-shimmer',G,'Shimmer','Vysoké oktávy v dozvuku.','lunar',[blk('comp',{sus:
 P('e-pozpatku',G,'Pozpátku','Echo hrající obráceně.','solo',[dv(4,.4,.5,.6),am('vox-ac15-nastaveni-1',{gain:.55}),cb(VOX),dl(700,.6,{mode:5,fb:.2}),rv(1,.25)],'');
 P('e-leslie',G,'Varhany','Oktávy a rotační repro.','smooth',[blk('comp',{sus:.55}),blk('oct',{d1:.6,up:.8,dry:.45}),am('rockman-xpr-cisty',{gain:.4}),blk('rot',{fast:1,mix:1,drive:.1}),rv(2,.2)],'hammond');
 P('e-akustika',G,'Akustická kytara','Elektrika jako akustika, rovnou bez aparátu.','pluck',[blk('comp',{sus:.35}),blk('aco'),blk('cho',{rate:.15,depth:.25,mix:.2}),rv(2,.18)],'acoustic');
-P('e-basa',G,'Basa z kytary','Oktáva dolů bez přímého signálu.','riff',[blk('comp',{sus:.6}),blk('pit',{semi:-12,pos:1,mix:1}),am('mesa-mark-iib-cisty',{gain:.55,bass:.6}),cb(GRB,{high:3500})],'bass');
+P('e-basa',G,'Basa z kytary','Oktáva dolů bez přímého signálu.','jednohlas',[blk('comp',{sus:.6}),blk('pit',{semi:-12,pos:1,mix:1}),am('mesa-mark-iib-cisty',{gain:.55,bass:.6}),cb(GRB,{high:3500})],'bass');
 P('e-robot',G,'Robot','Ring modulátor a lo-fi.','riff',[blk('rng',{freq:.45,mix:.6}),blk('lof',{bits:.4,rate:.45}),am('marshall-jcm900-kanal-a-gain-6'),cb(V30),dl(250,.2)],'noise');
 P('e-radio',G,'Staré rádio','Úzké pásmo a praskavý zvuk.','riff',[dv(6,.4,.5,.55),blk('eq',{b0:-15,b1:-15,b2:-8,b4:4,b5:6,b6:3,b8:-15,b9:-15}),blk('lof',{bits:.55,rate:.4}),rv(0,.12)],'lofi');
 P('e-dvanact',G,'Dvanáctistrunka','Oktáva nahoru, rozladění a chorus.','pluck',[blk('comp',{sus:.5}),blk('pit',{semi:12,pos:1,mix:.4,cent:6}),am('vox-ac15-nastaveni-2'),cb(VOX),blk('cho',{rate:.2,depth:.45,mix:.45}),rv(2,.16)],'12');
 P('e-sekane',G,'Sekané akordy','Tremolo s ostrou hranou v tempu.','power',[gt(-56),am('marshall-jcm2000-crunch',{gain:.5}),cb(V30),blk('trm',{rate:8,depth:1,shape:1}),dl(375,.2,{mode:3}),rv(2,.12)],'');
 P('e-synth',G,'Syntezátor','Oktávový fuzz a filtr.','solo',[gt(-50),dv(10,.8,.6,.5),blk('wah',{mode:1,pos:.3,sens:.7,q:.7}),am('fender-twin-normal'),cb(FEN),dl(400,.3,{mode:3}),rv(2,.2)],'');
 // Korekce barvy a hlasitosti změřené v tools/ladeni.py
-function applyTuning(L){for(const p of F){const t=L[p.id];if(!t)continue;p.lev=t.l||0;if(t.e)for(const b of p.r)if(b.t==='amp'||b.t==='dual')t.e.forEach((d,i)=>b.v[1+i]=Math.min(.95,Math.max(.05,b.v[1+i]+d)))}}
+function applyTuning(L){for(const p of F){const t=L[p.id];if(!t)continue;p.lev=t.l||0;p.sl=t.s;if(t.e)for(const b of p.r)if(b.t==='amp'||b.t==='dual')t.e.forEach((d,i)=>b.v[1+i]=Math.min(.95,Math.max(.05,b.v[1+i]+d)))}}
 return{F,applyTuning}})();
-if(typeof module!=='undefined'){try{applyTuning(JSON.parse(require('fs').readFileSync(__dirname+'/urovne.json')))}catch(e){}module.exports={F,rigText}}
+// ---------- SÓLO ----------
+// Co kytarista (nebo styl) pro sólo opravdu mění. Zápis: [blok, hodnoty, zapnuto]; blok, který v řetězu není, se přidá.
+// Hodnota jako text '+.1' se přičte. Neznámý zvuk dostane plán podle toho, jak moc zkresluje jeho aparát.
+const SOLO={
+ 'may':{di:'solo',o:[['drv',{gain:'+.15'}],['amp',{gain:'+.06'}],['dly',{time:330,mix:.16,mode:1,fb:.2}]]},
+ 'may-riff':{as:'may'},'may-funk':{di:'solo',o:[['comp',{},0],['drv',{voice:0,gain:.75,lev:.68}],['amp',{gain:'+.25'}],['dly',{time:330,mix:.16,mode:1,fb:.2}]]},
+ 'zakk':{di:'hammer',o:[['wah',{pos:.62,q:.35}],['cho',{},0],['cap',{lev:'+2'}],['amp',{gain:'+.06',mid:'+.12'}],['dly',{time:420,mix:.24}]]},
+ 'slash':{di:'slide',o:[['wah',{},0],['drv',{voice:3,gain:.35,tone:.4,lev:.68}],['amp',{gain:'+.08',mid:'+.12',treble:'-.12'}],['dly',{time:440,mix:.26}]]},
+ 'hendrix':{di:'solo',o:[['wah',{pos:.6,q:.3}],['drv',{gain:'+.2'}],['amp',{gain:'+.08'}],['dly',{time:300,mix:.2,mode:1}]]},
+ 'hendrix-vibe':{di:'solo',o:[['drv',{gain:'+.3',lev:'+.08'}],['amp',{gain:'+.15',mid:'+.1'}],['dly',{time:360,mix:.24,mode:1}]]},
+ 'gilmour-cisty':{di:'slide',o:[['cho',{},0],['drv',{voice:8,gain:.6,tone:.45,lev:.55}],['amp',{mid:'+.12'}],['dly',{time:440,mix:.34,fb:.4}]]},
+ 'evh':{di:'behy',o:[['drv',{voice:1,gain:.4,lev:.7}],['amp',{gain:'+.08',mid:'+.1'}],['dly',{time:400,mix:.26,mode:1}]]},
+ 'angus':{di:'solo',o:[['drv',{voice:1,gain:.45,lev:.74}],['amp',{gain:'+.12',mid:'+.15'}],['rev',{mix:'+.06'}]]},
+ 'page':{di:'solo',o:[['drv',{gain:'+.2',lev:'+.05'}],['amp',{mid:'+.12'}],['dly',{time:320,mix:.26,mode:1}]]},
+ 'iommi':{di:'solo',o:[['drv',{gain:'+.2'}],['amp',{gain:'+.1',mid:'+.12'}],['dbl',{time:.45,wide:.7}]]},
+ 'hetfield':{di:'hammer',o:[['eq',{},0],['wah',{pos:.6,q:.35}],['amp',{gain:'+.05',mid:'+.25',treble:'-.08'}],['dly',{time:400,mix:.26}]]},
+ 'dimebag':{di:'hammer',o:[['eq',{},0],['dbl',{time:.3,wide:.8}],['amp',{mid:'+.25'}],['dly',{time:360,mix:.24}]]},
+ 'cobain':{di:'slide',o:[['cap',{in:'+3'}],['cho',{rate:.2,depth:.6,mix:.55}],['amp',{mid:'+.15'}]]},
+ 'morello':{di:'solo',o:[['pit',{semi:12,pos:1,mix:1}],['amp',{gain:'+.06',mid:'+.1'}],['dly',{time:330,mix:.2}]]},
+ 'frusciante':{di:'solo',o:[['wah',{pos:.6,q:.3}],['drv',{voice:8,gain:.6,tone:.5,lev:.55}],['amp',{mid:'+.1'}],['dly',{time:360,mix:.18}]]},
+ 'bellamy':{di:'solo',o:[['drv',{voice:8,gain:.75,tone:.55}],['wah',{pos:.65,q:.35}],['amp',{mid:'+.15'}],['dly',{time:380,mix:.26}]]},
+ 'white':{ref:[['oct',{},0],['cap',{}]],di:'solo',o:[['oct',{d1:0,up:.95,dry:.6}],['cap',{}],['amp',{mid:'+.1'}],['dly',{time:300,mix:.16,mode:1}]]},
+ 'srv':{di:'solo',o:[['cap',{in:'+4'}],['amp',{gain:'+.15',mid:'+.15'}],['rev',{mix:'+.05'}]]},
+ 'clapton':{di:'slide',o:[['drv',{voice:9,gain:.55,tone:.4,lev:.6}],['amp',{gain:'+.1',mid:'+.1',treble:'-.2'}]]},
+ 'king':{di:'mayer',o:[['drv',{voice:1,gain:.4,lev:.7}],['amp',{gain:'+.15',mid:'+.15'}],['rev',{mix:'+.06'}]]},
+ 'knopfler':{di:'mayer',o:[['drv',{voice:4,gain:.35,lev:.65}],['amp',{mid:'+.12'}],['dly',{time:420,mix:.22}]]},
+ 's-jazz':{di:'mayer',o:[['comp',{sus:.4}],['amp',{mid:'+.15'}],['rev',{mix:'+.05'}]]},
+ 's-country':{di:'mayer',o:[['comp',{sus:.6}],['drv',{voice:4,gain:.35,lev:.68}],['dly',{time:125,mix:.34,fb:.12}]]},
+ 's-funk':{di:'mayer',o:[['drv',{voice:4,gain:.4,lev:.66}],['wah',{}],['dly',{time:360,mix:.18}]]},
+ 'e-leslie':{di:'slide',o:[['oct',{d1:.3,up:1}],['rot',{fast:1,drive:.4}]]},
+};
+const amt=(r,cat)=>{const a=r.find(b=>b.t==='amp'||b.t==='dual');return a?((cat[a.a]||{}).d||0):0},leadDi=d=>['solo','behy','hammer','slide'].includes(d);
+// Vrátí {di: ukázka, o: změny}; r = bloky základní varianty, cat = katalog aparátů podle id
+function soloPlan(id,di,r,cat){let s=SOLO[id];if(s&&s.as)s=SOLO[s.as];if(s)return s;const d=amt(r,cat),on=t=>r.find(b=>b.t===t&&b.on),amp=r.some(b=>b.t==='amp'||b.t==='dual'),dist=on('drv')||on('cap'),o=[];
+ // zvuk, který už sólový je: jen přidat
+ if(leadDi(di)&&(on('dly')||on('drv')||on('cap')))return{di,o:[...(on('drv')?[['drv',{gain:'+.12'}]]:on('cap')?[['cap',{in:'+3'}]]:[]),['amp',{gain:'+.08',mid:'+.12'}],['dly',on('dly')?{mix:'+.08'}:{time:420,mix:.24}]]};
+ if(!amp)return{di:id.startsWith('e-')?di:'slide',o:[['comp',{sus:.55}],['dly',{time:400,mix:.24}]]};
+ o.push(['dbl',{},0],['trm',{},0],['eq',{},0]);
+ if(d>7.5)o.push(...(dist?[]:[['drv',{voice:2,gain:.2,tone:.5,lev:.72}]]),['amp',{gain:'+.05',mid:'+.22',treble:'-.05',tight:'+.1'}],['dly',{time:420,mix:.28}]);
+ else if(d>3||dist)o.push(dist?(on('drv')?['drv',{gain:'+.18',lev:'+.05'}]:['cap',{in:'+4'}]):['drv',{voice:3,gain:.45,tone:.5,lev:.66}],['amp',{gain:'+.12',mid:'+.16'}],['dly',{time:400,mix:.26}]);
+ else o.push(['comp',{sus:.55}],['drv',{voice:2,gain:.6,tone:.5,lev:.62}],['amp',{gain:'+.12',mid:'+.14'}],['dly',{time:380,mix:.26}]);
+ return{di:d>7.5?'hammer':d>3||dist?'solo':'slide',o}}
+// Jedna změna: vrátí nové hodnoty bloku
+const soloVals=(t,v,set)=>FX[t].p.map((p,i)=>{const x=set[p.k];return x===undefined?v[i]:p.o?x:Math.min(p.b,Math.max(p.a,typeof x==='string'?v[i]+ +x:x))});
+if(typeof module!=='undefined'){try{applyTuning(JSON.parse(require('fs').readFileSync(__dirname+'/urovne.json')))}catch(e){}module.exports={F,rigText,soloPlan,soloVals,SOLO}}

@@ -63,7 +63,7 @@ const NAVOD=[
 ['slovnik','Slovníček pedálů','Co dělá každý pedál a jeho knoflíky',[['pedaly']]],
 ['varianty','Sloka, refrén, sólo','Čtyři verze jednoho zvuku',[
  'Během písničky nemusíš přepínat celý zvuk. Stačí varianta.',
- ['k',['Základ','Zvuk, jak je.'],['Sloka','Čistší, bez zkreslujících pedálů.'],['Refrén','O něco hlasitější a hutnější.'],['Sólo','Hlasitější, víc středů a ozvěna.']],
+ ['k',['Základ','Zvuk, jak je.'],['Sloka','Čistší, bez zkreslujících pedálů.'],['Refrén','O něco hlasitější a hutnější.'],['Sólo','Skutečné sólové nastavení podle kytaristy: jiné pedály, víc gainu a středů, často kvákadlo nebo ozvěna. Ukázka při něm hraje sólo.']],
  ['1','Klepni na variantu. Poprvé ji appka sama připraví.','Dolaď ji, jak chceš. Ostatní varianty zůstanou, jak byly.','Klepni na **Uložit**, uloží se všechny čtyři najednou.'],
  'Varianty mají společné pedály i pořadí. Liší se v tom, co je zapnuté a jak jsou nastavené knoflíky.']],
 ['ulozit','Ukládání a záloha','Ať o nic nepřijdeš',[

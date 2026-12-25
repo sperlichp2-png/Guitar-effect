@@ -14,7 +14,7 @@ const CAT=asset('katalog.json')||[];applyTuning(asset('urovne.json')||{});
 const IRN={'v30-i5':'4×12 V30 – Audix i5','v30-e935':'4×12 V30 – e935','v30-opus':'4×12 V30 – Opus 87','v30-jasny':'4×12 V30 – jasný mikrofon',mesa:'Mesa',celestion:'Celestion',eminence:'Eminence',ampeg:'Ampeg','univerzal-b':'Univerzální B','univerzal-c':'Univerzální C',uk80:'Britská osmdesátá','uk-moderni':'Britská moderní','uk-vintage':'Britská vintage',us80:'Americká osmdesátá','us-moderni':'Americká moderní 1','us-moderni-2':'Americká moderní 2','us-vintage':'Americká vintage',radio:'Rádio','uk-mistnost':'Britská – zdálky','us-mistnost':'Americká – zdálky'};
 let lib=load('lib',[]),user=load('user',[]),fav=new Set(load('fav',[])),G=load('glob',{in:0,out:-6,lite:1}),dev=load('dev',{in:'auto',out:'auto',ch:0,buf:0}),opt=load('opt',{bg:false,step:'all'}),map=load('map',[{s:'k93',a:'next'},{s:'k22',a:'next'},{s:'k20',a:'next'},{s:'k92',a:'prev'},{s:'k21',a:'prev'},{s:'k19',a:'prev'},{s:'k85',a:'byp'}]),bpm=load('bpm',120),src=load('src','auto');
 const cat={};const recat=()=>{for(const k in cat)delete cat[k];for(const c of CAT)cat[c.id]=c;for(const [id,n] of Object.entries(IRN))cat[id]={id,n,k:'ir',g:'Vestavěné reproboxy'};for(const c of lib)cat[c.id]={g:'Moje stažené',...c}};recat();
-const DEMO={brit:'Brit rock',cream:'Riff šedesátky',power:'Power akordy','pop-punk':'Pop punk',metalcore:'Metalcore',groove:'Groove metal',thrash:'Thrash',hammer:'Rychlé sólo',slide:'Zpěvné sólo',solo:'Vytahované tóny',behy:'Běhy',riff:'Rockový riff',john:'Blues',mayer:'Jemné doteky',honky:'Honky tonk',hotrod:'Hot rod',tomb:'Doom',stroke:'Rytmika',pluck:'Vybrnkávání',celestial:'Ambientní akordy',smooth:'Hladké akordy',jazz:'Jazz',lunar:'Pomalé sólo'};
+const DEMO={brit:'Brit rock',cream:'Riff šedesátky',power:'Power akordy','pop-punk':'Pop punk',metalcore:'Metalcore',groove:'Groove metal',thrash:'Thrash',hammer:'Rychlé sólo',slide:'Zpěvné sólo',solo:'Vytahované tóny',behy:'Běhy',riff:'Rockový riff',jednohlas:'Riff po jednom tónu',john:'Blues',mayer:'Jemné doteky',honky:'Honky tonk',hotrod:'Hot rod',tomb:'Doom',stroke:'Rytmika',pluck:'Vybrnkávání',celestial:'Ambientní akordy',smooth:'Hladké akordy',jazz:'Jazz',lunar:'Pomalé sólo'};
 // čím hráč hraje, platí pro všechny zvuky s blokem Red Special
 const gtr=r=>{for(const b of r)if(b.t==='rsp')b.v[0]=opt.gtr||0;return r};
 const all=()=>[...F.map(p=>({...p,f:1})),...user],byId=id=>all().find(p=>p.id===id);
@@ -29,23 +29,29 @@ function pick(id){if(dirty&&cur){const o=cl(cur);toast(`Úpravy zvuku ${o.n} jsi
 function restore(o){cur=cl(o);uid=Math.max(uid,...cur.r.map(b=>b.id+1));dirty=true;fresh(-1)}
 // ch = místo v historii, kde je zvuk beze změn (-1: žádné takové není)
 let ch=0;function fresh(c){ch=c;sel=Math.max(0,cur.r.findIndex(b=>b.t==='amp'||b.t==='dual'));hist=[cl(cur)];hi=0;draft();send();demo();footSync(1);draw();mark();if($('#stage.on'))stage()}
-let skO=0,ytO=0;function demo(){if(src==='live'||skO||ytO||tr.play){N.source(0);return}N.demo(src==='auto'?(DEMO[cur.di]?cur.di:'riff'):src);N.source(1)}
+let skO=0,ytO=0;const baseId=()=>{const p=byId(cur.id);return p?p.f?p.id:p.base||'':''},base0=()=>{const s=cur.si&&cur.sc[0];return s?cur.r.map(b=>{const x=s.r.find(q=>q.id===b.id);return x?{...b,on:x.on,v:x.v}:{...b,on:0}}):cur.r},solP=()=>soloPlan(baseId(),cur.di,base0(),cat);
+// V režimu „Ukázka podle zvuku“ hraje varianta Sólo sólo, ostatní varianty doprovod
+const demoN=()=>{if(src!=='auto')return src;const d=cur.si===3?solP().di:cur.di;return DEMO[d]?d:'riff'};
+function demo(){if(src==='live'||skO||ytO||tr.play){N.source(0);return}N.demo(demoN());N.source(1)}
 function pool(){const a=all();if(opt.step==='fav'){const f=a.filter(p=>fav.has(p.id));if(f.length)return f}if(opt.step==='user'&&user.length)return user;return a}
 const near=d=>{const l=pool(),i=l.findIndex(p=>p.id===cur.id);return l[((i<0?(d>0?-1:0):i)+d+l.length)%l.length]},step=d=>pick(near(d).id);
 function commit(){const s=JSON.stringify(cur);if(JSON.stringify(hist[hi])===s)return;dirty=true;draft();if(ch>hi)ch=-1;hist=hist.slice(0,hi+1);hist.push(JSON.parse(s));if(hist.length>60){hist.shift();ch=Math.max(-1,ch-1)}hi=hist.length-1;heads()}
 function undo(d){if(!hist[hi+d])return;hi+=d;cur=cl(hist[hi]);dirty=hi!==ch;sel=Math.min(sel,cur.r.length-1);send();draft();draw()}
 // Kam nový blok patří, když uživatel neřekne jinak
 const place=t=>{const i=cur.r.findIndex(b=>RANK[b.t]>RANK[t]);return i<0?cur.r.length:i};
-function putIn(x,i,others=1){x.id=uid++;cur.r.splice(i,0,x);cur.sc.forEach((s,k)=>s&&k!==cur.si&&s.r.push({id:x.id,on:others,v:[...x.v]}));send()}
+function putIn(x,i,others=1,quiet=0){x.id=uid++;cur.r.splice(i,0,x);cur.sc.forEach((s,k)=>s&&k!==cur.si&&s.r.push({id:x.id,on:others,v:[...x.v]}));quiet||send()}
 // ---------- varianty zvuku ----------
 function apply(t){for(const b of cur.r){const x=t.r.find(q=>q.id===b.id);if(!x)continue;x.v.forEach((v,k)=>{if(b.v[k]!==v){b.v[k]=v;param(b,k)}});if(!b.on!==!x.on)setOn(b,x.on)}}
 function variant(i){const a=amps();if(cur.sc[0])apply(cur.sc[0]);const up=(k,d)=>a&&setP(a,k,getP(a,k)+d),g=fst('rsp');
  if(g&&g.on&&i===1){setP(g,'vol',.45);return 'Sloka: čistí se staženou hlasitostí na kytaře, přesně jako to dělá Brian May.'}
  if(g&&g.on&&i===3)rsSet(g,1,2,0);
  if(i===1){for(const b of cur.r)if((b.t==='drv'||b.t==='cap')&&b.on)setOn(b,0);if(a&&(cat[a.a]||{}).d>4){up('gain',-.22);if(a.t==='dual')up('gain2',-.22)}return 'Sloka: čistší zvuk bez zkreslujících pedálů. Dolaď si ho, jak chceš.'}
- if(i===2){up('gain',.05);up('vol',.06);return 'Refrén: o něco hlasitější a hutnější. Dolaď si ho, jak chceš.'}
- if(i===3){let d=fst('dly');if(!d)putIn(d=blk('dly',{mix:.24,time:420}),place('dly'),0);else{setOn(d,1);setP(d,'mix',Math.max(.24,getP(d,'mix')))}up('vol',.1);up('mid',.08);return 'Sólo: hlasitější, víc středů a ozvěna. Dolaď si ho, jak chceš.'}}
-function scene(i){if(i===cur.si)return;const first=!cur.sc[i];let m='';cur.sc[cur.si]=snap();cur.si=i;if(first){m=i?variant(i):'';cur.sc[i]=snap()}else apply(cur.sc[i]);footSync();hist[hi]=cl(cur);draw();if($('#stage.on'))stage();if(m)toast(m,1)}
+ if(i===2){const q=SOLO[baseId()];if(q&&q.ref){doPlan(q.ref);return 'Refrén: jiné pedály než v základu. Dolaď si ho, jak chceš.'}up('gain',.05);up('vol',.06);return 'Refrén: o něco hlasitější a hutnější. Dolaď si ho, jak chceš.'}
+ if(i===3){const p=byId(cur.id),f=p&&(p.f?p:byId(p.base)),nw=doPlan(solP().o);up('vol',f&&f.sl!==undefined?f.sl:.08);return nw.length?`Sólový zvuk, zapnuto navíc: ${nw.join(', ')}. Dolaď si ho, jak chceš.`:'Sólový zvuk: víc gainu a středů. Dolaď si ho, jak chceš.'}}
+// Provede změny z plánu a vrátí názvy bloků, které předtím nehrály
+function doPlan(o){const nw=[];let add=0;for(const [t,set,on=1] of o){let b=t==='amp'?amps():cur.r.find(x=>x.t===t&&x.on)||fst(t);if(!b){if(!on||t==='amp'||t==='cap'||cur.r.length>=20)continue;b=blk(t,set);const v=b.v;putIn(b,place(t),0,1);b.v=v;b.on=1;add=1;nw.push(bname(b,cat));continue}
+  if(on&&!b.on&&t!=='amp')nw.push(bname({...b,v:soloVals(b.t,b.v,set)},cat));soloVals(b.t,b.v,set).forEach((v,k)=>{if(b.v[k]!==v){b.v[k]=v;param(b,k)}});if(t!=='amp'&&!b.on!==!on)setOn(b,on)}if(add)send();return nw}
+function scene(i){if(i===cur.si)return;const first=!cur.sc[i],d0=demoN();let m='';cur.sc[cur.si]=snap();cur.si=i;if(first){m=i?variant(i):'';cur.sc[i]=snap()}else apply(cur.sc[i]);if(!live()&&demoN()!==d0)demo();footSync();hist[hi]=cl(cur);draw();if($('#stage.on'))stage();if(m)toast(m,1)}
 // Proč zapnutí pedálu není slyšet: řekne to dřív, než to bude vypadat jako chyba
 function mute(b){const v=k=>getP(b,k);if(!on)return['Zvuk je vypnutý, proto rozdíl neslyšíš.','Zapnout',()=>start()];if(byp)return['Všechny efekty máš teď vypnuté.','Zapnout',bypass];if(opt.amp===2&&(b.t==='amp'||b.t==='dual'))return['Aparát teď appka vynechává, hraje ten tvůj.','Změnit',()=>{sop.add('dev');page('set')}];if(b.t==='cab'&&opt.amp)return['Reprobox teď appka vynechává, protože hraješ do kytarového aparátu.','Změnit',()=>{sop.add('dev');page('set')}];if(b.t==='gate')return['Noise gate jen tiší šum a brum, když nehraješ. Na tónu rozdíl neuslyšíš.'];if(!b.on)return;if(b.t==='eq'&&b.v.every(x=>Math.abs(x)<.6))return['Ekvalizér je na nule. Posuň táhla a uslyšíš ho.'];if(b.t==='vol'&&v('lev')>.97&&v('swell')<.03)return['Volume pedál je naplno. Ubírá se pruhem dole.'];if(b.t==='pit'&&v('pos')<.03&&Math.abs(v('cent'))<1)return['Whammy čeká na pohyb. Táhni prstem po pruhu pod knoflíky.'];if(ix(b,'mix')>=0&&b.t!=='cab'&&v('mix')<.03)return[`${bname(b,cat)} má Podíl na nule. Přidej ho a uslyšíš.`]}
 function toggle(b){setOn(b,!b.on);N.tick();commit();draw();const m=mute(b);if(m)toast(m[0],1,m[1],m[2])}

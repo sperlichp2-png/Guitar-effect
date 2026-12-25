@@ -15,7 +15,7 @@ const dalOk=c=>c&&Array.isArray(c.r)&&c.r.length&&c.r.length<=20&&c.r.every(b=>F
 // Převzetí stavu od druhé strany. Na telefonu u kytary změní i zvuk, a jen to, co se opravdu změnilo.
 function dalAdopt(p){if(!dalOk(p.c))return;if(JSON.stringify(p)===JSON.stringify(dalPack())){dalL=JSON.stringify(dalPack());return}const o=cur,c=p.c,same=o&&o.r.length===c.r.length&&o.lev===c.lev&&o.r.every((b,i)=>b.id===c.r[i].id&&b.t===c.r[i].t&&b.a===c.r[i].a&&b.b===c.r[i].b),nid=!o||o.id!==c.id;
  cur=c;uid=Math.max(uid,...c.r.map(b=>b.id+1));dirty=!!p.d;if(nid||!same||sel>=c.r.length)sel=Math.max(0,c.r.findIndex(b=>b.t==='amp'||b.t==='dual'));hist[hi]=cl(cur);ch=p.ch?hi:-1;
- if(!RM){if(same)c.r.forEach((b,i)=>{b.v.forEach((v,k)=>v!==o.r[i].v[k]&&param(b,k));if(!b.on!==!o.r[i].on)N.on(b.id,!!b.on)});else send();if(nid){save('cur',cur.id);demo();footSync(1)}draft()}
+ if(!RM){if(same)c.r.forEach((b,i)=>{b.v.forEach((v,k)=>v!==o.r[i].v[k]&&param(b,k));if(!b.on!==!o.r[i].on)N.on(b.id,!!b.on)});else send();if(nid){save('cur',cur.id);demo();footSync(1)}else if(o.si!==c.si&&!live()&&src==='auto')demo();draft()}
  if(byp!==!!p.b){byp=!!p.b;if(!RM)N.global(2,byp?1:0)}
  const dr=bpm!==p.bp||dOn!==p.dn||JSON.stringify(dp)!==JSON.stringify(p.dp);bpm=p.bp;dOn=p.dn;dp=p.dp;if(dr&&!RM)drumsGo();
  if(tr.play!==p.tr.play||tr.v!==p.tr.v){tr.play=p.tr.play;tr.v=p.tr.v;if(!RM)trk()}if(RM){tr.n=p.tr.n;src=p.s;srcName();[volP,wahF,tunF]=p.f}

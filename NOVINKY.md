@@ -1,3 +1,5 @@
-- **Varhany už nechrčí.** Oktáver uměl čistě jen jednotlivé tóny a akordy rozbíjel. Teď posouvá každý tón akordu zvlášť, nahoru i dolů.
-- Varhany mají měkčí rotační repro a jsou vyrovnané na hlasitost ostatních zvuků.
-- Čistší oktávu dolů má i zvuk Jack White a každý tvůj vlastní zvuk s oktáverem.
+- **Sólo je teď opravdu sólový zvuk.** Dřív jen přidalo hlasitost, středy a ozvěnu. Teď každý zvuk dostane jiné pedály a nastavení: Zakk a Hetfield kvákadlo, Slash a Angus nakopnutý aparát, Cobain chorus, Morello oktávu nahoru. Je asi o 3 dB hlasitější než základ.
+- **Ukázka hraje v Sólu sólo**, ne pořád stejný riff.
+- **Jack White je přestavěný.** Základ je riff o oktávu níž, Refrén zapne Muff a Sólo oktávu nahoru. K němu je nová ukázka Riff po jednom tónu.
+- Novou ukázku mají i Matt Bellamy a Basa z kytary.
+- Vlastní uložené zvuky zůstaly beze změny.

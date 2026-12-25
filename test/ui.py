@@ -32,7 +32,16 @@ with SP() as p:
     J("view('list');fxSet('rev',.9);commit();write(null,'Slash – můj')");assert J("user[user.length-1].base")=='slash' and not g.is_visible('#org');J("fxSet('rev',.1);commit()");g.click('#org');assert g.locator('#bs .op').count()==2;sh('o3');g.locator('#bs .op').first.click();assert NM()=='Slash – můj' and abs(J("getP(fst('rev'),'mix')")-.9)<.001;J("fxSet('rev',.1);commit()");g.click('#org');g.locator('#bs .op').nth(1).click();assert NM()=='Slash' and J('user.length')==1
     J("user=[];save('user',user);dirty=false;pick('slash')")
     # varianty
-    J("dirty=false;pick('zakk')");v=J("getP(amps(),'vol')");g.click('[data-sc="3"]');assert abs(J("getP(amps(),'vol')")-v-.1)<.01 and J("fst('dly').on")==1;g.click('[data-sc="0"]');assert abs(J("getP(amps(),'vol')")-v)<.001 and J("(fst('dly')||{on:0}).on")==0;g.click('[data-sc="1"]');assert J("cur.r.every(b=>b.t!=='drv'&&b.t!=='cap'||!b.on)");g.click('[data-sc="0"]');assert J("cur.r.some(b=>(b.t==='drv'||b.t==='cap')&&b.on)")
+    J("dirty=false;pick('zakk')");v=J("getP(amps(),'vol')");g.click('[data-sc="3"]');assert J("getP(amps(),'vol')")>v and J("fst('dly').on")==1 and J("fst('wah').on")==1 and J("demoN()")=='hammer';g.click('[data-sc="0"]');assert abs(J("getP(amps(),'vol')")-v)<.001 and J("(fst('dly')||{on:0}).on")==0;g.click('[data-sc="1"]');assert J("cur.r.every(b=>b.t!=='drv'&&b.t!=='cap'||!b.on)");g.click('[data-sc="0"]');assert J("cur.r.some(b=>(b.t==='drv'||b.t==='cap')&&b.on)")
+    # Sólo u všech továrních zvuků: stejné jako v tools/sola.js (podle něj je změřená hlasitost), návrat na základ nic nezanechá
+    import subprocess as _sp
+    SO=json.loads(_sp.check_output(['node','-e',"const {solo,F}=require('./tools/sola.js');console.log(JSON.stringify(Object.fromEntries(F.map(p=>{const s=solo(p);return[p.id,[s.di,s.r.map(b=>[b.t,b.on?1:0,b.v.map(x=>+x.toFixed(3))])]]}))))"],text=True,cwd=os.path.dirname(os.path.abspath(__file__))+'/..'))
+    RG="cur.r.map(b=>[b.t,b.on?1:0,b.v.map(x=>+x.toFixed(3))])"
+    for i_,(d_,r_) in SO.items():
+        J("i=>{dirty=false;pick(i)}",i_);z_=J(RG);n_=J('demoN()');J("scene(3)");q_=J(RG);assert J('demoN()')==d_,(i_,d_)
+        if z_[0][0]=='rsp': q_[0][2][0]=r_[0][2][0]
+        assert q_==r_,(i_,q_,r_);assert q_!=z_;J("scene(0)");assert [x for x in J(RG) if x[1] or x in z_]==[x for x in z_ if x[1] or x in z_] and J('demoN()')==n_,i_
+    J("dirty=false;pick('white');scene(2)");assert J("[fst('oct').on,fst('cap').on]")==[0,1];J("scene(3)");assert J("[fst('oct').on,fst('cap').on,getP(fst('oct'),'up')>.9]")==[1,1,True];J("scene(0)");assert J("[fst('oct').on,fst('cap').on]")==[1,0]
     # pedály: výběr, sešlápnutí, tažení
     J("dirty=false;pick('zakk')");g.click('.seg [data-v=board]');sh(3);T=lambda i:g.locator('#gr .pd').nth(i).bounding_box();a=T(0);g.mouse.click(a['x']+40,a['y']+30);assert J('sel')==0 and J('cur.r[0].on')==1;g.wait_for_timeout(500);J("document.querySelector('main').scrollTop=0");a=T(0);g.mouse.click(a['x']+40,a['y']+95);assert J('cur.r[0].on')==0 and 'tiší šum' in g.inner_text('#toast span');J("toggle(cur.r[0]);putIn(blk('eq'),1);toggle(cur.r[1]);toggle(cur.r[1])");assert 'na nule' in g.inner_text('#toast span');J("dirty=false;pick('zakk')")
     J("document.querySelector('main').scrollTop=0");a=T(0);c=T(2);o=J('cur.r.map(b=>b.t).join()');g.mouse.move(a['x']+20,a['y']+80);g.mouse.down();g.wait_for_timeout(450);g.mouse.move(c['x']+30,c['y']+50,steps=5);g.mouse.up();assert J('cur.r.map(b=>b.t).join()')!=o;print(o,'->',J('cur.r.map(b=>b.t).join()'))
@@ -44,7 +53,7 @@ with SP() as p:
     # ukládání
     g.click('#sav');g.fill('#dlg input','Můj Slash');g.click('#dy');assert J('user.length')==1 and not J('dirty');J("fxSet('dly',.3);commit()");g.click('#sav');assert g.is_visible('#bs');g.locator('#bs .op').nth(1).click();g.fill('#dlg input','Můj Slash');g.click('#dy');assert 'přepsat' in g.inner_text('#dw') and J('user.length')==1;g.click('#dn');assert J('dirty')
     g.click('#sav');g.locator('#bs .op').first.click();assert not J('dirty') and J("user[0].r.some(b=>b.t==='dly')");J("dirty=false;pick('may')");J("pick(user[0].id)");assert NM()=='Můj Slash'
-    v=J("getP(amps(),'vol')");g.click('nav [data-p=rig]');J("view('list')");g.click('[data-sc="3"]');J("write(user[0],user[0].n);dirty=false;pick('may');pick(user[0].id)");assert J('cur.si')==0 and abs(J("getP(amps(),'vol')")-v)<.001;g.click('[data-sc="3"]');assert J("getP(amps(),'vol')")>v+.05
+    v=J("getP(amps(),'vol')");g.click('nav [data-p=rig]');J("view('list')");g.click('[data-sc="3"]');J("write(user[0],user[0].n);dirty=false;pick('may');pick(user[0].id)");assert J('cur.si')==0 and abs(J("getP(amps(),'vol')")-v)<.001;g.click('[data-sc="3"]');assert J("getP(amps(),'vol')")>v+.01
     # výbava
     g.click('nav [data-p=lib]');sh(6);assert g.locator('#p-lib .it').count()==J("REC.amp.length");g.fill('#p-lib input','jcm800');g.locator('#p-lib .it button').first.click();print('pouzit',J('cur.r.map(b=>b.a).join()'))
     J("lt='get';library()");J("t3.key='t3k_pub_x';library();t3open('nam','')");u=[x for x in J('LOG') if x[0]=='auth'][-1][1]
