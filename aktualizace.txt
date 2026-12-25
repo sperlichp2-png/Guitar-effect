@@ -1,0 +1,22 @@
+INFO  pred: versionCode=38 minSdk=29 targetSdk=34 38|1.0.38
+INFO  priprava 0
+OK    najde novou verzi
+OK    ukaze novinky
+OK    poskozeny soubor odmitne
+OK    cizi podpis odmitne
+OK    po restartu si pamatuje, ze je nova verze
+INFO  dotazy ['/latest', '/web', '/releases/download/v1.0.9999/aparatove-studio.apk'] Povol instalaci z tohoto zdroje a vrať se. Instalace se pak otevře sama.
+OK    stahne po restartu i kdyz GitHub odmita dotazy
+INFO  navrchu topResumedActivity=ActivityRecord{1d638e4 u0 com.android.settings/.spa.SpaActivity t9}
+OK    otevre nastaveni povoleni
+INFO  povoleno klepnutim na Allow from this source
+INFO  appka po povoleni bezi True REQUEST_INSTALL_PACKAGES: allow
+INFO  navrchu topResumedActivity=ActivityRecord{d6eead9 u0 com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity t9}
+OK    po navratu se instalator otevre sam
+INFO  v instalatoru klepnuto na Update
+OK    nainstalovano pres starsi: versionCode=9999 minSdk=29 targetSdk=34
+INFO  po instalaci Open
+OK    zvuky zustaly
+OK    appka vi, ze je nova
+OK    ohlasi aktualizaci
+chyb 0

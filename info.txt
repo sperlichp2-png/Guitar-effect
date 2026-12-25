@@ -1,0 +1,4 @@
+Physical size: 1080x2400
+7144
+        TOTAL   103360    58512    19312      421   220424    43926    35112     4401
+           TOTAL PSS:   103360            TOTAL RSS:   220424       TOTAL SWAP PSS:      421

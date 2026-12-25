@@ -1,0 +1,95 @@
+OK    jazyk podle telefonu: en|I just want to listen for now|Settings
+INFO      4 s snimek 0-anglicky za 3.3 s, okno odpovida: True
+OK    prepnuti do cestiny
+OK    uvitani pri prvnim spusteni
+INFO     13 s snimek 1-uvitani za 2.8 s, okno odpovida: True
+INFO     22 s snimek 2-poslech za 3.7 s, okno odpovida: True
+OK    vlastni pisma
+OK    textury
+INFO     27 s snimek 3-pedaly za 2.7 s, okno odpovida: True
+INFO     32 s snimek 4-ladeni za 3.4 s, okno odpovida: True
+INFO     37 s snimek 5-podium za 3.3 s, okno odpovida: True
+INFO     44 s snimek 6-vybava za 4.9 s, okno odpovida: True
+INFO     48 s snimek 7-nastaveni za 1.9 s, okno odpovida: True
+INFO     54 s snimek 8-seznam za 3.6 s, okno odpovida: True
+INFO  snimku za sekundu, nejdelsi mezera ms: [9, 300]
+OK    zvuk bezi
+OK    prepnuti 90 zvuku, ticho u [], zatez 0.01 az 0.79
+OK    zadny soubor nechybi
+OK    vypnuti reproboxu meni zvuk o 7 dB
+OK    knoflik vysky meni zvuk o 12 dB
+OK    minuta ukazky, vypadky 0, xruns 2, zatez 0.43, jadro 1, rychle 0
+OK    nahravani bezi
+OK    nahravka ulozena: {"n":"Zkouska","s":3.1599999999999997,"u":"content://media/external_primary/audio/media/1000000019","d":"content://media/external_primary/audio/media/1000000020"}
+OK    rozbaleni skladby
+OK    delka skladby 151680
+OK    skladba hraje zpomalene
+OK    stazeni bedny z GitHubu: [["import","{\"id\":\"u:26114453-101_Dtar_Parlor-_ir.wav\",\"n\":\"Zkusebni bedna\",\"k\":\"ir\",\"t\":0,\"src\":\"test\"}"]]
+OK    stazeni aparatu .nam: [["import","{\"id\":\"u:ba7e331c-c.nam\",\"n\":\"Zkusebni aparat\",\"k\":\"amp\",\"t\":-4.408540725708008,\"src\":\"test\"}"]]
+OK    stazeni modelu A2: [["import","{\"id\":\"u:fb05c4fc-j.nam\",\"n\":\"Zkusebni A2\",\"k\":\"amp\",\"t\":4.180135250091553,\"src\":\"test\"}"]]
+OK    prihlasovaci klice
+OK    bici
+OK    looper
+OK    zivy vstup z mikrofonu:  {'on': 1, 'lost': 0, 'live': 1, 'lat': 180.273, 'xruns': 1, 'drops': 12, 'burst': 960, 'fast': 0, 'mmap': 0, 'in': 0.000321113, 'im': 0.000321113, 'out': 8.18624e-11, 'cpu': 0.120408, 'cpuMax': 3.74331, 'core': 1, 'big': 0, 'c1': 0.000244141, 'c2': 0.000244141, 'test': 0, 'testMs': 0, 'ls': 0, 'll': 0, 'lp': 0, 'lt': 0, 'lm': 0, 'beat': -1, 'tp': 75263, 'tt': 151680, 'tr': 0, 'rec': 0, 'sm': 0, 'sl': 0, 'sp': -6434}
+OK    chybejici soubor ohlasen
+OK    rychly seznam zvuku
+OK    skola bez kytary bezi s naskokem
+INFO    293 s snimek 10-skola za 3.3 s, okno odpovida: True
+OK    priklad zni po odpocitani
+OK    lekce hraje strunu E: [82.1, 82.6, 82.3, 82.8, 82.2, 83.0]
+INFO    304 s snimek 11-lekce za 1.7 s, okno odpovida: True
+INFO  vypadky po 2 s [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+OK    20 s cviceni pres aparat, vypadky 0, zatez 0.60
+OK    hrani s bicimi
+OK    zavreni skoly zastavi cviceni
+OK    lekce blues
+OK    lekce t-intervaly
+OK    lekce jmay
+OK    lekce sweep
+OK    podkres spocitany za 7.6 s
+OK    podkres hraje
+INFO    349 s snimek 12-podkres za 3.5 s, okno odpovida: True
+OK    transpozice podkresu
+OK    15 s s podkresem, vypadky 0, zatez 0.35
+OK    Red Special hraje
+OK    prepinani snimacu, vypadky 0, zatez 0.33
+INFO    389 s snimek 14-red-special za 2.0 s, okno odpovida: True
+OK    hlasitost nohou: pata 1.02326e-20, spicka True
+OK    kvakadlo nohou, vypadky 0
+INFO  hledani pedalu ["Hledám Bluetooth MIDI pedál…"]
+OK    hledani Bluetooth pedalu odpovi
+OK    server pro tablet: ['10.0.2.16', '10.0.2.15']
+INFO    427 s snimek 15-tablet za 3.9 s, okno odpovida: True
+OK    stranka pro tablet
+OK    bez kodu nic
+OK    zmena z tabletu, odezva 713 ms
+OK    vypnuti z tabletu
+OK    zapnuti z tabletu
+INFO    433 s snimek 16-tma za 0.3 s, okno odpovida: True
+OK    tablet odpojeny
+INFO  youtube hraje None nacteny 1 stav -1 cas 0 delka 235 chyby ["{\"e\":150}","{\"e\":150}","{\"e\":150}"] text YouTube tohle video uvnitř appky nepustí. V aplikaci YouTube hrát může, kytara přitom poběží dál.
+
+Otevřít v YouTube
+OK    youtube appku pozna
+OK    prehravac YouTube se nacte
+INFO    489 s snimek 13-youtube za 0.6 s, okno odpovida: True
+OK    zavreni prehravace
+OK    sdileni z YouTube prida video
+INFO  nazev Wild Majestic Metal | Guitar Backing Track Jam in E Minor
+OK    appka po videu bezi
+OK    transponovana skladba hraje
+OK    stranka rig
+OK    stranka lib
+OK    stranka too
+OK    stranka sko
+OK    stranka set
+OK    appka nespadla
+chyb zatim 0
+OK    prepnuti do nemciny v nastaveni
+OK    po prepnuti zustal zvuk a neni uvitani
+OK    po prepnuti jazyka hraje dal
+INFO    512 s snimek 16-nemecky za 3.0 s, okno odpovida: True
+OK    zpatky do cestiny
+INFO    518 s snimek 9-pruvodce za 1.4 s, okno odpovida: True
+OK    pruvodce bez karty vrati ukazku
+chyb 0
