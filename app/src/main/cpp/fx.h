@@ -249,15 +249,57 @@ struct Rotary : Fx {                                      // rychle 0/1, podíl,
     }
 };
 struct Ring : Fx { Lfo l; void run(float *L, float *R, int n, bool &st) override { float hz = 20 * std::pow(100.f, p[0]); for (int i = 0; i < n; i++) { float s = fsin(l.step(hz)) * 1.3f; L[i] = L[i] * (1 - p[1]) + L[i] * s * p[1]; R[i] = R[i] * (1 - p[1]) + R[i] * s * p[1]; } } };
+// Oktávy pro celé akordy. Dělič kmitočtu by složky akordu smíchal a chrčel, proto se signál rozloží na úzká pásma. Pásma kolem každé
+// složky tvoří skupinu a celá se otočí o fázi svého nejsilnějšího pásma: plnou (oktáva nahoru), nebo zpět o polovinu a tři čtvrtiny (dolů).
 struct Octaver : Fx {                                     // −1, −2, +1, přímý signál
-    Biquad f1, f2, o1, o2, uh; float env = 0; bool s = false, h1 = false, h2 = false; Octaver() { f1.lp(260, .7, SR); f2.lp(260, .7, SR); o1.lp(420, .7, SR); o2.lp(260, .7, SR); uh.hp(180, .7, SR); }
+    static constexpr int K = 108, D = 4, H = 16; static constexpr float SD = SR / D;
+    float cr[K], ci[K], g[K], or_[K], oi[K], xr[3][K] = {{0}}, xi[3][K] = {{0}}, m[K] = {0}, er[K] = {0}, ei[K] = {0}, hr[K] = {0}, hi[K] = {0}, qr[K] = {0}, qi[K] = {0}, s1[K], s2[K];
+    int now[K] = {0}, was[K] = {0}, ph = 0, c = 0; Biquad dn[3], up[3];
+    Octaver() {
+        double th = 0, w0 = 0;
+        for (int k = 0; k < K; k++) {
+            float f = 229 * (std::exp((1.7f + k * .2f) / 9.26f) - 1), bw = std::max(11.f, .22f * (24.7f + .108f * f)), r = std::exp(-2 * (float) PI * bw / SD), w = 2 * (float) PI * f / SD;
+            cr[k] = r * std::cos(w); ci[k] = r * std::sin(w); g[k] = 1 - r; s1[k] = s2[k] = 1; now[k] = was[k] = k;
+            // sousední pásma dostanou stejnou fázi v okamžiku největší odezvy, jinak by se v součtu odečetla
+            th += (w - w0) * 2 / (2 * PI * bw / SD); w0 = w; float v = .2f / 9.26f * (f + 229) / bw * 2.05f; or_[k] = v * (float) std::cos(th); oi[k] = -v * (float) std::sin(th);
+        }
+        const float q[3] = {.518f, .707f, 1.93f}; for (int i = 0; i < 3; i++) { dn[i].lp(4600, q[i], SR); up[i].lp(5200, q[i], SR); }
+    }
+    void groups() {                                       // ke každému pásmu najde nejsilnější pásmo jeho skupiny
+        int p = -1, lo = 0; for (int k = 0; k < K; k++) was[k] = now[k];
+        for (int k = 0; k < K; k++) if ((k == 0 || m[k] >= m[k - 1]) && (k == K - 1 || m[k] > m[k + 1])) {
+            int b = 0; if (p >= 0) { b = p; for (int j = p; j <= k; j++) if (m[j] < m[b]) b = j; for (int j = lo; j < b; j++) now[j] = p; lo = b; }
+            int o = was[k]; if (o != k && hr[o] * hr[k] + hi[o] * hi[k] < 0) { s1[k] = -s1[k]; hr[k] = -hr[k]; hi[k] = -hi[k]; }
+            if (o != k && qr[o] * qr[k] + qi[o] * qi[k] < 0) { s2[k] = -s2[k]; qr[k] = -qr[k]; qi[k] = -qi[k]; }
+            p = k;
+        }
+        if (p >= 0) for (int j = lo; j < K; j++) now[j] = p;
+    }
+    float bands(float x) {
+        const float a1 = p[0], a2 = p[1], au = p[2] * .55f; float yr[K], yi[K], tr[K], ti[K];
+        for (int k = 0; k < K; k++) {
+            float r = x * or_[k], i = x * oi[k];
+            for (int n = 0; n < 3; n++) { float a = g[k] * r + cr[k] * xr[n][k] - ci[k] * xi[n][k], b = g[k] * i + cr[k] * xi[n][k] + ci[k] * xr[n][k]; xr[n][k] = r = a; xi[n][k] = i = b; }
+            yr[k] = r; yi[k] = i; float w = std::sqrt(r * r + i * i) + 1e-12f, e = r / w, f = i / w; m[k] = w;
+            // poloviční fáze: odmocnina, znaménko se překlopí při průchodu zápornou poloosou, takže běží plynule
+            s1[k] = e < 0 && (f < 0) != (ei[k] < 0) ? -s1[k] : s1[k]; er[k] = e; ei[k] = f;
+            float a = s1[k] * std::sqrt(std::max(0.f, .5f + .5f * e)), b = (f < 0 ? -s1[k] : s1[k]) * std::sqrt(std::max(0.f, .5f - .5f * e));
+            s2[k] = a < 0 && (b < 0) != (hi[k] < 0) ? -s2[k] : s2[k]; hr[k] = a; hi[k] = b;
+            qr[k] = s2[k] * std::sqrt(std::max(0.f, .5f + .5f * a)); qi[k] = (b < 0 ? -s2[k] : s2[k]) * std::sqrt(std::max(0.f, .5f - .5f * a));
+        }
+        if (c == 0) groups();
+        for (int k = 0; k < K; k++) {                     // otočení skupiny: e·au + konj(h)·a1 + konj(e)·q·a2
+            tr[k] = au * er[k] + a1 * hr[k] + a2 * (er[k] * qr[k] + ei[k] * qi[k]); ti[k] = au * ei[k] - a1 * hi[k] + a2 * (er[k] * qi[k] - ei[k] * qr[k]);
+        }
+        float o = 0, t = (c + 1) / (float) H; if (++c == H) c = 0;
+        for (int k = 0; k < K; k++) { int a = was[k], b = now[k]; o += yr[k] * (tr[a] + t * (tr[b] - tr[a])) - yi[k] * (ti[a] + t * (ti[b] - ti[a])); }
+        return o;
+    }
     void run(float *L, float *R, int n, bool &st) override {
         toMono(L, R, n, st);
         for (int i = 0; i < n; i++) {
-            float x = L[i], y = f2.run(f1.run(x)); env += (std::fabs(y) - env) * (std::fabs(y) > env ? .02f : .0006f); float t = env * .25f;
-            if (!s && y > t) { s = true; h1 = !h1; if (h1) h2 = !h2; } else if (s && y < -t) s = false;
-            float a = o1.run((h1 ? 1.f : -1.f) * env * 1.6f), b = o2.run((h2 ? 1.f : -1.f) * env * 1.7f), u = uh.run(std::fabs(x)) * 2.f;
-            L[i] = p[3] * x + p[0] * a + p[1] * b + p[2] * u;
+            float x = L[i], y = dn[2].run(dn[1].run(dn[0].run(x))), z = 0; if (++ph == D) { ph = 0; z = bands(y) * D; }
+            L[i] = p[3] * x + up[2].run(up[1].run(up[0].run(z)));
         }
         fromMono(L, R, n, st);
     }

@@ -94,7 +94,7 @@ G='Nálady a efekty';
 P('e-ambient',G,'Ambient plocha','Pozvolný náběh a nekonečný prostor.','celestial',[blk('vol',{swell:.5}),blk('comp',{sus:.6}),am('fender-twin-normal'),cb(FEN),dl(600,.45,{fb:.6,mode:3}),rv(4,.55,{dec:.7})],'swell');
 P('e-shimmer',G,'Shimmer','Vysoké oktávy v dozvuku.','lunar',[blk('comp',{sus:.4}),am('fender-princeton-cisty',{gain:.55}),cb(FEN),dl(480,.25),rv(4,.5,{dec:.6})],'worship');
 P('e-pozpatku',G,'Pozpátku','Echo hrající obráceně.','solo',[dv(4,.4,.5,.6),am('vox-ac15-nastaveni-1',{gain:.55}),cb(VOX),dl(700,.6,{mode:5,fb:.2}),rv(1,.25)],'');
-P('e-leslie',G,'Varhany','Oktávy a rotační repro.','smooth',[blk('comp',{sus:.7}),blk('oct',{d1:.5,up:.6,dry:.6}),am('rockman-xpr-cisty'),blk('rot',{fast:1,mix:1,drive:.35}),rv(2,.2)],'hammond');
+P('e-leslie',G,'Varhany','Oktávy a rotační repro.','smooth',[blk('comp',{sus:.55}),blk('oct',{d1:.6,up:.8,dry:.45}),am('rockman-xpr-cisty',{gain:.4}),blk('rot',{fast:1,mix:1,drive:.1}),rv(2,.2)],'hammond');
 P('e-akustika',G,'Akustická kytara','Elektrika jako akustika, rovnou bez aparátu.','pluck',[blk('comp',{sus:.35}),blk('aco'),blk('cho',{rate:.15,depth:.25,mix:.2}),rv(2,.18)],'acoustic');
 P('e-basa',G,'Basa z kytary','Oktáva dolů bez přímého signálu.','riff',[blk('comp',{sus:.6}),blk('pit',{semi:-12,pos:1,mix:1}),am('mesa-mark-iib-cisty',{gain:.55,bass:.6}),cb(GRB,{high:3500})],'bass');
 P('e-robot',G,'Robot','Ring modulátor a lo-fi.','riff',[blk('rng',{freq:.45,mix:.6}),blk('lof',{bits:.4,rate:.45}),am('marshall-jcm900-kanal-a-gain-6'),cb(V30),dl(250,.2)],'noise');

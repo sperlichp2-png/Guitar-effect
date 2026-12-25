@@ -1,5 +1,3 @@
-- **Ovládání z tabletu nebo druhého telefonu:** telefon nech u kytary na zemi. V Nastavení → Ovládat z tabletu nebo jiného telefonu ukáže kód, tablet ho načte a otevře stejné ovládání v prohlížeči. Nic se na něj neinstaluje. Stačí společná Wi-Fi nebo hotspot, internet není potřeba.
-- **Displej u kytary jde ztmavit**, šetří to baterii a zvuk hraje dál.
-- **Doporučené vybavení:** v Nastavení i v Návodu je seznam s cenami, odkazy, obrázkem zapojení a odškrtáváním. Je v něm i bezpečné napájení na dlouhé hraní.
-- **Angličtina a němčina:** celá appka včetně školy a návodu. Přepneš je v Nastavení → Jazyk, tóny se anglicky píšou B místo H.
-- Na tabletu je seznam zvuků a pedály vedle sebe.
+- **Varhany už nechrčí.** Oktáver uměl čistě jen jednotlivé tóny a akordy rozbíjel. Teď posouvá každý tón akordu zvlášť, nahoru i dolů.
+- Varhany mají měkčí rotační repro a jsou vyrovnané na hlasitost ostatních zvuků.
+- Čistší oktávu dolů má i zvuk Jack White a každý tvůj vlastní zvuk s oktáverem.
