@@ -23,7 +23,7 @@ for h in (82.41,123.47,164.81,196,246.94,329.63): J('h=>{window.HZ=h}',h);g.wait
 sh('t1b');print('struny',g.locator('.sts b.on').count(),J('src'),J('!!skT'),g.inner_text('#les .hd b'));assert g.locator('.sts b.on').count()==6;J("window.HZ=0;onNative('back','')");assert g.inner_text('#les .hd b')=='Em a Am'
 J("skV=[];minTool(['Em','Am'])");g.locator('#les >> text=Start').click();g.wait_for_timeout(3300);J("HT='1,2,3'");g.wait_for_timeout(250);assert g.inner_text('#les .big')=='3';sh('t2');J("skT.off()")
 J("skV=[];bendTool()");g.locator('#les >> text=Zkusit').click();J('window.HZ=293.66*Math.pow(2,2/12)');g.wait_for_timeout(700);assert '1 z 5' in g.inner_text('#les .ctr');sh('t3');J("skT.off();window.HZ=0")
-J("skV=[];neckTool()");sh('t4');J("skT.off();src='auto';skV=[];neckTool()");sh('t5');k=J('[...document.querySelectorAll("#les .ans button")].length');assert k==4
+exec(open(os.path.dirname(os.path.abspath(__file__))+'/ui_hmatnik.py').read())
 J("skV=[];skLeave()");assert not g.is_visible('#les') and J('skO')==0
 # dnešní cvičení
 g.click('nav [data-p=sko]');sh('s5');g.locator('.skh .btn').nth(1).click();g.locator('#bs .op').first.click();assert g.is_visible('#plan');n=J('plan.s.length');sh('s6')

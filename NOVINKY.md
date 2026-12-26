@@ -1,5 +1,6 @@
-- **Sólo je teď opravdu sólový zvuk.** Dřív jen přidalo hlasitost, středy a ozvěnu. Teď každý zvuk dostane jiné pedály a nastavení: Zakk a Hetfield kvákadlo, Slash a Angus nakopnutý aparát, Cobain chorus, Morello oktávu nahoru. Je asi o 3 dB hlasitější než základ.
-- **Ukázka hraje v Sólu sólo**, ne pořád stejný riff.
-- **Jack White je přestavěný.** Základ je riff o oktávu níž, Refrén zapne Muff a Sólo oktávu nahoru. K němu je nová ukázka Riff po jednom tónu.
-- Novou ukázku mají i Matt Bellamy a Basa z kytary.
-- Vlastní uložené zvuky zůstaly beze změny.
+- **Nový kurz Tóny na krku** v Kytarové škole. Deset krátkých kroků: každý vysvětlí jednu souvislost (tečky, oktávy, posunutá struna H, pátý a dvanáctý pražec) a hned tě z ní vyzkouší.
+- **Když se spleteš, appka ukáže cestu** k tónu od místa, které už umíš, a otázka se za chvíli vrátí.
+- **Trénink** vybírá tóny, které ti nejdou nebo je čas je zopakovat. Barevná mapa krku ukazuje, co už umíš.
+- **Prozkoumat krk:** klepni na kterékoli místo a uvidíš a uslyšíš, s čím souvisí.
+- S připojenou kytarou můžeš na otázky „kde je“ odpovídat hraním.
+- Kurz nahradil dřívější trenér hmatníku.

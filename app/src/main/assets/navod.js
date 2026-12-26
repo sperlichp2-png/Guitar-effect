@@ -81,7 +81,7 @@ const NAVOD=[
 ['Nástroje',[
 ['skola','Kytarová škola','Lekce, tabulatury, videa a teorie',[
  ['-','Lekce jdou od nuly po styl tvých oblíbených kytaristů. Začít můžeš kdekoli, pořadí je jen doporučení.','**Poslechnout** zahraje cvičení nahranou skutečnou kytarou přes tvůj aparát.','**Hrát s bicími** odpočítá čtyři doby a ukazuje, kde právě jsi. S připojenou kytarou změří, kolik úderů jsi trefil a jak moc kolísáš.','**Po jednom tónu** čeká, dokud nezahraješ správný tón. Bez tempa a bez stresu.'],
- ['k',['Tempo','Začni tam, kde to zahraješ bez chyby. Appka sama nabídne o pět víc, když ti to jde.'],['Zvuk k lekci','Aparát, který se ke cvičení hodí. Tvůj zvuk se po zavření lekce vrátí.'],['Umím to','Označí lekci. Za den, tři dny, týden a dál ji appka nabídne k opakování.'],['Dnešní cvičení','Střídá novou látku a opakování po pár minutách.'],['Videa','Otevřou se v YouTube. Vybíral jsem je podle názvu, autora a popisu.']],
+ ['k',['Tempo','Začni tam, kde to zahraješ bez chyby. Appka sama nabídne o pět víc, když ti to jde.'],['Zvuk k lekci','Aparát, který se ke cvičení hodí. Tvůj zvuk se po zavření lekce vrátí.'],['Umím to','Označí lekci. Za den, tři dny, týden a dál ji appka nabídne k opakování.'],['Dnešní cvičení','Střídá novou látku a opakování po pár minutách.'],['Tóny na krku','Deset kroků, které tě naučí poznat každý tón. Každý ukáže jednu souvislost a vyzkouší tě z ní. Co zapomínáš, to se vrací v tréninku.'],['Videa','Otevřou se v YouTube. Vybíral jsem je podle názvu, autora a popisu.']],
  ['>','Otevřít školu','sko']]],
 ['tun','Ladička','Běžné ladění E A D G H e',[
  ['1','Zapni zvuk a přepni na kytaru.','Zahraj jednu strunu a nech ji znít.','Dolaď ji, dokud ručka není v zeleném pruhu a nepíše **Sedí**.'],

@@ -237,10 +237,10 @@ const SKOLA=[
   ok:'Tempo 150 samými údery dolů, rozptyl pod 25 ms.'}]],
 ['hla','Hmatník a ucho','Přestaneš hledat a začneš slyšet',[
  {id:'noty',t:'Noty na tlustých strunách',g:'Najdeš kterýkoli power akord bez počítání.',m:8,z:'s-cisty',u:'govan',to:'hmatnik',
-  h:['Celé tóny jsou po dvou pražcích. Jen mezi **E a F** a mezi **H a C** je pražec jediný.','Tečky na hmatníku ti drží G, A, H na struně E a C, D, E na struně A.','Na dvanáctém pražci začíná všechno znovu.','Dvě minuty denně v Trenérovi hmatníku nahradí hodiny biflování.'],
+  h:['Celé tóny jsou po dvou pražcích. Jen mezi **E a F** a mezi **H a C** je pražec jediný.','Tečky na hmatníku ti drží G, A, H na struně E a C, D, E na struně A.','Na dvanáctém pražci začíná všechno znovu.','Kurz Tóny na krku tě to naučí po krocích a sám ti vrátí, co zapomínáš.'],
   p:['V Česku je H tón pod C a B je o půltón níž. V anglických materiálech se místo H píše B.'],
   ex:[{n:'Struna E',b:60,c:100,r:0,t:"'E 4:6.0 'F 6.1 'G 6.3 'A 6.5 | 'H 6.7 'C 6.8 'D 6.10 'E 6.12"},{n:'Struna A',b:60,c:100,r:0,t:"'A 4:5.0 'H 5.2 'C 5.3 'D 5.5 | 'E 5.7 'F 5.8 'G 5.10 'A 5.12"}],
-  ok:'Dvacet správných odpovědí za minutu.'},
+  ok:'V kurzu Tóny na krku máš hotové kroky 1 až 4.'},
  {id:'mapa',t:'Stejný tón po celém krku',g:'Z jednoho tónu najdeš všechny ostatní.',m:8,z:'s-cisty',u:'govan',to:'hmatnik',
   h:['Od struny E o dvě struny a dva pražce výš je stejný tón o oktávu výš.','Od struny A to platí taky. Od strun D a G jsou to dvě struny a **tři** pražce.','Vyber si jeden tón denně a najdi ho na všech strunách.','Říkej jeho jméno nahlas.'],
   p:['Struna H je naladěná o kousek blíž, proto ten pražec navíc.'],

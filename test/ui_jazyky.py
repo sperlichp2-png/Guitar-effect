@@ -46,7 +46,12 @@ with SP() as p:
         chk(f'navod{y}')
     J("shut()");J("page('sko')");w(100);chk('skola');J("SK.from='zac';schoolPage();document.querySelectorAll('#p-sko details').forEach(d=>d.open=true)")
     for y in range(0,20): J("y=>document.querySelector('main').scrollTop=y*600",y);chk(f'skola{y}')
-    for f in ('chordTool()','minTool()','bendTool()','neckTool()','tuneTool()','planSheet()'): J(f);w(60);chk('sk-'+f[:-2]);J("shut()")
+    for f in ('chordTool()','minTool()','bendTool()','krHome()','krFree()','tuneTool()','planSheet()'): J(f);w(60);chk('sk-'+f[:-2]);J("shut()")
+    J("for(let i=1;i<=10;i++)KM.ok[i]=1;KM.e={strh:9}");J('krHome()');chk('kr-home');J('skBack()')
+    for i in range(1,11):
+        for k in range(J(f'KRK[{i-1}].sl.length')): J("([i,k])=>{krStep(i);for(let j=0;j<k;j++)document.querySelector('#les .btn.pri').click()}",[i,k]);w(30);chk(f'kr{i}-{k}');J('skBack()')
+        for r in range(3): J(f'krRun({i},12)');w(30);chk(f'krz{i}-{r}');J("[...document.querySelectorAll('#les .btn')].filter(b=>b.textContent&&b.parentElement.className==='row').pop()?.click()");w(30);chk(f'kre{i}-{r}');J('skBack()')
+    J('for(let s=1;s<=6;s++)for(let f=0;f<22;f++)for(const l of krLinks(s,f))T(l.t);for(const k in KRE)T(KRE[k][0])')
     J("CHX=Object.keys(CH)");[(J("c=>chordTool([c])",c),w(15)) for c in J('CHX')];J("shut()")
     for l in J("LEK.map(l=>l.id)"):
         J("l=>lesson(l)",l);w(40);J("document.querySelectorAll('#les details').forEach(d=>d.open=true)")

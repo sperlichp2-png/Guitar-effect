@@ -3021,3 +3021,146 @@ Riff po jednom tónu	Single-note riff	Riff Ton für Ton
 Refrén: jiné pedály než v základu. Dolaď si ho, jak chceš.	Chorus: different pedals than in the main sound. Adjust it as you like.	Refrain: andere Pedale als in der Basis. Stell ihn ein, wie du willst.
 Sólový zvuk, zapnuto navíc: {0}. Dolaď si ho, jak chceš.	Solo sound, also switched on: {0}. Adjust it as you like.	Solosound, zusätzlich an: {0}. Stell ihn ein, wie du willst.
 Sólový zvuk: víc gainu a středů. Dolaď si ho, jak chceš.	Solo sound: more gain and mids. Adjust it as you like.	Solosound: mehr Gain und Mitten. Stell ihn ein, wie du willst.
+ppr krk
+okk ctr
+ctr ksb
+ctr fine
+Kurz Tóny na krku tě to naučí po krocích a sám ti vrátí, co zapomínáš.	The course Notes on the neck teaches you this step by step and brings back what you forget.	Der Kurs Töne auf dem Hals bringt dir das Schritt für Schritt bei und holt zurück, was du vergisst.
+V kurzu Tóny na krku máš hotové kroky 1 až 4.	You've finished steps 1 to 4 in the course Notes on the neck.	Im Kurs Töne auf dem Hals hast du die Schritte 1 bis 4 fertig.
+Otevřít kurz Tóny na krku	Open the course Notes on the neck	Kurs Töne auf dem Hals öffnen
+Tóny na krku	Notes on the neck	Töne auf dem Hals
+Umíš {0} % krku{1}	You know {0}% of the neck{1}	Du kannst {0} % des Halses{1}
+Umíš {0} % krku	You know {0}% of the neck	Du kannst {0} % des Halses
+, na zopakování {0}	, {0} to review	, {0} zum Wiederholen
+Naučí tě poznat každý tón: ukáže souvislosti a hned tě vyzkouší.	Teaches you every note: shows how they connect and tests you right away.	Bringt dir jeden Ton bei: zeigt Zusammenhänge und fragt dich gleich ab.
+Prozkoumat krk	Explore the neck	Hals erkunden
+Prázdná struna {0}. Její jméno je zároveň tenhle tón.	Open string {0}. Its name is the note itself.	Leere Saite {0}. Ihr Name ist zugleich dieser Ton.
+Odečti dvanáct. Na pražci {0} je stejné jméno: {1}.	Subtract twelve. Fret {0} has the same name: {1}.	Zieh zwölf ab. Auf Bund {0} liegt derselbe Name: {1}.
+Krajní struny se jmenují stejně. Na tlusté struně E je na pražci {0} taky {1}.	The outer strings share their names. On the thick E string, fret {0} is also {1}.	Die äußeren Saiten heißen gleich. Auf der dicken E-Saite liegt auf Bund {0} auch {1}.
+{0} najdeš na struně {1}, pražec {2}. Odtud o dvě struny tenčí a o {3} pražce výš.	You'll find {0} on string {1}, fret {2}. From there two strings thinner and {3} frets up.	{0} findest du auf Saite {1}, Bund {2}. Von dort zwei Saiten dünner und {3} Bünde höher.
+dva	two	zwei
+tři	three	drei
+{0} je i na struně A, pražec {1}. Odtud o tři struny tenčí a dva pražce zpátky, jako v akordu C.	{0} is also on the A string, fret {1}. From there three strings thinner and two frets back, as in the C chord.	{0} liegt auch auf der A-Saite, Bund {1}. Von dort drei Saiten dünner und zwei Bünde zurück, wie im C-Akkord.
+Úplně stejný tón zní na struně {0}, pražec {1}. O strunu tenčí je to {2} zpátky.	Exactly the same note sounds on string {0}, fret {1}. One string thinner it's {2} back.	Genau derselbe Ton klingt auf Saite {0}, Bund {1}. Eine Saite dünner sind es {2} zurück.
+pět pražců	five frets	fünf Bünde
+čtyři pražce	four frets	vier Bünde
+Na pražci {0} je {1}. {2} a {3} jsou sousedé, leží hned vedle sebe.	Fret {0} is {1}. {2} and {3} are neighbours, right next to each other.	Auf Bund {0} liegt {1}. {2} und {3} sind Nachbarn, direkt nebeneinander.
+Na pražci {0} je {1}. {2} je o půltón {3}, tedy hned vedle.	Fret {0} is {1}. {2} is a semitone {3}, so right next to it.	Auf Bund {0} liegt {1}. {2} ist einen Halbton {3}, also direkt daneben.
+Na pražci {0} je {1}. {2} je o dva pražce {3}, jeden mezi nimi vynecháš.	Fret {0} is {1}. {2} is two frets {3}, you skip the one between.	Auf Bund {0} liegt {1}. {2} ist zwei Bünde {3}, den dazwischen lässt du aus.
+Zapomínáš na dva sousedy: E a F, H a C leží hned vedle sebe.	You forget the two neighbour pairs: E and F, B and C sit right next to each other.	Du vergisst die zwei Nachbarpaare: E und F, H und C liegen direkt nebeneinander.
+Struna H tě mate. Za strunou G přidej k oktávě jeden pražec.	The B string confuses you. Past the G string, add one fret to the octave.	Die H-Saite verwirrt dich. Hinter der G-Saite kommt zur Oktave ein Bund dazu.
+Pražec trefíš, ale na vedlejší struně. Před odpovědí si řekni jméno struny.	You hit the right fret but on the next string. Say the string's name before you answer.	Den Bund triffst du, aber auf der Nachbarsaite. Sag vor der Antwort den Namen der Saite.
+Pleteš si pořadí strun. Na obrázku je nahoře tenká e a dole tlustá E, stejně jako v tabulatuře.	You mix up the string order. In the picture the thin e is at the top and the thick E at the bottom, just like in a tab.	Du verwechselst die Reihenfolge der Saiten. Im Bild ist oben die dünne e und unten die dicke E, wie in der Tabulatur.
+Často jsi vedle o jeden pražec. Začni od nejbližší tečky a dojdi k tónu po krocích.	You're often off by one fret. Start from the nearest dot and walk to the note step by step.	Du liegst oft einen Bund daneben. Geh vom nächsten Punkt aus Schritt für Schritt zum Ton.
+Sedm jmen a dva sousedé	Seven names and two neighbours	Sieben Namen und zwei Nachbarn
+Pravidlo, ze kterého dopočítáš celý krk.	The rule that lets you work out the whole neck.	Die Regel, mit der du den ganzen Hals ableitest.
+Na krku je přes sto míst, ale jen sedm jmen: **C D E F G A H**. Pak zase C. Neučíš se tedy sto věcí, ale kde se sedm jmen opakuje.	The neck has over a hundred spots but only seven names: **C D E F G A B**. Then C again. So you're not learning a hundred things, just where seven names repeat.	Auf dem Hals gibt es über hundert Stellen, aber nur sieben Namen: **C D E F G A H**. Dann wieder C. Du lernst also nicht hundert Dinge, sondern wo sich sieben Namen wiederholen.
+Od jména ke jménu jsou **dva pražce**, třeba z G na A. Výjimky jsou jen dvě: **E a F** a **H a C** leží hned vedle sebe.	From name to name it's **two frets**, for example G to A. There are only two exceptions: **E and F** and **B and C** sit right next to each other.	Von Name zu Name sind es **zwei Bünde**, etwa von G zu A. Es gibt nur zwei Ausnahmen: **E und F** sowie **H und C** liegen direkt nebeneinander.
+Zapamatuj si dvojice **E–F** a **H–C**. Všude jinde jeden pražec vynecháš. Kdo zná tohle a jméno prázdné struny, dojde ke každému tónu.	Remember the pairs **E–F** and **B–C**. Everywhere else you skip one fret. Know this and the open string's name and you can reach any note.	Merk dir die Paare **E–F** und **H–C**. Überall sonst lässt du einen Bund aus. Wer das und den Namen der leeren Saite kennt, findet jeden Ton.
+Struna E po tečkách	The E string by the dots	Die E-Saite nach Punkten
+Tři opěrné body, zbytek je hned vedle.	Three anchor points, the rest is right beside them.	Drei Stützpunkte, der Rest liegt daneben.
+Nejtlustší prázdná struna je **E**. Na tečkách **3, 5, 7** leží **G, A, H**. To jsou opěrné body, ty si zapamatuj.	The thickest open string is **E**. The dots **3, 5, 7** hold **G, A, B**. These are your anchors, memorise them.	Die dickste leere Saite ist **E**. Auf den Punkten **3, 5, 7** liegen **G, A, H**. Das sind deine Stützpunkte, merk sie dir.
+**F** je hned za prázdnou strunou E a **C** hned za H. To jsou ti dva sousedé.	**F** is right after the open E string and **C** right after B. Those are the two neighbours.	**F** kommt direkt nach der leeren E-Saite und **C** direkt nach H. Das sind die zwei Nachbarn.
+**D** je dva pražce za C, na desátém. Na dvojité tečce **12** je znovu **E**, krk tam začíná od začátku.	**D** is two frets after C, at the tenth. The double dot at **12** is **E** again, the neck starts over there.	**D** liegt zwei Bünde nach C, auf dem zehnten. Am Doppelpunkt **12** ist wieder **E**, dort beginnt der Hals von vorn.
+Dvě struny za cenu jedné	Two strings for the price of one	Zwei Saiten zum Preis von einer
+Tenkou e už umíš.	You already know the thin e.	Die dünne e kannst du schon.
+Tenká e se jmenuje stejně jako tlustá E. Co leží na jedné, leží na stejném pražci i na druhé, jen o dvě oktávy výš.	The thin e has the same name as the thick E. Whatever is on one is at the same fret on the other, just two octaves higher.	Die dünne e heißt wie die dicke E. Was auf der einen liegt, liegt auf demselben Bund auch auf der anderen, nur zwei Oktaven höher.
+Struna A po tečkách	The A string by the dots	Die A-Saite nach Punkten
+C, D, E na stejných třech tečkách.	C, D, E on the same three dots.	C, D, E auf denselben drei Punkten.
+Na tečkách **3, 5, 7** leží **C, D, E**. Na struně E tam jsou G, A, H. Šest opěrných bodů drží celou spodní půlku krku.	The dots **3, 5, 7** hold **C, D, E**. On the E string they're G, A, B. Six anchors hold the whole lower half of the neck.	Auf den Punkten **3, 5, 7** liegen **C, D, E**. Auf der E-Saite sind es G, A, H. Sechs Stützpunkte tragen die ganze untere Hälfte des Halses.
+Sousedé zase pomůžou: **H** je hned před C, **F** hned za E.	The neighbours help again: **B** is right before C, **F** right after E.	Die Nachbarn helfen wieder: **H** liegt direkt vor C, **F** direkt nach E.
+**G** je na desátém pražci, **A** na dvanáctém. Od strun E a A se staví power akordy, proto se učí jako první.	**G** is at the tenth fret, **A** at the twelfth. Power chords are built from the E and A strings, that's why you learn them first.	**G** liegt auf dem zehnten Bund, **A** auf dem zwölften. Powerchords baut man von der E- und A-Saite, darum lernt man sie zuerst.
+Oktáva přes strunu	Octave across a string	Oktave über eine Saite
+Struny D a G přečteš ze strun E a A.	You read the D and G strings from E and A.	Die D- und G-Saite liest du von E und A ab.
+Stejné jméno leží **o dvě struny tenčí a dva pražce výš**. Z G na struně E se dostaneš na G na struně D.	The same name sits **two strings thinner and two frets up**. From G on the E string you get to G on the D string.	Derselbe Name liegt **zwei Saiten dünner und zwei Bünde höher**. Von G auf der E-Saite kommst du zu G auf der D-Saite.
+Ze struny A to vede na strunu G. C na třetím pražci, C na pátém. Je to pořád stejný tvar.	From the A string it leads to the G string. C at the third fret, C at the fifth. It's still the same shape.	Von der A-Saite führt es zur G-Saite. C auf dem dritten Bund, C auf dem fünften. Es ist immer dieselbe Form.
+Struny D a G se tedy neučíš zvlášť. Podívej se o dvě struny tlustší a dva pražce zpátky a přečti jméno, které už znáš.	So you don't learn the D and G strings separately. Look two strings thicker and two frets back and read the name you already know.	Die D- und G-Saite lernst du also nicht extra. Schau zwei Saiten dicker und zwei Bünde zurück und lies den Namen, den du schon kennst.
+Struna H je posunutá	The B string is shifted	Die H-Saite ist verschoben
+Proč se tvar za strunou G změní.	Why the shape changes past the G string.	Warum sich die Form hinter der G-Saite ändert.
+Struny jsou od sebe naladěné po pěti pražcích. Jen mezi **G a H** jsou čtyři. Co přejde za strunu G, posune se proto o pražec výš.	The strings are tuned five frets apart. Only between **G and B** it's four. So anything that crosses the G string moves up one fret.	Die Saiten sind im Abstand von fünf Bünden gestimmt. Nur zwischen **G und H** sind es vier. Was über die G-Saite geht, rückt darum einen Bund höher.
+Oktáva ze struny D na strunu H je proto o dvě struny a **tři** pražce výš. Ze struny G na tenkou e taky.	So the octave from the D string to the B string is two strings and **three** frets up. From the G string to the thin e as well.	Die Oktave von der D- zur H-Saite liegt darum zwei Saiten und **drei** Bünde höher. Von der G-Saite zur dünnen e auch.
+Druhá cesta vede ze struny A: o tři struny tenčí a **dva pražce zpátky**. Ten tvar znáš z akordu C.	The second path starts on the A string: three strings thinner and **two frets back**. You know that shape from the C chord.	Der zweite Weg beginnt auf der A-Saite: drei Saiten dünner und **zwei Bünde zurück**. Die Form kennst du vom C-Akkord.
+Pátý pražec	The fifth fret	Der fünfte Bund
+Jeden tón na víc místech.	One note in several places.	Ein Ton an mehreren Stellen.
+Na pátém pražci zní **úplně stejný tón** jako prázdná vedlejší tenčí struna. Podle toho se ladí po sluchu. Jen na struně G je to čtvrtý pražec.	The fifth fret gives **exactly the same note** as the next thinner open string. That's how you tune by ear. Only on the G string it's the fourth fret.	Auf dem fünften Bund klingt **genau derselbe Ton** wie die nächste dünnere leere Saite. So stimmt man nach Gehör. Nur auf der G-Saite ist es der vierte Bund.
+Platí to po celém krku: o strunu tenčí a **pět pražců zpátky**, mezi G a H **čtyři**.	It works all over the neck: one string thinner and **five frets back**, between G and B **four**.	Das gilt auf dem ganzen Hals: eine Saite dünner und **fünf Bünde zurück**, zwischen G und H **vier**.
+Proto jde jedna melodie zahrát na několika místech. Vybereš si to, kde se líp hraje a hezčí to zní.	That's why one melody can be played in several places. Pick the one that's easier to play and sounds nicer.	Darum kann man eine Melodie an mehreren Stellen spielen. Du wählst die, die sich besser spielt und schöner klingt.
+Křížky a béčka	Sharps and flats	Kreuze und Bs
+Pět tónů mezi jmény.	Five notes between the names.	Fünf Töne zwischen den Namen.
+Kde se mezi jmény vynechává pražec, leží ještě jeden tón. Má dvě jména: **C♯** je zvýšené C, **D♭** snížené D. Je to stejné místo.	Where you skip a fret between names, there's one more note. It has two names: **C♯** is a raised C, **D♭** a lowered D. It's the same spot.	Wo du zwischen zwei Namen einen Bund auslässt, liegt noch ein Ton. Er hat zwei Namen: **C♯** ist das erhöhte C, **D♭** das erniedrigte D. Es ist dieselbe Stelle.
+Nic nového se neučíš. Najdi souseda, kterého znáš, a posuň se o jeden pražec: **♯** nahoru, **♭** dolů.	Nothing new to learn. Find a neighbour you know and move one fret: **♯** up, **♭** down.	Du lernst nichts Neues. Such einen Nachbarn, den du kennst, und geh einen Bund weiter: **♯** hinauf, **♭** hinunter.
+Česká zvláštnost: snížené H se jmenuje **B**. V anglických tabulaturách a videích ale B znamená naše H.	A Czech and German quirk: they call B♭ **B** and B is H. In English tabs and videos B means the plain B, as here.	Eine deutsche und tschechische Eigenheit: Das erniedrigte H heißt **B**. In englischen Tabs und Videos bedeutet B aber unser H.
+Za dvanáctým pražcem	Past the twelfth fret	Hinter dem zwölften Bund
+Druhá půlka krku zadarmo.	The other half of the neck for free.	Die zweite Hälfte des Halses gratis.
+Na dvanáctém pražci začíná krk znovu. Od čísla pražce **odečti dvanáct** a přečti jméno, které znáš.	At the twelfth fret the neck starts again. **Subtract twelve** from the fret number and read the name you know.	Am zwölften Bund beginnt der Hals von vorn. **Zieh zwölf ab** und lies den Namen, den du kennst.
+Tečky **15, 17, 19** jsou totéž co 3, 5, 7. Na struně E tedy G, A, H a na struně A zase C, D, E.	The dots **15, 17, 19** are the same as 3, 5, 7. So G, A, B on the E string and C, D, E on the A string.	Die Punkte **15, 17, 19** sind dasselbe wie 3, 5, 7. Auf der E-Saite also G, A, H und auf der A-Saite wieder C, D, E.
+Celý krk najednou	The whole neck at once	Der ganze Hals auf einmal
+Jeden tón na všech strunách.	One note on every string.	Ein Ton auf allen Saiten.
+Každé jméno je do dvanáctého pražce na každé struně jednou. Šest míst na tón. Spojíš je oktávami do řetězu.	Up to the twelfth fret every name appears once on each string. Six spots per note. You link them into a chain by octaves.	Bis zum zwölften Bund kommt jeder Name auf jeder Saite einmal vor. Sechs Stellen pro Ton. Du verbindest sie mit Oktaven zu einer Kette.
+První řetěz: struna **E, D, H**. Dva pražce, pak tři. Tady je to G.	First chain: strings **E, D, B**. Two frets, then three. Here it's G.	Erste Kette: die Saiten **E, D, H**. Zwei Bünde, dann drei. Hier ist es G.
+Druhý řetěz: struna **A, G, e**. Taky dva pražce, pak tři. Tady je to C. Dva řetězy a máš všech šest strun.	Second chain: strings **A, G, e**. Two frets again, then three. Here it's C. Two chains and you have all six strings.	Zweite Kette: die Saiten **A, G, e**. Auch zwei Bünde, dann drei. Hier ist es C. Zwei Ketten und du hast alle sechs Saiten.
+Zkouška: {0}	Test: {0}	Test: {0}
+Trénink tónů	Note training	Tontraining
+Průměrná odpověď {0} s	Average answer {0} s	Durchschnittliche Antwort {0} s
+Hotovo, znáš celý krk. Teď stačí krátký trénink, appka ti sama vrátí, co bys mohl zapomenout.	Done, you know the whole neck. From now on a short training is enough, the app brings back what you might forget.	Fertig, du kennst den ganzen Hals. Jetzt reicht ein kurzes Training, die App holt zurück, was du vergessen könntest.
+Krok máš hotový. Tóny z něj se ti budou vracet v tréninku, aby zůstaly.	Step finished. Its notes will come back in training so they stick.	Schritt fertig. Seine Töne kommen im Training wieder, damit sie bleiben.
+Na splnění potřebuješ {0}. Projdi si znovu výklad, nebo to zkus hned.	You need {0} to pass. Go through the explanation again or try right away.	Zum Bestehen brauchst du {0}. Geh die Erklärung noch einmal durch oder versuch es gleich.
+Krk umíš na {0} %{1}.	You know {0}% of the neck{1}.	Du kannst {0} % des Halses{1}.
+, před tréninkem to bylo {0} %	, before training it was {0}%	, vor dem Training waren es {0} %
+Správně, ale počítáš. Cíl je odpověď do tří vteřin, to přijde opakováním.	Correct, but you're counting. The goal is an answer within three seconds, that comes with repetition.	Richtig, aber du zählst. Ziel ist eine Antwort in drei Sekunden, das kommt mit der Wiederholung.
+Tohle ještě sedí volně	These are still loose	Das sitzt noch locker
+Co se ti plete	What you mix up	Was du verwechselst
+Zopakovat výklad	Repeat the explanation	Erklärung wiederholen
+Další krok	Next step	Nächster Schritt
+Správně, s oporou.	Correct, with a hint.	Richtig, mit Stütze.
+Správně a rychle.	Correct and fast.	Richtig und schnell.
+Správně.	Correct.	Richtig.
+Rozumím, dál	Got it, next	Verstanden, weiter
+struna {0}, pražec {1}	string {0}, fret {1}	Saite {0}, Bund {1}
+O kolik pražců výš je {0} než {1}?	How many frets above {1} is {0}?	Wie viele Bünde liegt {0} über {1}?
+O jeden	One	Einen
+O dva	Two	Zwei
+Co leží hned za {0}?	What comes right after {0}?	Was kommt direkt nach {0}?
+Co je o dva pražce výš než {0}?	What is two frets above {0}?	Was liegt zwei Bünde über {0}?
+Kde je {0} na struně {1}?	Where is {0} on string {1}?	Wo ist {0} auf Saite {1}?
+Tohle je {0}. Najdi {1} na struně {2}.	This is {0}. Find {1} on string {2}.	Das ist {0}. Finde {1} auf Saite {2}.
+Kde na struně {0} zní úplně stejný tón?	Where on string {0} is exactly the same note?	Wo klingt auf Saite {0} genau derselbe Ton?
+Najdi všechna {0}, na každé struně jedno.	Find every {0}, one on each string.	Finde alle {0}, auf jeder Saite eins.
+Ukaž oporu	Show a hint	Stütze zeigen
+Je to prázdná struna.	It's an open string.	Es ist eine leere Saite.
+Na pražci {0} je {1}. Odtud už to dojdeš.	Fret {0} is {1}. You can walk there from here.	Auf Bund {0} liegt {1}. Von dort kommst du hin.
+Stejné jméno má struna {0}, pražec {1}. To už znáš.	String {0}, fret {1} has the same name. You already know that one.	Saite {0}, Bund {1} hat denselben Namen. Den kennst du schon.
+Nevím	I don't know	Weiß ich nicht
+{0} je to správné, ale na jiném místě. Hledej na struně {1}.	{0} is right, but in another place. Look on string {1}.	{0} stimmt, aber an anderer Stelle. Such auf Saite {1}.
+Slyším {0}. Zkus {1}.	I hear {0}. Try {1}.	Ich höre {0}. Versuch es {1}.
+Zahraj to, nebo klepni.	Play it or tap.	Spiel es oder tippe.
+Z {0} na {1} je to **jeden pražec**. Je to jedna ze dvou sousedních dvojic E–F a H–C.	From {0} to {1} it's **one fret**. It's one of the two neighbour pairs E–F and B–C.	Von {0} zu {1} ist es **ein Bund**. Das ist eines der zwei Nachbarpaare E–F und H–C.
+Z {0} na {1} jsou to **dva pražce**. Hned vedle sebe leží jen E–F a H–C.	From {0} to {1} it's **two frets**. Only E–F and B–C sit right next to each other.	Von {0} zu {1} sind es **zwei Bünde**. Direkt nebeneinander liegen nur E–F und H–C.
+Takhle leží všechna {0}. Spoj je po oktávách: struny E, D, H a struny A, G, e.	This is where every {0} sits. Link them by octaves: strings E, D, B and strings A, G, e.	So liegen alle {0}. Verbinde sie in Oktaven: Saiten E, D, H und Saiten A, G, e.
+Struna {0}, pražec {1}: {2}	String {0}, fret {1}: {2}	Saite {0}, Bund {1}: {2}
+Vyzkoušet	Try it	Ausprobieren
+Dál	Next	Weiter
+{0}, struna {1}, pražec {2}	{0}, string {1}, fret {2}	{0}, Saite {1}, Bund {2}
+Klepni kamkoli a uslyšíš tón.	Tap anywhere to hear the note.	Tipp irgendwohin und du hörst den Ton.
+Všechna {0}	Every {0}	Alle {0}
+Spoj si je po oktávách: struny E, D, H a struny A, G, e. Klepni na kterékoli a uvidíš, jak k němu vedou cesty.	Link them by octaves: strings E, D, B and strings A, G, e. Tap any of them to see the paths that lead to it.	Verbinde sie in Oktaven: Saiten E, D, H und Saiten A, G, e. Tipp auf einen und du siehst, welche Wege zu ihm führen.
+Ukázat všechny	Show all	Alle zeigen
+nové	new	neu
+váhavě	shaky	unsicher
+umíš	known	gekonnt
+natrvalo	for good	dauerhaft
+Pokračovat: {0}	Continue: {0}	Weiter: {0}
+Začít: {0}	Start: {0}	Start: {0}
+Deset krátkých kroků. Každý ti ukáže jednu souvislost, díky které se zbytek krku nemusíš učit nazpaměť, a hned tě z ní vyzkouší.	Ten short steps. Each shows you one connection that saves you from memorising the rest of the neck, and tests you on it right away.	Zehn kurze Schritte. Jeder zeigt dir einen Zusammenhang, durch den du den Rest des Halses nicht auswendig lernen musst, und fragt dich gleich ab.
+Trénink, 20 otázek	Training, 20 questions	Training, 20 Fragen
+Na zopakování čeká {0} {1}.	{0} {1} waiting for review.	{0} {1} zur Wiederholung.
+místo	spot	Stelle
+místa	spots	Stellen
+míst	spots	Stellen
+Dnes nic nečeká, trénink procvičí nejslabší místa.	Nothing due today, training will work on your weakest spots.	Heute ist nichts fällig, das Training übt deine schwächsten Stellen.
+Kroky	Steps	Schritte
+Tóny hrát	Play notes	Töne spielen
+Potichu	Silent	Stumm
+Kytaru slyším. Na otázky „kde je“ můžeš odpovídat hraním.	I can hear your guitar. You can answer the “where is” questions by playing.	Ich höre deine Gitarre. Die „Wo ist“-Fragen kannst du durch Spielen beantworten.
+S připojenou kytarou můžeš na otázky „kde je“ odpovídat hraním.	With a guitar connected you can answer the “where is” questions by playing.	Mit angeschlossener Gitarre kannst du die „Wo ist“-Fragen durch Spielen beantworten.
+Deset kroků, které tě naučí poznat každý tón. Každý ukáže jednu souvislost a vyzkouší tě z ní. Co zapomínáš, to se vrací v tréninku.	Ten steps that teach you every note. Each shows one connection and tests you on it. What you forget comes back in training.	Zehn Schritte, die dir jeden Ton beibringen. Jeder zeigt einen Zusammenhang und fragt dich ab. Was du vergisst, kommt im Training zurück.
