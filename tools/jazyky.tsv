@@ -2440,7 +2440,7 @@ Prázdno	Empty	Leer
 Vrátit vrstvu	Bring back layer	Spur wiederholen
 Zastavit  {0}	Stop  {0}	Stopp  {0}
 Zapni zvuk, ukážu odhad.	Turn the sound on and I'll show an estimate.	Schalte den Ton ein, dann zeige ich eine Schätzung.
-{0}Blok {1} vzorků, rychlý režim {2}, zátěž {3} % (špička {4} %), výpadky {5}, jádro {6}.	{0}Block of {1} samples, fast mode {2}, load {3}% (peak {4}%), dropouts {5}, core {6}.	{0}Block {1} Samples, Schnellmodus {2}, Last {3} % (Spitze {4} %), Aussetzer {5}, Kern {6}.
+{0}Blok {1} vzorků, {2}, zátěž {3} % (špička {4} %), výpadky {5}.	{0}Block of {1} samples, {2}, load {3}% (peak {4}%), dropouts {5}.	{0}Block {1} Samples, {2}, Last {3} % (Spitze {4} %), Aussetzer {5}.
 běží	is on	läuft
 telefon nepovolil	not allowed by the phone	vom Handy nicht erlaubt
 (rychlé)	(fast)	(schnell)
@@ -3164,3 +3164,21 @@ Potichu	Silent	Stumm
 Kytaru slyším. Na otázky „kde je“ můžeš odpovídat hraním.	I can hear your guitar. You can answer the “where is” questions by playing.	Ich höre deine Gitarre. Die „Wo ist“-Fragen kannst du durch Spielen beantworten.
 S připojenou kytarou můžeš na otázky „kde je“ odpovídat hraním.	With a guitar connected you can answer the “where is” questions by playing.	Mit angeschlossener Gitarre kannst du die „Wo ist“-Fragen durch Spielen beantworten.
 Deset kroků, které tě naučí poznat každý tón. Každý ukáže jednu souvislost a vyzkouší tě z ní. Co zapomínáš, to se vrací v tréninku.	Ten steps that teach you every note. Each shows one connection and tests you on it. What you forget comes back in training.	Zehn Schritte, die dir jeden Ton beibringen. Jeder zeigt einen Zusammenhang und fragt dich ab. Was du vergisst, kommt im Training zurück.
+rychlý režim {0}	fast mode {0}	Schnellmodus {0}
+, jádro {0}	, core {0}	, Kern {0}
+Linka	Line	Line
+ovladač ASIO	ASIO driver	ASIO-Treiber
+běžný zvuk Windows	standard Windows audio	normaler Windows-Sound
+S ovladačem ASIO jde zvuk ven stejnou kartou, kterou jde dovnitř.	With an ASIO driver, the sound leaves through the same interface it comes in.	Mit einem ASIO-Treiber geht der Sound über dasselbe Interface hinaus, über das er hereinkommt.
+Karta hraje přes běžný zvuk Windows. S ovladačem od výrobce (ASIO) bude odezva kratší.	The interface plays through standard Windows audio. With the manufacturer's driver (ASIO) the delay will be shorter.	Das Interface spielt über den normalen Windows-Sound. Mit dem Treiber des Herstellers (ASIO) wird die Verzögerung kürzer.
+Stáhnout ovladač Behringer	Download the Behringer driver	Behringer-Treiber herunterladen
+Otevřít nastavení ovladače karty	Open the interface driver settings	Treibereinstellungen des Interfaces öffnen
+Zvuk videí ve Windows	Video sound in Windows	Ton der Videos in Windows
+Video z YouTube hraje přes výstup zvolený ve Windows. Vyber tam svou kartu, ať je slyšíš ve stejných sluchátkách.	YouTube videos play through the output selected in Windows. Pick your interface there to hear them in the same headphones.	YouTube-Videos laufen über den in Windows gewählten Ausgang. Wähle dort dein Interface, um sie im selben Kopfhörer zu hören.
+Ikona na ploše	Desktop icon	Desktop-Symbol
+Aby se appka dobře hledala	So the app is easy to find	Damit die App leicht zu finden ist
+Vytvořit zástupce na ploše	Create a desktop shortcut	Verknüpfung auf dem Desktop erstellen
+Zástupce je na ploše.	The shortcut is on the desktop.	Die Verknüpfung ist auf dem Desktop.
+Zástupce se nepodařilo vytvořit.	The shortcut could not be created.	Die Verknüpfung ließ sich nicht erstellen.
+Seznam je pro sestavu s telefonem na zemi. K počítači stačí zvuková karta s kabelem z krabice, sluchátka a ovladač od výrobce.	This list is for a setup with the phone on the floor. For a computer you only need the audio interface with its boxed cable, headphones and the manufacturer's driver.	Diese Liste gilt für den Aufbau mit dem Handy auf dem Boden. Für den Computer genügen das Audiointerface mit dem mitgelieferten Kabel, Kopfhörer und der Treiber des Herstellers.
+Videa z YouTube	YouTube videos	YouTube-Videos

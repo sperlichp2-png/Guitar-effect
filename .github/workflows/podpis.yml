@@ -13,5 +13,7 @@ jobs:
           $B/apksigner verify --min-sdk-version 29 --print-certs aparatove-studio.apk | tee c.txt; grep -q "$OTISK" c.txt
           $B/zipalign -c 4 aparatove-studio.apk; $B/aapt2 dump badging aparatove-studio.apk | grep -q "name='cz.sperlich.kytara'.*versionName='${V#v}'"
           gh release upload "$V" aparatove-studio.apk --clobber
+          # verze pro počítač: podpis musí sedět k souboru, který je u vydání
+          if [ -f aparatove-studio.exe.podpis ]; then mkdir pc; gh release download "$V" -p aparatove-studio.exe -D pc; openssl dgst -sha256 -verify klic.pem -signature aparatove-studio.exe.podpis pc/aparatove-studio.exe; gh release upload "$V" aparatove-studio.exe.podpis --clobber; fi
           gh release edit "$V" --title "Aparátové studio ${V#v}" --prerelease=false --latest
           gh release delete-asset "$V" k-podpisu.apk --yes || true

@@ -34,7 +34,14 @@ template<int F, int V, int N> inline __attribute__((always_inline)) void mac(flo
 inline v4 vdiv(v4 a, v4 b) { return a / b; }
 #endif
 inline v4 vtanh(v4 x) { const v4 a = vabs(x), q = x * x; return vdiv(x * (2.45550750702956f + 2.45550750702956f * a + (0.893229853513558f + 0.821226666969744f * a) * q), 2.44506634652299f + (2.44506634652299f + q) * vabs(x + 0.814642734961073f * x * a)); }
-template<class T> struct Al { T *p = nullptr; explicit Al(size_t n) { p = (T *) aligned_alloc(64, (n * sizeof(T) + 63) / 64 * 64); memset(p, 0, (n * sizeof(T) + 63) / 64 * 64); } ~Al() { free(p); } Al(const Al &) = delete; T *operator+(size_t i) const { return p + i; } };
+#ifdef _WIN32
+inline void *mem64(size_t n) { return _aligned_malloc(n, 64); }
+inline void free64(void *p) { _aligned_free(p); }
+#else
+inline void *mem64(size_t n) { return aligned_alloc(64, n); }
+inline void free64(void *p) { free(p); }
+#endif
+template<class T> struct Al { T *p = nullptr; explicit Al(size_t n) { p = (T *) mem64((n * sizeof(T) + 63) / 64 * 64); memset(p, 0, (n * sizeof(T) + 63) / 64 * 64); } ~Al() { free64(p); } Al(const Al &) = delete; T *operator+(size_t i) const { return p + i; } };
 
 struct WArrBase { virtual ~WArrBase() = default; virtual void run(const float *in, const float *cond, const float *headIn, float *out, float *headOut, int n) = 0; };
 // C = počet kanálů zaokrouhlený na čtyři, přebytek má nulové váhy

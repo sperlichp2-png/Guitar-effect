@@ -1,0 +1,19 @@
+#include <windows.h>
+IKONA ICON "ikona.ico"
+ZDROJE RCDATA "@ZDROJE@"
+ZAVADEC RCDATA "@ZAVADEC@"
+1 24 "program.manifest"
+1 VERSIONINFO
+FILEVERSION @CISLA@
+PRODUCTVERSION @CISLA@
+FILETYPE 1
+{
+  BLOCK "StringFileInfo" { BLOCK "040504B0" {
+    VALUE "FileDescription", "Aparátové studio"
+    VALUE "ProductName", "Aparátové studio"
+    VALUE "FileVersion", "@VERZE@"
+    VALUE "ProductVersion", "@VERZE@"
+    VALUE "OriginalFilename", "aparatove-studio.exe"
+  } }
+  BLOCK "VarFileInfo" { VALUE "Translation", 0x405, 1200 }
+}

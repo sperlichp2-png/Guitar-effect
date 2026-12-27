@@ -9,9 +9,16 @@ jobs:
       - uses: actions/cache@v4
         with: { path: third_party, key: "knihovny-${{ hashFiles('tools/knihovny.sh') }}" }
       - name: Knihovny
-        run: tools/knihovny.sh
+        run: PC=1 tools/knihovny.sh
       - name: Test zvukového jádra
         run: sudo apt-get -qq install -y clang > /dev/null; test/build.sh test/unit.cpp /tmp/unit && /tmp/unit && mkdir -p /tmp/noty /tmp/pod && node test/skola.js /tmp/noty && node test/podkresy.js /tmp/pod && test/build.sh test/skola.cpp /tmp/skola && /tmp/skola /tmp/noty /tmp/pod && test/build.sh test/redspecial.cpp /tmp/redspecial && /tmp/redspecial
+      - name: Verze pro počítač (Windows, překládá se tady)
+        run: |
+          sudo apt-get -qq install -y g++-mingw-w64-x86-64 > /dev/null; node tools/jazyky-pc.js -v; mkdir pcv
+          pc/sestav.sh win pcv/aparatove-studio.exe "1.0.${{ github.run_number }}"
+          x86_64-w64-mingw32-g++-posix -O2 -shared -static -o pcv/asio_zkouska.dll test/asio_zkouska.cpp -lwinmm
+      - uses: actions/upload-artifact@v4
+        with: { name: pc, path: pcv }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - name: NDK a CMake
@@ -41,5 +48,24 @@ jobs:
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           V="1.0.${{ github.run_number }}"
-          if [ -n "$TRVALY" ]; then gh release create "v$V" aparatove-studio.apk --title "Aparátové studio $V" --notes-file NOVINKY.md
-          else mv aparatove-studio.apk k-podpisu.apk; gh release create "v$V" k-podpisu.apk --prerelease --title "Aparátové studio $V (čeká na podpis)" --notes-file NOVINKY.md; fi
+          if [ -n "$TRVALY" ]; then gh release create "v$V" aparatove-studio.apk pcv/aparatove-studio.exe --title "Aparátové studio $V" --notes-file NOVINKY.md
+          else mv aparatove-studio.apk k-podpisu.apk; gh release create "v$V" k-podpisu.apk pcv/aparatove-studio.exe --prerelease --title "Aparátové studio $V (čeká na podpis)" --notes-file NOVINKY.md; fi
+
+  # Program pro počítač se zkouší na skutečných Windows: zkušební ovladač ASIO, virtuální kabel místo karty, okno, výměna verze.
+  windows:
+    needs: apk
+    runs-on: windows-latest
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: pc, path: pcv }
+      - uses: LABSN/sound-ci-helpers@v1
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip -q install playwright pillow; python -m playwright install chromium
+      - run: python test/pc_windows.py pcv/aparatove-studio.exe pcv/asio_zkouska.dll snimky
+        env: { PYTHONIOENCODING: utf-8 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: snimky-pc, path: snimky }

@@ -6,3 +6,5 @@ __pycache__/
 third_party
 *.keystore
 *.jks
+pc/www/pc-??.js
+*.exe

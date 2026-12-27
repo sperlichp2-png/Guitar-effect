@@ -1,8 +1,10 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><style>html,body{margin:0;height:100%;background:#000;overflow:hidden}iframe{display:block;width:100%;height:100%;border:0}</style></head><body><div id="p"></div><script>
+// Na počítači je tahle stránka rámeček uvnitř appky a zprávy předává rovnou jí.
+var ID='@ID@';if(ID.charAt(0)==='@'){ID=(/^\?v=([\w-]{11})$/.exec(location.search)||[])[1]||'';window.Y={ready:function(){},ev:function(j){parent.onNative('yt',j)}}}
 // Oficiální přehrávač YouTube (IFrame API). Appka z něj dostává jen čas, stav, název a chybu.
 var P=null,R=0,run=1,sk=-1,a=-1,b=-1,rate=1,vol=100,lt=0,la=0;
 function ev(o){try{Y.ev(JSON.stringify(o))}catch(e){}}
-function onYouTubeIframeAPIReady(){P=new YT.Player('p',{width:'100%',height:'100%',videoId:'@ID@',playerVars:{autoplay:1,playsinline:1,rel:0,fs:0,origin:location.origin},events:{
+function onYouTubeIframeAPIReady(){P=new YT.Player('p',{width:'100%',height:'100%',videoId:ID,playerVars:{autoplay:1,playsinline:1,rel:0,fs:0,origin:location.origin},events:{
  onReady:function(){R=1;P.setVolume(vol);if(rate!==1)P.setPlaybackRate(rate);if(sk>=0)P.seekTo(sk,true);if(run)P.playVideo();else P.pauseVideo();ev({ok:1,n:title()})},
  onStateChange:function(e){if(e.data===0){P.seekTo(a>=0?a:0,true);P.playVideo()}if(e.data===1)ev({ok:1,n:title()});tell()},
  onError:function(e){ev({e:e.data})}}})}
