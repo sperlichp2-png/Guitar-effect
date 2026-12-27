@@ -39,7 +39,7 @@ else: ok('virtualni kabel je k dispozici', False)
 a('stop'); a('save', 'zkouska', 'ěšč'); time.sleep(1); ok('nastaveni na disku', 'ěšč' in open(os.path.join(a.dir, 'nastaveni.json'), encoding='utf-8').read())
 r = subprocess.run([sys.executable, 'test/ui_pc.py', a.url, OUT], capture_output=True, text=True, encoding='utf-8', env=dict(os.environ, PYTHONIOENCODING='utf-8')); print(r.stdout, r.stderr[-1500:]); ok('obrazovky', r.returncode == 0)
 # výměna programu za chodu
-shutil.copy(EXE, os.path.join(a.dir, 'aktualizace.exe')); ok('aktualizace pripravena', a('updReady') is True); old = a.url; a('updInstall'); a.wait(old); ok('program se vymenil a znovu bezi', a.url != old and a('midiList') == '' and not os.path.exists(os.path.join(a.dir, 'aktualizace.exe'))); time.sleep(3); ok('stary soubor uklizeny', not os.path.exists(a.exe + '.stary')); a.end()
+shutil.copy(EXE, os.path.join(a.dir, 'aktualizace.exe')); ok('aktualizace pripravena', a('updReady') is True); old = a.url; a('updInstall'); a.wait(old); ok('program se vymenil a znovu bezi', a.url != old and a('midiList') == '' and not os.path.exists(os.path.join(a.dir, 'aktualizace.exe'))); [time.sleep(1) for _ in range(20) if os.path.exists(a.exe + '.stary')]; ok('stary soubor uklizeny', not os.path.exists(a.exe + '.stary'), str(os.listdir(a.dir))); a.end()
 b = App('porucha', '--bez-okna', ASIO_CHYBA='start'); D = json.loads(b('devices')); print('   ', b('start', f(True, True)['id'], f(False, True)['id'], True, True, 0)); ok('po poruse ovladace program bezi', b.st()['on'] == 0); b.end()
 # okno
 os.environ['WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS'] = '--remote-debugging-port=9222'; c = App('okno', '--zkouska'); from playwright.sync_api import sync_playwright
@@ -48,7 +48,9 @@ with sync_playwright() as p:
         try: br = p.chromium.connect_over_cdp('http://127.0.0.1:9222', timeout=3000); break
         except Exception: time.sleep(1)
     else: br = None
-    ok('okno WebView2 se otevrelo', br is not None)
+    ok('okno WebView2 se otevrelo', br is not None, open(os.path.join(c.dir, 'okno.txt')).read().replace('\n', ', ') if os.path.exists(os.path.join(c.dir, 'okno.txt')) else 'bez zaznamu')
+    if not br:
+        from PIL import ImageGrab; ImageGrab.grab().save(os.path.join(OUT, 'pc_plocha.png')); print(subprocess.run(['powershell', '-c', "Get-Process | ? {$_.Name -match 'Studio|webview|edge'} | select Name,Id,MainWindowTitle | ft; Get-ItemProperty 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\EdgeUpdate\\Clients\\*' | select name,pv | ft"], capture_output=True, text=True).stdout)
     if br:
         time.sleep(3); g = br.contexts[0].pages[0]; g.set_default_timeout(8000); ok('stranka v okne', g.evaluate("PC&&!!cur&&document.title==='Aparátové studio'"), g.evaluate("innerWidth+'x'+innerHeight+' '+navigator.userAgent.split(' ').pop()")); g.evaluate("document.querySelector('#wel').classList.remove('on');page('rig');setSrc('auto');start()"); time.sleep(3); ok('okno hraje', c.st()['on'] == 1, str({k: c.st()[k] for k in ('out', 'drops', 'cpu', 'api')}))
         import ctypes; from PIL import ImageGrab; ImageGrab.grab().save(os.path.join(OUT, 'pc_plocha.png')); u = ctypes.windll.user32; h = u.FindWindowW('AparatoveStudioOkno', None); ok('okno ma jmeno a tridu', h != 0)

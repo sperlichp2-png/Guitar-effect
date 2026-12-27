@@ -69,3 +69,14 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: snimky-pc, path: snimky }
+  # Snímky z Windows do větve vysledky-pc, zvlášť proto, aby zkouška sama neměla právo zapisovat do repozitáře
+  snimky:
+    needs: windows
+    if: always() && github.ref == 'refs/heads/stavba'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: snimky-pc, path: vysl }
+      - run: |
+          cd vysl; git init -qb vysledky-pc; git add -A; git -c user.name=bot -c user.email=bot@example.com commit -qm "Snímky z Windows ${{ github.run_number }}" --allow-empty
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" vysledky-pc
