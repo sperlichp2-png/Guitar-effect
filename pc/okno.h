@@ -31,6 +31,19 @@ struct Cb {
     Cb(const IID &i, std::function<HRESULT(void *, void *)> g) : iid(i), f(std::move(g)) { static void *V[] = {(void *) qi, (void *) add, (void *) rel, (void *) inv}; vt = V; }
 };
 static const IID ENV = {0x4e8a3389, 0xc9d8, 0x4bd2, {0xb6, 0xb5, 0x12, 0x4f, 0xee, 0x6c, 0xc1, 0x4d}}, CTL = {0x6c4819f3, 0xc9b7, 0x4260, {0x81, 0x27, 0xc9, 0xf5, 0xbd, 0xe7, 0xf6, 0x8c}}, NAV = {0x9adbe429, 0xf36d, 0x432b, {0x9d, 0xdc, 0xf8, 0x88, 0x1f, 0xbd, 0x76, 0xe3}}, PERM = {0x15e1c6a3, 0xc72a, 0x4df3, {0x91, 0xd7, 0xd0, 0x97, 0xfb, 0xec, 0x6b, 0xfd}}, NEWW = {0xd4c185fe, 0xc81c, 0x4989, {0x97, 0xaf, 0x2d, 0x3f, 0xa7, 0xab, 0x56, 0x51}}, FAIL = {0x79e0aea4, 0x990b, 0x42d9, {0xaa, 0x1d, 0x0f, 0xcc, 0x2e, 0x5b, 0xc7, 0xf1}};
+/** Nastavení prohlížeče (ICoreWebView2EnvironmentOptions): jen čte, zápis nikdo nevolá. */
+struct Opt {
+    void **vt; std::wstring args, lang, ver = L"109.0.1518.46";
+    static HRESULT STDMETHODCALLTYPE qi(Opt *t, REFIID r, void **o) { static const IID I = {0x2fde08a8, 0x1e9a, 0x4766, {0x8c, 0x05, 0x95, 0xa9, 0xce, 0xb9, 0xd1, 0xc5}}; if (r == I || r == IID_IUnknown) { *o = t; return S_OK; } *o = nullptr; return E_NOINTERFACE; }
+    static ULONG STDMETHODCALLTYPE ref(Opt *) { return 1; }
+    static HRESULT text(const std::wstring &s, LPWSTR *o) { *o = (LPWSTR) CoTaskMemAlloc((s.size() + 1) * 2); if (!*o) return E_OUTOFMEMORY; memcpy(*o, s.c_str(), (s.size() + 1) * 2); return S_OK; }
+    static HRESULT STDMETHODCALLTYPE a(Opt *t, LPWSTR *o) { return text(t->args, o); }
+    static HRESULT STDMETHODCALLTYPE l(Opt *t, LPWSTR *o) { return text(t->lang, o); }
+    static HRESULT STDMETHODCALLTYPE v(Opt *t, LPWSTR *o) { return text(t->ver, o); }
+    static HRESULT STDMETHODCALLTYPE s(Opt *, BOOL *o) { *o = FALSE; return S_OK; }
+    static HRESULT STDMETHODCALLTYPE put(Opt *, void *) { return S_OK; }
+    Opt() { static void *V[] = {(void *) qi, (void *) ref, (void *) ref, (void *) a, (void *) put, (void *) l, (void *) put, (void *) v, (void *) put, (void *) s, (void *) put}; vt = V; }
+};
 struct Win { HWND h = nullptr; void *ctl = nullptr, *web = nullptr; }; static Win hlavni, prihlaseni; static void *env = nullptr; static std::mutex qm; static std::deque<std::function<void()>> q; static bool test = false, failed = false; static std::function<void(const std::string &)> oauth; static std::function<std::string(const std::string &)> misto; static std::wstring home, org;
 
 static fs::path zapis; inline void note(const char *t, long hr) { if (test) { std::ofstream f(zapis, std::ios::app); char b[16]; snprintf(b, sizeof b, "%08lx", (unsigned long) hr); f << t << " " << b << "\n"; } }
@@ -79,10 +92,10 @@ inline int run(const std::string &url, const std::string &origin, const fs::path
     { WINDOWPLACEMENT p{}; p.length = sizeof p; int v[5]; std::string s = place(""); if (sscanf(s.c_str(), "%d %d %d %d %d", v, v + 1, v + 2, v + 3, v + 4) == 5 && v[2] - v[0] > 300 && v[3] - v[1] > 300) { p.rcNormalPosition = {v[0], v[1], v[2], v[3]}; p.showCmd = v[4] ? SW_SHOWMAXIMIZED : SW_SHOWNORMAL; RECT r = p.rcNormalPosition; if (MonitorFromRect(&r, MONITOR_DEFAULTTONULL)) SetWindowPlacement(hlavni.h, &p); } } ShowWindow(hlavni.h, IsZoomed(hlavni.h) ? SW_SHOWMAXIMIZED : SW_SHOW); UpdateWindow(hlavni.h);
     authWin = [](const std::string &u) { std::wstring w = W(u); ui([w] { closeAuth(); RECT r; GetWindowRect(hlavni.h, &r); UINT d = GetDpiForWindow(hlavni.h); int ww = MulDiv(560, d, 96), hh = MulDiv(760, d, 96); prihlaseni.h = make(L"Přihlášení", (r.left + r.right - ww) / 2, (r.top + r.bottom - hh) / 2, ww, hh, hlavni.h); ShowWindow(prihlaseni.h, SW_SHOW); browser(prihlaseni, w, false); }); }; minimize = [] { ui([] { ShowWindow(hlavni.h, SW_MINIMIZE); }); };
     // YouTube má hrát hned po výběru a stránka na pozadí nesmí usnout, čte z ní časy smyčka i nožní pedály
-    { wchar_t e[2048]; DWORD n = GetEnvironmentVariableW(L"WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS", e, 2048); std::wstring a = n && test ? std::wstring(e) + L" " : L""; a += L"--autoplay-policy=no-user-gesture-required --disable-background-timer-throttling --disable-renderer-backgrounding --disable-backgrounding-occluded-windows"; SetEnvironmentVariableW(L"WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS", a.c_str()); }
+    static Opt opt; { wchar_t e[2048]; DWORD n = GetEnvironmentVariableW(L"STUDIO_PROHLIZEC", e, 2048); opt.args = n && test ? std::wstring(e) + L" " : L""; opt.args += L"--autoplay-policy=no-user-gesture-required --disable-background-timer-throttling --disable-renderer-backgrounding --disable-backgrounding-occluded-windows"; }
     HRESULT hr = E_FAIL; { std::error_code e; fs::create_directories(dir / L"okno", e); fs::path dll = dir / L"okno" / L"WebView2Loader.dll"; HRSRC r = FindResourceW(nullptr, L"ZAVADEC", (LPCWSTR) RT_RCDATA); std::string want, have; if (r) want.assign((const char *) LockResource(LoadResource(nullptr, r)), SizeofResource(nullptr, r)); if (!slurp(dll, have) || have != want) spill(dll, want);
         HMODULE m = LoadLibraryExW(dll.c_str(), nullptr, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_SYSTEM32); typedef HRESULT(STDAPICALLTYPE * F)(PCWSTR, PCWSTR, void *, void *); note("zavadec", m ? 0 : (long) GetLastError()); auto f = m ? (F) (void *) GetProcAddress(m, "CreateCoreWebView2EnvironmentWithOptions") : nullptr;
-        if (f) hr = f(nullptr, (dir / L"okno").c_str(), nullptr, new Cb(ENV, [](void *h, void *e) -> HRESULT { note("prostredi", (long) (INT_PTR) h); if (FAILED((HRESULT) (INT_PTR) h) || !e) { failed = true; PostQuitMessage(2); return S_OK; } env = e; ((IUnknown *) e)->AddRef(); browser(hlavni, home, true); return S_OK; })); }
+        if (f) hr = f(nullptr, (dir / L"okno").c_str(), &opt, new Cb(ENV, [](void *h, void *e) -> HRESULT { note("prostredi", (long) (INT_PTR) h); if (FAILED((HRESULT) (INT_PTR) h) || !e) { failed = true; PostQuitMessage(2); return S_OK; } env = e; ((IUnknown *) e)->AddRef(); browser(hlavni, home, true); return S_OK; })); }
     note("spusteni", hr); if (FAILED(hr)) failed = true; MSG g; while (!failed && GetMessageW(&g, nullptr, 0, 0) > 0) { TranslateMessage(&g); DispatchMessageW(&g); }
     if (failed) { if (hlavni.h) ShowWindow(hlavni.h, SW_HIDE); openUrl(url); MessageBoxW(nullptr, L"Ve Windows chybí součást WebView2, appka proto běží v prohlížeči.\n\nTohle okno nech otevřené. Tlačítkem OK appku ukončíš.", L"Aparátové studio", MB_ICONINFORMATION); return 0; }
     return 0;

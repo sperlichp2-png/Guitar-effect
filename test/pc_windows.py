@@ -42,7 +42,7 @@ r = subprocess.run([sys.executable, 'test/ui_pc.py', a.url, OUT], capture_output
 shutil.copy(EXE, os.path.join(a.dir, 'aktualizace.exe')); ok('aktualizace pripravena', a('updReady') is True); old = a.url; a('updInstall'); a.wait(old); ok('program se vymenil a znovu bezi', a.url != old and a('midiList') == '' and not os.path.exists(os.path.join(a.dir, 'aktualizace.exe'))); [time.sleep(1) for _ in range(20) if os.path.exists(a.exe + '.stary')]; ok('stary soubor uklizeny', not os.path.exists(a.exe + '.stary'), str(os.listdir(a.dir))); a.end()
 b = App('porucha', '--bez-okna', ASIO_CHYBA='start'); D = json.loads(b('devices')); print('   ', b('start', f(True, True)['id'], f(False, True)['id'], True, True, 0)); ok('po poruse ovladace program bezi', b.st()['on'] == 0); b.end()
 # okno
-os.environ['WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS'] = '--remote-debugging-port=9222'; c = App('okno', '--zkouska'); from playwright.sync_api import sync_playwright
+c = App('okno', '--zkouska', STUDIO_PROHLIZEC='--remote-debugging-port=9222'); time.sleep(6); cl = subprocess.run(['powershell', '-c', "(Get-CimInstance Win32_Process -Filter \"name='msedgewebview2.exe'\" | ? {$_.CommandLine -notmatch '--type='}).CommandLine"], capture_output=True, text=True).stdout; ok('prohlizec dostal nastaveni', 'autoplay-policy=no-user' in cl and 'remote-debugging-port' in cl, cl.strip()[:900]); from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     for _ in range(40):
         try: br = p.chromium.connect_over_cdp('http://127.0.0.1:9222', timeout=3000); break
