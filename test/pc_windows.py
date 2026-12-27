@@ -24,6 +24,7 @@ class App:
     def end(s): subprocess.run(['taskkill', '/f', '/im', 'Studio.exe'], capture_output=True); time.sleep(1)
 ok('podpis plati', subprocess.run([EXE, '--overit=' + os.path.abspath('test/podpis-vzorek.txt')]).returncode == 0)
 shutil.copy('test/podpis-vzorek.txt.podpis', os.path.join(W, 'a.txt.podpis')); open(os.path.join(W, 'a.txt'), 'w').write('jiny text'); ok('zmeneny soubor podpis neprojde', subprocess.run([EXE, '--overit=' + os.path.join(W, 'a.txt')]).returncode == 3)
+os.makedirs(os.path.join(W, 'zvuk')); json.dump({'updCode': '999999'}, open(os.path.join(W, 'zvuk', 'nastaveni.json'), 'w'))
 a = App('zvuk', '--bez-okna'); D = json.loads(a('devices')); [print('   ', 'vstup ' if d['in'] else 'vystup', d['kind'], d['name'], '*' if d['def'] else '') for d in D]
 f = lambda i, asio: next((d for d in D if d['in'] == i and d['asio'] == asio and (asio or 'CABLE' in d['name'])), None)
 i, o = f(True, True), f(False, True); a('rig', '0\n'); a('source', 0); a('channel', 0)
@@ -38,7 +39,7 @@ else: ok('virtualni kabel je k dispozici', False)
 a('stop'); a('save', 'zkouska', 'ěšč'); time.sleep(1); ok('nastaveni na disku', 'ěšč' in open(os.path.join(a.dir, 'nastaveni.json'), encoding='utf-8').read())
 r = subprocess.run([sys.executable, 'test/ui_pc.py', a.url, OUT], capture_output=True, text=True, encoding='utf-8', env=dict(os.environ, PYTHONIOENCODING='utf-8')); print(r.stdout, r.stderr[-1500:]); ok('obrazovky', r.returncode == 0)
 # výměna programu za chodu
-shutil.copy(EXE, os.path.join(a.dir, 'aktualizace.exe')); a('save', 'updCode', '999999'); ok('aktualizace pripravena', a('updReady') is True); old = a.url; a('updInstall'); a.wait(old); ok('program se vymenil a znovu bezi', a.url != old and a('load' if 0 else 'midiList') == '' and not os.path.exists(os.path.join(a.dir, 'aktualizace.exe'))); time.sleep(3); ok('stary soubor uklizeny', not os.path.exists(a.exe + '.stary')); a.end()
+shutil.copy(EXE, os.path.join(a.dir, 'aktualizace.exe')); ok('aktualizace pripravena', a('updReady') is True); old = a.url; a('updInstall'); a.wait(old); ok('program se vymenil a znovu bezi', a.url != old and a('midiList') == '' and not os.path.exists(os.path.join(a.dir, 'aktualizace.exe'))); time.sleep(3); ok('stary soubor uklizeny', not os.path.exists(a.exe + '.stary')); a.end()
 b = App('porucha', '--bez-okna', ASIO_CHYBA='start'); D = json.loads(b('devices')); print('   ', b('start', f(True, True)['id'], f(False, True)['id'], True, True, 0)); ok('po poruse ovladace program bezi', b.st()['on'] == 0); b.end()
 # okno
 os.environ['WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS'] = '--remote-debugging-port=9222'; c = App('okno', '--zkouska'); from playwright.sync_api import sync_playwright

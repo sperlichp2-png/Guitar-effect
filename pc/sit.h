@@ -41,7 +41,15 @@ inline bool ends(const std::string &s, const char *e) { size_t n = strlen(e); re
 struct Conn {
     SOCKET s; std::string buf; size_t pos = 0; std::mutex wm;
     explicit Conn(SOCKET x) : s(x) { int one = 1; setsockopt(s, IPPROTO_TCP, TCP_NODELAY, (const char *) &one, sizeof one); timeout(30000, 15000); }
-    ~Conn() { closesocket(s); }
+    // Windows při zavření s nepřečtenými daty odpověď zahodí, proto se zbytek nejdřív dočte
+    ~Conn() {
+#ifdef _WIN32
+        shutdown(s, SD_SEND);
+#else
+        shutdown(s, SHUT_WR);
+#endif
+        timeout(300, 300); char b[4096]; for (int i = 0; i < 256 && recv(s, b, sizeof b, 0) > 0; i++) { } closesocket(s);
+    }
     void timeout(int rx, int tx) {
 #ifdef _WIN32
         DWORD a = rx, b = tx;

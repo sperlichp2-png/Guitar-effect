@@ -134,7 +134,7 @@ private:
     }
     std::string winOpen(const Dev &i, bool ho, const Dev &o, bool wantIn) {
         if (!okCtx) return "Zvuk Windows neodpovídá."; ma_device_id a, b; ma_device_config c = ma_device_config_init(ma_device_type_playback); ma_result r;
-        c.sampleRate = 48000; c.periodSizeInFrames = wantIn ? size : std::max(size, 480); c.performanceProfile = wantIn ? ma_performance_profile_low_latency : ma_performance_profile_conservative; c.pUserData = this; c.notificationCallback = onNote; c.wasapi.noAutoConvertSRC = MA_TRUE; c.wasapi.usage = ma_wasapi_usage_pro_audio; c.noPreSilencedOutputBuffer = MA_TRUE; c.noClip = MA_TRUE;
+        c.sampleRate = 48000; c.periodSizeInFrames = wantIn ? size : std::max(size, 480); c.performanceProfile = wantIn ? ma_performance_profile_low_latency : ma_performance_profile_conservative; c.pUserData = this; c.notificationCallback = onNote; c.wasapi.noAutoConvertSRC = MA_TRUE; c.wasapi.usage = ma_wasapi_usage_pro_audio; c.noPreSilencedOutputBuffer = MA_TRUE; c.noClip = MA_TRUE; c.noFixedSizedCallback = MA_TRUE;
         ma_device_config k = c; k.deviceType = ma_device_type_capture; k.dataCallback = onIn; k.capture.format = ma_format_f32; k.capture.channels = 2; k.capture.channelMixMode = ma_channel_mix_mode_simple;
         c.dataCallback = onOut; c.playback.format = ma_format_f32; c.playback.channels = 2; if (ho && devId(o, b)) c.playback.pDeviceID = &b;
         live = wantIn; primed = false; rw = rr = 0;
