@@ -222,6 +222,7 @@ private:
 int main() { static Studio s; if (!s.begin()) { fprintf(stderr, "chybí zdroje\n"); return 1; } printf("%s\n", s.url().c_str()); fflush(stdout); while (true) std::this_thread::sleep_for(std::chrono::seconds(1)); }
 #else
 int WINAPI wWinMain(HINSTANCE, HINSTANCE, LPWSTR cmd, int) {
+    CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);   // okno WebView2 potřebuje tenhle režim, musí přijít dřív než zvuk
     std::wstring a = cmd; bool bez = a.find(L"--bez-okna") != std::wstring::npos, zk = bez || a.find(L"--zkouska") != std::wstring::npos, neu = a.find(L"--po-aktualizaci") != std::wstring::npos; WSADATA w; WSAStartup(MAKEWORD(2, 2), &w);
     // zkouška podpisu: --overit=soubor, výsledek je v návratovém kódu
     if (size_t v = a.find(L"--overit="); v != std::wstring::npos) { fs::path f = a.substr(v + 9), g = f; g += L".podpis"; std::string d, p; return slurp(f, d) && slurp(g, p) && signedOk(sha256(d), p, KLIC, sizeof KLIC) ? 0 : 3; }
