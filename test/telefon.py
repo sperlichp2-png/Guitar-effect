@@ -51,6 +51,9 @@ if wait("EV.some(e=>e[0]==='import'||e[0]==='noDownload')",60) and J("EV.some(e=
 ck(wait("EV.some(e=>e[0]==='import')",60) is not None,'stazeni modelu A2: '+str(J("JSON.stringify(EV)"))[:200])
 ck(J("A.pkce().split(' ').length")==2,'prihlasovaci klice'); J("dOn=true;dp.p=1;drumsGo()"); time.sleep(1.5); ck((J("JSON.parse(A.status()).beat") or 0)>=0,'bici'); J("dOn=false;drumsGo();A.loop(1)"); time.sleep(1.5); J("A.loop(1)"); time.sleep(.5); ck((J("JSON.parse(A.status()).ll") or 0)>40000 and J("JSON.parse(A.status()).ls")==2,'looper'); J("A.loop(3)")
 J("A.stop()"); time.sleep(.5); e=J("(()=>{const m=devs().find(d=>d.in&&d.kind==='mic'),o=devs().find(d=>!d.in);A.source(0);return A.start(m?m.id:0,o?o.id:0,true,false,0)})()"); time.sleep(2); s=json.loads(J("A.status()")); ck(e=='' and s['live']==1 and s['on']==1,f'zivy vstup z mikrofonu: {e} {s}')
+for md in range(4):
+    e=J("(()=>{const c=devs().find(d=>d.in&&d.kind==='mic'),o=devs().find(d=>!d.in);want=false;A.stop();A.mode(%d);A.beep(1);return A.start(c?c.id:0,o?o.id:0,true,false,0)})()"%md); time.sleep(1.5); a1=json.loads(J("A.status()")); time.sleep(1); a2=json.loads(J("A.status()")); ck(e=='' and a2['on']==1 and a2['md']==md and a2['cb']>a1['cb'] and a2['gi']>a1['gi'],f"zpusob prehravani {md}: {e} volani {a2['cb']-a1['cb']}, vstup {a2['gi']-a1['gi']}")
+J("A.beep(0);A.mode(0)"); ck(len(str(J("A.vol()")).split('|'))==3,'hlasitost telefonu '+str(J("A.vol()")))
 J("EV=[];A.rig('0\\n7|amp|1|neexistuje||1,1')"); ck(wait("EV.some(e=>e[0]==='missing')",5) is not None,'chybejici soubor ohlasen')
 ck(J("page('rig');qf='all';view('list');(e=>{e.firstChild.click();return cur.id===e.dataset.id})(document.querySelectorAll('#qi .qr')[7])")==True,'rychly seznam zvuku');
 # Kytarová škola a podkresy ve skutečném zvukovém jádře

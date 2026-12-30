@@ -153,7 +153,7 @@ const NAVOD=[
  ['h','Pedál nereaguje'],
  ['-','V Nastavení → Nožní pedály je dole **Poslední signál**. Když se při sešlápnutí nemění, pedál není připojený.','Bluetooth pedál může být spojený s jinou aplikací. Zavři ji a dej **Najít** znovu.','Přepínač zabírá jen každé druhé sešlápnutí? Přiřaď ho znovu, appka pozná, že drží stav.','Expresní pedál jde obráceně? Klepni na jeho řádek v seznamu.','Expresní pedál se skoro nehýbe? Potřebuje stereo (TRS) konektor. Zkus přepínač polarity na pedálu.'],
  ['h','Není nic slyšet'],
- ['-','Svítí vlevo nahoře kontrolka? Když ne, klepni na **Zapnout**.','Hýbe se vstup, ale výstup ne? Zapni aparát a přidej Hlasitost.','Se zapojenou kartou jde zvuk do ní. Sluchátka patří do karty, ne do telefonu.'],
+ ['-','Svítí vlevo nahoře kontrolka? Když ne, klepni na **Zapnout**.','Hýbe se vstup, ale výstup ne? Zapni aparát a přidej Hlasitost.',...(typeof PC!=='undefined'&&PC?['Se zapojenou kartou jde zvuk do ní. Sluchátka patří do karty, ne do telefonu.']:['Se zapojenou kartou jde zvuk do ní. Když máš sluchátka zapojená v telefonu, hraje appka do nich. Jinam ho pošleš v Nastavení → Zvuková karta.','Pořád ticho? Klepni vpravo nahoře na zdroj zvuku a pak na **Neslyším zvuk nebo chrastí**. Appka vyzkouší výstupy jeden po druhém.'])],
  ['h','Ukázka hraje, kytara ne'],
  ['-','Vpravo nahoře musí být **Kytara**.','Bliká na kartě při hraní SIG? Když ne, zkontroluj kabel, hlasitost na kytaře a GAIN.','SIG bliká, ale v appce je ticho: Nastavení → Zvuková karta a přepni **Vstup 1** nebo **Vstup 2**.','Povol appce mikrofon v nastavení telefonu.'],
  ['h','Telefon kartu nevidí'],

@@ -50,7 +50,14 @@ struct Host {
     virtual void boost(bool) {}
     void setDemo(std::vector<float> &&d) { std::lock_guard<std::mutex> g(demoMx); demo = std::move(d); dp = 0; }
     void startTest() { tN = 0; tRun = 0; tNoise = 0; testMs = 0; testState = 1; }
+    /** Zkouška „Neslyším zvuk“: 1 = místo hraní dokola pípá. */
+    std::atomic<int> beep{0};
 protected:
+    uint32_t bp = 0;
+    void beepOut(float *o, int ch, int n) {
+        if (!beep) { bp = 0; return; }
+        for (int i = 0; i < n; i++, bp++) { uint32_t t = bp % 36000; float e = t < 480 ? t / 480.f : t < 11520 ? 1.f : t < 12000 ? (12000 - t) / 480.f : 0, x = .22f * e * (float) std::sin(t * 2 * dsp::PI * 660 / 48000); for (int c = 0; c < ch; c++) o[i * ch + c] = x; }
+    }
     float mono[512], L[512], R[512]; size_t dp = 0; int tN = 0, tRun = 0; float tNoise = 0, tRes[5];
     // Ukázka nepotřebuje okamžitou odezvu, proto se počítá 100 ms napřed ve vlastním vlákně. Krátké zaváhání telefonu pak není slyšet, a když nestačí, náskok se sám prodlouží až na půl vteřiny.
     static constexpr uint32_t AH = 32768; std::atomic<uint32_t> lead{4800}; std::vector<float> ahB = std::vector<float>(2 * AH, 0.f); std::atomic<uint32_t> ahW{0}, ahR{0}; std::atomic<bool> ahRun{false}; std::thread ahT;

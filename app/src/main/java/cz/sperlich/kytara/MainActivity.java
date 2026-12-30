@@ -300,6 +300,11 @@ public class MainActivity extends Activity {
             if (running && background) service(true);
             return e;
         }
+        @JavascriptInterface public void mode(int m) { Native.mode(m); }
+        @JavascriptInterface public void beep(int on) { Native.beep(on); }
+        /** Hlasitost médií právě používaného výstupu: teď|nejvyšší|ztlumeno. Android ji má pro každý výstup zvlášť, nová karta může začínat na nule. */
+        @JavascriptInterface public String vol() { return am.getStreamVolume(AudioManager.STREAM_MUSIC) + "|" + am.getStreamMaxVolume(AudioManager.STREAM_MUSIC) + "|" + (am.isStreamMute(AudioManager.STREAM_MUSIC) ? 1 : 0); }
+        @JavascriptInterface public void volUp() { try { am.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_UNMUTE, 0); int m = am.getStreamMaxVolume(AudioManager.STREAM_MUSIC); if (am.getStreamVolume(AudioManager.STREAM_MUSIC) < m * 6 / 10) am.setStreamVolume(AudioManager.STREAM_MUSIC, m * 6 / 10, AudioManager.FLAG_SHOW_UI); } catch (RuntimeException ignored) { } }
         @JavascriptInterface public void stop() { running = false; Native.stop(); service(false); }
         @JavascriptInterface public String status() { return Native.status(); }
         @JavascriptInterface public void background(boolean b) { background = b; service(b && running); }

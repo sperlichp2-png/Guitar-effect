@@ -1,8 +1,6 @@
-Opravená nekonečná vazba, nové zvuky a dvě velké novinky: vlastní pedály a hudební nástroje.
+Oprava pro telefon se zvukovou kartou, který mlčel nebo chrastil.
 
-- **Vazba u The Edge:** ozvěna a dozvuk se teď vždycky ztiší samy, i při nejdelším nastavení. Když pedál vypneš, doznívání skončí.
-- **The Edge:** 13 zvuků místo jednoho, třeba dvě ozvěny, nekonečný tón, Whammy, funky filtr nebo Vertigo.
-- **Metallica:** čistá kytara jako Nothing Else Matters, k tomu akustické vrstvy, sólo v baladě a čistý zvuk z osmdesátých let.
-- **Postav si vlastní pedál:** Pedály → Přidat → Postavit vlastní pedál. Spojíš až 8 libovolných efektů a vybereš, které knoflíky budou venku.
-- **Hudební nástroje:** kytara zahraje jako varhany, piano, smyčce, housle, flétna, trubka, sbor a další, celkem 18 nástrojů. Umí i akordy.
-- V Návodu jsou k obojímu nové kapitoly.
+- **Karta chrastí:** pro USB kartu appka sama volí klidnější cestu zvuku s větší zásobou.
+- **Neslyším zvuk nebo chrastí:** nová zkouška. Klepni vpravo nahoře na zdroj zvuku, nebo ji najdeš v Nastavení → Zvuková karta. Appka pípá různými způsoby a zapamatuje si ten, který hraje čistě.
+- **Sluchátka v telefonu:** když jsou zapojená, hraje appka do nich, i když je připojená karta.
+- **Hlasitost:** appka upozorní, když je hlasitost telefonu na nule. Android ji má pro kartu a pro telefon zvlášť.

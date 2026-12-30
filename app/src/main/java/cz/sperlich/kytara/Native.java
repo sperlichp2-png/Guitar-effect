@@ -2,6 +2,8 @@ package cz.sperlich.kytara;
 
 final class Native {
     static { System.loadLibrary("kytara"); }
+    static native void mode(int m);
+    static native void beep(int on);
     static native String start(int inId, int outId, boolean wantInput, boolean stereoInput, int bursts);
     static native void stop();
     static native String status();

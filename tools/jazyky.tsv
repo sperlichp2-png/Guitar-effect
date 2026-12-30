@@ -3395,3 +3395,40 @@ Držené akordy	Held chords	Gehaltene Akkorde
 Pomalá melodie	Slow melody	Langsame Melodie
 Upravit pedál	Edit pedal	Pedal bearbeiten
 Načteno zvuků: {0}, pedálů: {1}	Loaded sounds: {0}, pedals: {1}	Geladene Sounds: {0}, Pedale: {1}
+Se zapojenou kartou jde zvuk do ní. Když máš sluchátka zapojená v telefonu, hraje appka do nich. Jinam ho pošleš v Nastavení → Zvuková karta.	With an interface connected, the sound goes to it. If headphones are plugged into the phone, the app plays into them. To send it elsewhere, go to Settings → Audio interface.	Mit angeschlossenem Interface geht der Ton dorthin. Stecken Kopfhörer im Handy, spielt die App in sie. Woandershin schickst du ihn unter Einstellungen → Audio-Interface.
+Pořád ticho? Klepni vpravo nahoře na zdroj zvuku a pak na **Neslyším zvuk nebo chrastí**. Appka vyzkouší výstupy jeden po druhém.	Still silent? Tap the sound source at the top right and then **No sound or crackling**. The app tries the outputs one by one.	Immer noch still? Tippe oben rechts auf die Klangquelle und dann auf **Kein Ton oder Knacken**. Die App probiert die Ausgänge nacheinander durch.
+Neslyším zvuk nebo chrastí	No sound or crackling	Kein Ton oder Knacken
+Způsob přehrávání. Nejkratší zpoždění má Rychlý, ostatní jsou pro telefony, kde mlčí nebo chrastí.	Playback method. Fast has the shortest delay, the others are for phones where it stays silent or crackles.	Wiedergabeart. Schnell hat die kürzeste Verzögerung, die anderen sind für Handys, auf denen sie stumm bleibt oder knackt.
+Appka vyzkouší výstupy a způsoby, dokud to nezahraje čistě.	The app tries outputs and methods until it plays cleanly.	Die App probiert Ausgänge und Arten durch, bis es sauber klingt.
+Rychlý	Fast	Schnell
+Sdílený	Shared	Geteilt
+Opatrný	Careful	Vorsichtig
+Starší	Older	Älter
+Pípá zvuková karta. Sluchátka měj v ní, ve zdířce PHONES, a knoflík PHONES aspoň na třetině.	The audio interface is beeping. Plug the headphones into its PHONES jack and set the PHONES knob to at least a third.	Das Audio-Interface piept. Steck die Kopfhörer dort in PHONES und dreh den PHONES-Regler mindestens auf ein Drittel.
+Pípají sluchátka v telefonu.	The headphones in the phone are beeping.	Die Kopfhörer im Handy piepen.
+Pípá reproduktor telefonu.	The phone speaker is beeping.	Der Handylautsprecher piept.
+Pípají Bluetooth sluchátka.	The Bluetooth headphones are beeping.	Die Bluetooth-Kopfhörer piepen.
+Appka bude pípat různými způsoby a ty řekneš, kdy je to čisté. Co zahraje čistě, to si zapamatuje.	The app will beep in different ways and you say when it is clean. It remembers what played cleanly.	Die App piept auf verschiedene Arten und du sagst, wann es sauber klingt. Was sauber klang, merkt sie sich.
+Telefon kartu vidí.	The phone sees the interface.	Das Handy sieht das Interface.
+Telefon kartu nevidí. Svítí na ní POWER? Zkus ji zapojit přímo do telefonu, bez rozbočovače a nabíječky. Kabel nebo redukce musí umět data (OTG).	The phone does not see the interface. Is POWER lit on it? Try plugging it straight into the phone, without a hub or charger. The cable or adapter must carry data (OTG).	Das Handy sieht das Interface nicht. Leuchtet POWER? Schließ es direkt ans Handy an, ohne Hub und Ladegerät. Kabel oder Adapter müssen Daten übertragen (OTG).
+Hlasitost telefonu je nízko.	The phone volume is low.	Die Handylautstärke ist niedrig.
+Hlasitost telefonu je na nule.	The phone volume is at zero.	Die Handylautstärke steht auf null.
+Přidat hlasitost	Turn it up	Lauter stellen
+Na kartě stáhni PHONES a přidej ho, až to začne pípat.	Turn PHONES on the interface down and raise it once the beeping starts.	Dreh PHONES am Interface herunter und dann auf, wenn das Piepen beginnt.
+Začít zkoušku	Start the test	Test starten
+zařízení zmizelo	device disappeared	Gerät verschwunden
+Slyšíš čisté pípání?	Can you hear clean beeping?	Hörst du ein sauberes Piepen?
+Způsob: {0}	Method: {0}	Art: {0}
+Ano, čistě	Yes, clean	Ja, sauber
+Nic neslyším	I hear nothing	Ich höre nichts davon
+Chrastí nebo praská	It rattles or crackles	Es rasselt oder knackt
+chrastí	rattles	rasselt
+ticho	silence	still
+Zkouška {0} z {1}.	Test {0} of {1}.	Test {0} von {1}.
+Hotovo, takhle to bude hrát pořád. Způsob: {0}.	Done, it will always play this way. Method: {0}.	Fertig, so spielt es ab jetzt immer. Art: {0}.
+Čistě to nehrálo	It never played cleanly	Es klang nie sauber
+Vyzkoušej sluchátka jinde, třeba v jiném telefonu. U karty musí svítit POWER a PHONES nesmí být na nule.	Try the headphones elsewhere, for example in another phone. POWER must be lit on the interface and PHONES must not be at zero.	Probier die Kopfhörer woanders aus, etwa an einem anderen Handy. Am Interface muss POWER leuchten und PHONES darf nicht auf null stehen.
+Hraje do stejných sluchátek hudba z jiné appky? Když ne, chyba je v kabelu, hlasitosti nebo nastavení telefonu.	Does music from another app play in the same headphones? If not, the fault is in the cable, the volume or the phone settings.	Spielt Musik aus einer anderen App in denselben Kopfhörern? Wenn nicht, liegt es am Kabel, an der Lautstärke oder an den Handyeinstellungen.
+Snímek téhle obrazovky je pro opravu nejužitečnější:	A screenshot of this screen helps most with the fix:	Ein Screenshot dieses Bildschirms hilft am meisten bei der Reparatur:
+Hlasitost telefonu je na nule, proto nic neslyšíš.	The phone volume is at zero, so you hear nothing.	Die Handylautstärke steht auf null, deshalb hörst du nichts.
+Zvuk v telefonu stojí, zkouším jiný způsob.	The phone’s audio has stalled, trying another method.	Der Ton im Handy steht, ich probiere eine andere Art.

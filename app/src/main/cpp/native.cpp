@@ -1,6 +1,7 @@
 #include <jni.h>
 #include <cstring>
 #include <oboe/Oboe.h>
+#include <oboe/OboeExtensions.h>
 #include <mutex>
 #include <thread>
 #include <string>
@@ -20,19 +21,21 @@ static void fastThread(bool prio) { if (bigCount > 0) sched_setaffinity(0, sizeo
 
 class Audio : public AudioStreamDataCallback, public AudioStreamErrorCallback, public gtr::Host {
 public:
-    std::atomic<int> extra{0}, core{-1};
+    std::atomic<int> extra{0}, core{-1}, mode{0}; std::atomic<uint32_t> calls{0}, got{0};
+    // Způsob přehrávání: 0 rychlý, 1 sdílený (bez MMAP, přes rychlý mixér), 2 opatrný (běžná cesta systému), 3 starší rozhraní OpenSL ES. Některé telefony s USB kartou v rychlém režimu mlčí.
+    static void way(AudioStreamBuilder &b, int m) { b.setPerformanceMode(m == 2 ? PerformanceMode::None : PerformanceMode::LowLatency)->setSharingMode(m ? SharingMode::Shared : SharingMode::Exclusive)->setUsage(m ? Usage::Media : Usage::Game)->setInputPreset(m ? InputPreset::VoiceRecognition : InputPreset::VoicePerformance); if (m == 3) b.setAudioApi(AudioApi::OpenSLES); }
     void boost(bool prio) override { fastThread(prio); }
     std::string start(int inId, int outId, bool wantIn, bool stereoIn, int bursts) {
-        std::lock_guard<std::mutex> g(mx); closeAll(); lost = false; drops = 0; primed = false; pinned = false; extra = bursts; if (bigCount < 0) findBig(); AudioStreamBuilder o;
-        o.setDirection(Direction::Output)->setPerformanceMode(PerformanceMode::LowLatency)->setSharingMode(SharingMode::Exclusive)->setFormat(AudioFormat::Float)->setChannelCount(2)->setSampleRate(48000)->setFormatConversionAllowed(true)->setChannelConversionAllowed(true)
-            ->setSampleRateConversionQuality(SampleRateConversionQuality::Medium)->setUsage(Usage::Game)->setDataCallback(this)->setErrorCallback(this);
+        std::lock_guard<std::mutex> g(mx); closeAll(); lost = false; drops = 0; primed = false; pinned = false; extra = bursts; if (bigCount < 0) findBig(); AudioStreamBuilder o; const int md = mode; OboeExtensions::setMMapEnabled(md == 0); way(o, md); calls = 0; got = 0;
+        o.setDirection(Direction::Output)->setFormat(AudioFormat::Float)->setChannelCount(2)->setSampleRate(48000)->setFormatConversionAllowed(true)->setChannelConversionAllowed(true)
+            ->setSampleRateConversionQuality(SampleRateConversionQuality::Medium)->setDataCallback(this)->setErrorCallback(this);
         if (outId > 0) o.setDeviceId(outId);
         Result r = o.openStream(out); if (r != Result::OK) return std::string("Výstup nejde otevřít: ") + convertToText(r);
-        out->setBufferSizeInFrames(out->getFramesPerBurst() * (bursts > 0 ? bursts : wantIn ? 2 : 4)); out->setPerformanceHintEnabled(true);
+        out->setBufferSizeInFrames(out->getFramesPerBurst() * (bursts > 0 ? bursts : wantIn ? (md ? 3 : 2) : (md ? 8 : 4))); out->setPerformanceHintEnabled(true);
         if (!wantIn) aheadStart();
         if (wantIn) {
-            AudioStreamBuilder b; b.setDirection(Direction::Input)->setPerformanceMode(PerformanceMode::LowLatency)->setSharingMode(SharingMode::Exclusive)->setFormat(AudioFormat::Float)->setChannelCount(stereoIn ? 2 : 1)->setSampleRate(48000)->setFormatConversionAllowed(true)->setChannelConversionAllowed(true)
-                ->setSampleRateConversionQuality(SampleRateConversionQuality::Medium)->setInputPreset(InputPreset::VoicePerformance)->setErrorCallback(this);
+            AudioStreamBuilder b; way(b, md); b.setDirection(Direction::Input)->setFormat(AudioFormat::Float)->setChannelCount(stereoIn ? 2 : 1)->setSampleRate(48000)->setFormatConversionAllowed(true)->setChannelConversionAllowed(true)
+                ->setSampleRateConversionQuality(SampleRateConversionQuality::Medium)->setErrorCallback(this);
             if (inId > 0) b.setDeviceId(inId);
             r = b.openStream(in); if (r != Result::OK) { closeAll(); return std::string("Vstup nejde otevřít: ") + convertToText(r); }
             nIn = in->getChannelCount(); inBuf.assign((size_t) 8192 * nIn, 0.f); r = in->requestStart(); if (r != Result::OK) { closeAll(); return std::string("Vstup se nespustil: ") + convertToText(r); }
@@ -42,21 +45,21 @@ public:
     }
     void stop() { std::lock_guard<std::mutex> g(mx); closeAll(); }
     DataCallbackResult onAudioReady(AudioStream *s, void *data, int32_t n) override {
-        flushDenormals(); if (!pinned) { pinned = true; fastThread(false); } core = sched_getcpu(); float *o = (float *) data; const int ch = s->getChannelCount(); AudioStream *is = in.get();
-        if (ahRun) { aheadOut(o, ch, n); if (tuner) tuner->tune(); return DataCallbackResult::Continue; }
+        flushDenormals(); if (!pinned) { pinned = true; fastThread(false); } core = sched_getcpu(); calls++; float *o = (float *) data; const int ch = s->getChannelCount(); AudioStream *is = in.get();
+        if (ahRun) { aheadOut(o, ch, n); beepOut(o, ch, n); if (tuner) tuner->tune(); return DataCallbackResult::Continue; }
         for (int off = 0; off < n; off += 512) {
             int m = std::min(512, (int) n - off); memset(mono, 0, sizeof(float) * m); if (is) readInput(is, m);
             block(m, is != nullptr);
             for (int i = 0; i < m; i++) { if (ch == 1) o[off + i] = .5f * (L[i] + R[i]); else { o[(off + i) * ch] = L[i]; o[(off + i) * ch + 1] = R[i]; } }
         }
-        if (tuner) tuner->tune(); return DataCallbackResult::Continue;
+        beepOut(o, ch, n); if (tuner) tuner->tune(); return DataCallbackResult::Continue;
     }
     void onErrorAfterClose(AudioStream *, Result) override { lost = true; }
     std::string status() {
         std::unique_lock<std::mutex> g(mx, std::try_to_lock); if (!g.owns_lock()) return "{\"busy\":true}"; std::ostringstream j; bool on = out && out->getState() == StreamState::Started && !lost; double lat = -1; int xr = 0, burst = 0; bool fast = false, mmap = false;
         if (on) { auto lo = out->calculateLatencyMillis(); burst = out->getFramesPerBurst(); fast = out->getPerformanceMode() == PerformanceMode::LowLatency && (!in || in->getPerformanceMode() == PerformanceMode::LowLatency); mmap = out->getSharingMode() == SharingMode::Exclusive; auto x = out->getXRunCount(); if (x) xr = x.value(); if (lo) { lat = lo.value(); if (in) { auto li = in->calculateLatencyMillis(); if (li) lat += li.value(); else lat = -1; } } }
         j << "{\"on\":" << on << ",\"lost\":" << lost.load() << ",\"live\":" << (in ? 1 : 0) << ",\"lat\":" << num(lat) << ",\"xruns\":" << xr << ",\"burst\":" << burst << ",\"fast\":" << fast << ",\"mmap\":" << mmap
-          << ",\"core\":" << core.load() << ",\"big\":" << (bigCount > 0 && core >= 0 && core < 16 && CPU_ISSET(core.load(), &bigSet) ? 1 : 0);
+          << ",\"cb\":" << calls.load() << ",\"gi\":" << got.load() << ",\"md\":" << mode.load() << ",\"core\":" << core.load() << ",\"big\":" << (bigCount > 0 && core >= 0 && core < 16 && CPU_ISSET(core.load(), &bigSet) ? 1 : 0);
         common(j, on && out ? outLat() : 0); j << "}"; return j.str();
     }
     double outLat() { auto l = out->calculateLatencyMillis(); return l ? l.value() : 0; }
@@ -65,7 +68,7 @@ private:
     void closeAll() { if (out) { out->stop(); out->close(); } if (in) { in->stop(); in->close(); } tuner.reset(); out.reset(); in.reset(); aheadStop(); }
     void readInput(AudioStream *is, int m) {
         float *b = inBuf.data(); if (!primed) { while (true) { auto r = is->read(b, 4096, 0); if (!r || r.value() < 4096) break; } primed = true; return; }
-        auto r = is->read(b, m, 0); int got = r ? r.value() : 0; if (got < m) drops++; take(b, nIn, got, m);
+        auto r = is->read(b, m, 0); int k = r ? r.value() : 0; got += k; if (k < m) drops++; take(b, nIn, k, m);
         auto av = is->getAvailableFrames(); int bu = is->getFramesPerBurst(), lim = std::max(2 * bu, m) + 2 * bu; if (av && av.value() > lim) { is->read(b, std::min(av.value() - lim / 2, 8192), 0); drops++; }   // různé hodiny vstupu a výstupu: latence nesmí růst
     }
 };
@@ -75,6 +78,8 @@ static std::vector<uint8_t> bytes(JNIEnv *e, jbyteArray a) { int n = e->GetArray
 #define J(ret, name) extern "C" JNIEXPORT ret JNICALL Java_cz_sperlich_kytara_Native_##name
 J(jstring, start)(JNIEnv *e, jclass, jint i, jint o, jboolean w, jboolean st, jint b) { return e->NewStringUTF(A()->start(i, o, w, st, b).c_str()); }
 J(void, stop)(JNIEnv *, jclass) { A()->stop(); }
+J(void, mode)(JNIEnv *, jclass, jint m) { A()->mode = m < 0 || m > 3 ? 0 : m; }
+J(void, beep)(JNIEnv *, jclass, jint b) { A()->beep = b; }
 J(jstring, status)(JNIEnv *e, jclass) { return e->NewStringUTF(A()->status().c_str()); }
 J(void, global)(JNIEnv *, jclass, jint i, jfloat v) { if (i >= 0 && i < gtr::NG) A()->eng.g[i] = v; }
 J(void, rig)(JNIEnv *e, jclass, jstring s) { Str t(e, s); A()->eng.setRig(t.c); }
