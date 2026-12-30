@@ -13,7 +13,7 @@ with SP() as p:
     assert g.is_visible('#wel') and NM()=='Brian May'; g.click('#w-demo'); assert not g.is_visible('#wel') and J('ST.on')==1 and J('src')=='auto' and J("load('seen',0)")==1
     for i in J('F.map(p=>p.id)'): J('i=>pick(i)',i)
     # seznam
-    J("pick('nofx')");assert g.locator('#qi .qr').count()==90;g.locator('#qi .qr button').first.scroll_into_view_if_needed();g.locator('#qi .qr').nth(3).locator('button').first.click();assert NM()==g.locator('#qi .qr.on b').inner_text();[g.click('#nxt') for _ in range(9)]
+    J("pick('nofx')");assert g.locator('#qi .qr').count()==125;g.locator('#qi .qr button').first.scroll_into_view_if_needed();g.locator('#qi .qr').nth(3).locator('button').first.click();assert NM()==g.locator('#qi .qr.on b').inner_text();[g.click('#nxt') for _ in range(9)]
     vis="(()=>{const o=document.querySelector('#qi .on'),L=document.querySelector('#qi');return o.offsetTop>=L.scrollTop&&o.offsetTop+o.offsetHeight<=L.scrollTop+L.clientHeight})()";assert J(vis)
     s0=NM();c=g.locator('#nm').bounding_box();g.mouse.move(c['x']+200,c['y']+40);g.mouse.down();g.mouse.move(c['x']+60,c['y']+42,steps=4);g.mouse.up();assert NM()!=s0,'přejetí prstem'
     g.locator('#qi .qr.on .st').click();assert J('fav.size')==1;J("qf='fav';quick()");assert g.locator('#qi .qr').count()==1;J("qf='all';quick()")
@@ -67,7 +67,7 @@ with SP() as p:
     exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'ui_skola.py')).read())
     # návod: kapitoly, hledání, odkazy
     g.click('nav [data-p=man]');assert g.is_visible('#man');J("onNative('back','')")
-    g.click('nav [data-p=set]');g.locator('#p-set .op',has_text='Zapojení karty').click();assert g.is_visible('#man') and g.locator('#man .ch').count()==25;sh('m1')
+    g.click('nav [data-p=set]');g.locator('#p-set .op',has_text='Zapojení karty').click();assert g.is_visible('#man') and g.locator('#man .ch').count()==27;sh('m1')
     J("manual('karta')");g.wait_for_timeout(200);assert g.locator('#man .ch[open]').count()==1;sh('m2');J("document.querySelector('#man .bd').scrollTop+=620");sh('m3');J("manual('slovnik')");sh('m4');J("manual('potize')");sh('m5')
     # doporučené vybavení: součty, odškrtnutí, odkazy jen na povolené obchody
     import re

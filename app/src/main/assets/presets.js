@@ -33,6 +33,10 @@ P('page',G,'Jimmy Page','Špinavý lampák s trochou místnosti.','cream',[gt(-6
 P('iommi',G,'Tony Iommi','Laney s treble boosterem, tmavé a těžké.','tomb',[gt(-58),dv(0,.4,.4,.64),am('laney-gh100s-crunch',{gain:.6,bass:.58,treble:.46}),cb(V30,{high:6500}),rv(0,.12)],'black sabbath doom');
 P('hetfield',G,'James Hetfield','Mark IIC+ s vykousnutými středy.','groove',[gt(-52),cp('tube-screamer-mini-boost',{lev:1}),am('mesa-mark-iic-bez-eq',{gain:.45,tight:.45}),blk('eq',{b1:2,b4:-4,b5:-2,b7:1.5}),cb(MES),rv(0,.09)],'metallica master of puppets');
 P('hammett',G,'Kirk Hammett – sólo','Kvákadlo a vysoký gain s ozvěnou.','hammer',[gt(-54),blk('wah',{mode:1,pos:.5,sens:.45}),am('mesa-mark-iic-drive-8',{gain:.5,mid:.58}),cb(V30),dl(380,.22),rv(2,.12)],'metallica');
+P('hetfield-cisty',G,'James Hetfield – čistý','Čistá vybrnkávačka jako Nothing Else Matters. Krční snímač, hraj prsty.','arpeggio',[blk('comp',{sus:.38,att:.6}),am('roland-jc-120',{gain:.42,bass:.56,mid:.5,treble:.5}),cb(FEN,{mix:.35,high:9500},VOX),blk('cho',{rate:.12,depth:.32,mix:.3}),dl(390,.12,{fb:.2,mode:1,tone:.45}),rv(2,.27,{dec:.55,pre:28})],'metallica nothing else matters clean ballad');
+P('hetfield-osmdesat',G,'James Hetfield – čistý z osmdesátých let','Studenější tón s hlubším chorusem, jako začátek One nebo Fade to Black.','arpeggio',[blk('comp',{sus:.45}),am('roland-jc-120',{gain:.46,bass:.5,mid:.42,treble:.6}),cb(VOX),blk('cho',{rate:.22,depth:.55,mix:.48}),dl(450,.18,{fb:.28}),rv(1,.26,{dec:.5})],'metallica one fade to black sanitarium clean');
+P('hetfield-akustika',G,'Metallica – akustické vrstvy','Elektrika jako dvě akustiky vedle sebe.','arpeggio',[blk('comp',{sus:.35}),blk('aco',{body:.6,top:.55}),blk('dbl',{time:.4,wide:.8}),rv(2,.24,{dec:.5})],'metallica nothing else matters acoustic');
+P('hetfield-balada',G,'James Hetfield – sólo v baladě','Teplý zpívající lead s krčním snímačem, jako sólo v Nothing Else Matters.','slide',[gt(-58),blk('wah',{pos:.45,q:.25},'','',0),am('mesa-mark-iic-drive-5-5',{gain:.5,mid:.6,treble:.44,bass:.52}),cb(MES,{mix:.45},GRB),dl(430,.24,{fb:.3,mode:1,tone:.5}),rv(2,.22,{dec:.5})],'metallica nothing else matters solo');
 P('mustaine',G,'Dave Mustaine','Ostrý, suchý thrash.','thrash',[gt(-52),am('marshall-jvm-od2',{gain:.52,treble:.55,tight:.55}),cb(V30),rv(0,.08)],'megadeth thrash');
 P('dimebag',G,'Dimebag Darrell','Tranzistorově studený gain s ekvalizérem do V.','groove',[gt(-46),blk('eq',{b3:-2,b4:-3,b7:3}),am('yerasov-5000-booster',{gain:.5,tight:.5}),blk('eq',{b1:3,b4:-5,b5:-3,b8:1.5}),cb(V30),rv(0,.08)],'pantera');
 P('petrucci',G,'John Petrucci – sólo','Zpívající Boogie se stereo ozvěnou.','hammer',[gt(-54),cp('ibanez-ts9',{lev:3}),am('mesa-mark-iic-drive-8',{gain:.48,mid:.58}),cb(V30),blk('cho',{rate:.15,depth:.3,mix:.25}),dl(480,.25,{mode:3}),rv(2,.18)],'dream theater');
@@ -43,7 +47,19 @@ P('srv',G,'Stevie Ray Vaughan','Tube Screamer do čistého Fenderu, pružina.','
 P('clapton',G,'Eric Clapton','Hladký blues-rock s kulatou horní částí.','cream',[gt(-64),am('magnatone-super-59-naplno',{gain:.52,treble:.42,mid:.58}),cb(GRB),rv(0,.22)],'cream bluesbreaker');
 P('king',G,'B. B. King','Čistý tón na hraně, kousek prostoru.','mayer',[am('fender-deluxe-reverb',{gain:.26,mid:.55}),cb(FEN),rv(2,.2)],'blues');
 P('knopfler',G,'Mark Knopfler','Mezipoloha snímačů, kompresor, čistý Fender.','mayer',[blk('comp',{sus:.45}),am('fender-twin-vibrato',{gain:.54}),cb(FEN),rv(2,.2)],'dire straits sultans');
-P('edge',G,'The Edge','Tečkované osminy do Voxu.','celestial',[blk('comp',{sus:.35}),am('vox-ac10',{gain:.3}),cb(VOX),dl(375,.42,{fb:.4,mode:1,mod:.3}),rv(4,.2,{dec:.4})],'u2');
+P('edge',G,'The Edge','Tečkované osminy do Voxu a trocha nebe v dozvuku.','echo',[blk('comp',{sus:.35}),am('vox-ac10',{gain:.3}),cb(VOX),dl(357,.42,{fb:.4,mode:1,mod:.3}),rv(4,.2,{dec:.4})],'u2');
+P('edge-ulice',G,'The Edge – dvě ozvěny','Dvě ozvěny za sebou, jako Where the Streets Have No Name. Hraj rovné osminy.','echo',[blk('comp',{sus:.5}),am('vox-ac10',{gain:.36,treble:.56}),cb(VOX),dl(357,.55,{fb:.34,mode:0,tone:.72,mod:.35}),dl(476,.2,{fb:.2,mode:0,tone:.5,mod:.3}),rv(2,.16,{dec:.45})],'u2 streets joshua tree');
+P('edge-pride',G,'The Edge – Pride','Nakopnutý Vox a ozvěna skoro stejně silná jako kytara.','echo',[dv(4,.3,.55,.62),am('vox-ac15-top-boost',{gain:.42,treble:.54}),cb(VOX),dl(424,.5,{fb:.32,mode:0,tone:.66,mod:.25}),rv(2,.15)],'u2 in the name of love');
+P('edge-bez-tebe',G,'The Edge – nekonečný tón','Táhlé tóny jako With or Without You. Drž jeden tón a nech ho plavat.','lunar',[blk('comp',{sus:.85}),dv(8,.35,.35,.5),blk('vol',{swell:.55}),am('vox-ac15-nastaveni-2',{gain:.42,treble:.46}),cb(VOX,{high:6500}),dl(409,.45,{fb:.5,mode:1,tone:.5,mod:.35}),rv(4,.34,{dec:.6})],'u2 with or without you infinite');
+P('edge-nenasel',G,'The Edge – zvonivé akordy','Jasný čistý Vox jako I Still Haven’t Found What I’m Looking For.','stroke',[blk('comp',{sus:.45}),am('vox-ac15-nastaveni-2',{gain:.46,treble:.6,bass:.42}),cb(VOX),blk('cho',{rate:.14,depth:.25,mix:.22}),dl(445,.32,{fb:.3,mode:1,tone:.65}),rv(2,.2,{dec:.5})],'u2 still havent found');
+P('edge-nedele',G,'The Edge – pochod','Syrový a skoro bez ozvěny, jako Sunday Bloody Sunday.','brit',[gt(-62),am('vox-ac15-nastaveni-1',{gain:.5,mid:.56,treble:.56}),cb(VOX),dl(120,.12,{fb:.1,mode:1}),rv(0,.24,{dec:.5})],'u2 sunday bloody war');
+P('edge-tajemny',G,'The Edge – funky filtr','Automatické kvákadlo a fuzz jako Mysterious Ways.','behy',[blk('comp',{sus:.6}),dv(9,.5,.55,.58),blk('wah',{mode:1,pos:.4,sens:.65,q:.55,range:.45}),am('vox-ac15-nastaveni-1',{gain:.42}),cb(VOX),dl(300,.16,{fb:.2}),rv(0,.16)],'u2 mysterious ways achtung baby');
+P('edge-moucha',G,'The Edge – bzučivý lead','Rozpadající se fuzz s kvákadlem jako The Fly.','solo',[gt(-54),dv(8,.62,.62,.58),blk('wah',{mode:3,pos:.5,sens:.16,q:.35,range:.4}),am('vox-ac15-nastaveni-1',{gain:.55}),cb(VOX),dl(330,.24,{fb:.3,mode:3}),rv(2,.18)],'u2 fly achtung baby');
+P('edge-vytah',G,'The Edge – špinavý riff','Fuzz s oktávou a filtrem jako Elevation.','jednohlas',[gt(-50),blk('oct',{d1:.5,up:0,dry:.8}),dv(10,.55,.5,.56),blk('wah',{mode:1,pos:.3,sens:.5,q:.45,range:.35}),am('vox-ac15-nastaveni-1',{gain:.5}),cb(V30),rv(0,.14)],'u2 elevation');
+P('edge-lepsi',G,'The Edge – Whammy','Oktáva nahoru jako Even Better Than the Real Thing. Hýbej pruhem pedálu.','behy',[blk('comp',{sus:.45}),blk('pit',{semi:12,pos:1,mix:.55}),dv(4,.4,.5,.6),am('vox-ac15-nastaveni-1',{gain:.48}),cb(VOX),dl(400,.3,{fb:.35,mode:3}),rv(2,.2)],'u2 even better real thing pitch');
+P('edge-den',G,'The Edge – krásný den','Třpytivá ozvěna a široký prostor jako Beautiful Day.','echo',[blk('comp',{sus:.4}),am('vox-ac10',{gain:.44,treble:.55}),cb(VOX),dl(331,.4,{fb:.38,mode:3,tone:.7}),rv(4,.26,{dec:.5}),blk('trm',{rate:9,depth:.7,shape:0},'','',0)],'u2 beautiful day');
+P('edge-zavrat',G,'The Edge – Vertigo','Hlasitý, suchý a rovně do zdi.','power',[gt(-54),dv(2,.35,.5,.66),am('vox-ac15-top-boost',{gain:.6,mid:.56}),cb(VOX,{mix:.4},V30),rv(0,.12)],'u2 vertigo');
+P('edge-mesto',G,'The Edge – světla města','Shimmer a ozvěna přes celé stereo, na dlouhé plochy.','celestial',[blk('comp',{sus:.5}),am('vox-ac10',{gain:.32}),cb(VOX),dl(430,.45,{fb:.48,mode:3,tone:.62,mod:.4}),rv(4,.42,{dec:.65})],'u2 city of blinding lights bad ambient');
 P('cobain',G,'Kurt Cobain','DS-1 do čistého aparátu. Vypni krabičku na sloku.','power',[gt(-56),cp('boss-ds-1',{lev:2}),blk('cho',{rate:.3,depth:.6,mix:.6},'','',0),am('fender-twin-normal',{gain:.55}),cb(V30),rv(0,.12)],'nirvana grunge');
 P('morello',G,'Tom Morello','JCM800 zvuk a Whammy pod nohou.','riff',[gt(-54),blk('wah',{pos:.5},'','',0),blk('pit',{semi:12,pos:0}),am('marshall-jcm800',{gain:.42}),cb(MES),dl(320,.2,{},0),rv(0,.12)],'rage against');
 P('frusciante',G,'John Frusciante','Čistý až křupavý Marshall, Strat.','john',[blk('wah',{pos:.5},'','',0),cp('boss-ds-1',{lev:-3},0),am('marshall-jcm900-kanal-a-gain-8',{gain:.56,mid:.55}),cb(GRB),rv(3,.15)],'rhcp chili peppers');
@@ -102,6 +118,26 @@ P('e-radio',G,'Staré rádio','Úzké pásmo a praskavý zvuk.','riff',[dv(6,.4,
 P('e-dvanact',G,'Dvanáctistrunka','Oktáva nahoru, rozladění a chorus.','pluck',[blk('comp',{sus:.5}),blk('pit',{semi:12,pos:1,mix:.4,cent:6}),am('vox-ac15-nastaveni-2'),cb(VOX),blk('cho',{rate:.2,depth:.45,mix:.45}),rv(2,.16)],'12');
 P('e-sekane',G,'Sekané akordy','Tremolo s ostrou hranou v tempu.','power',[gt(-56),am('marshall-jcm2000-crunch',{gain:.5}),cb(V30),blk('trm',{rate:8,depth:1,shape:1}),dl(375,.2,{mode:3}),rv(2,.12)],'');
 P('e-synth',G,'Syntezátor','Oktávový fuzz a filtr.','solo',[gt(-50),dv(10,.8,.6,.5),blk('wah',{mode:1,pos:.3,sens:.7,q:.7}),am('fender-twin-normal'),cb(FEN),dl(400,.3,{mode:3}),rv(2,.2)],'');
+G='Hudební nástroje';
+P('n-hammond',G,'Hammondky','Tónová kola a rotační repro. Přepni ho na Rychle pro refrén.','akordy',[blk('ins',{kind:0}),blk('rot',{fast:0,mix:.9,drive:.35}),rv(2,.16)],'organ leslie deep purple');
+P('n-varhany',G,'Kostelní varhany','Drž celé akordy a nech je doznít v lodi.','akordy',[blk('ins',{kind:1,att:.55}),rv(1,.42,{dec:.75,tone:.5,pre:30})],'organ kostel bach');
+P('n-rhodes',G,'Elektrické piano','Měkké zvonivé akordy s tremolem do stran.','akordy',[blk('ins',{kind:2,dry:.12}),blk('trm',{rate:4.2,depth:.35,shape:3}),blk('cho',{rate:.15,depth:.3,mix:.25}),rv(2,.18)],'rhodes ep');
+P('n-klavir',G,'Klavír','Hraj zřetelně a nech tóny doznít.','arpeggio',[blk('ins',{kind:3,dry:.12}),rv(1,.22,{dec:.45})],'piano');
+P('n-cembalo',G,'Cembalo','Baroko z kytary.','arpeggio',[blk('ins',{kind:4,dry:.1}),rv(0,.24,{dec:.5})],'harpsichord');
+P('n-vibrafon',G,'Vibrafon','Kovové kameny s chvěním.','arpeggio',[blk('ins',{kind:5}),blk('trm',{rate:5,depth:.45,shape:0}),rv(1,.26)],'vibraphone zvonky');
+P('n-smycce',G,'Smyčce','Celá sekce. Drž akordy, hlasitost naběhne sama.','akordy',[blk('ins',{kind:6}),blk('cho',{rate:.12,depth:.3,mix:.3,mode:1}),rv(1,.34,{dec:.6})],'strings orchestr');
+P('n-housle',G,'Housle','Sólo po jednom tónu. Dotahování a klouzání slyšíš.','melodie',[blk('ins',{kind:7}),rv(1,.28,{dec:.5})],'violin');
+P('n-cello',G,'Violoncello','Hluboké a teplé, o oktávu níž.','melodie',[blk('ins',{kind:8,oct:1}),rv(1,.28,{dec:.55})],'cello apocalyptica');
+P('n-fletna',G,'Flétna','O oktávu výš, s dechem.','melodie',[blk('ins',{kind:9,oct:3}),rv(1,.3,{dec:.5})],'flute');
+P('n-trubka',G,'Trubka','Hrábni víc a zjasní se. V akordu je z ní sekce.','melodie',[blk('ins',{kind:10}),rv(1,.22)],'trumpet brass zeste');
+P('n-saxofon',G,'Saxofon','Chraplavé sólo osmdesátých let.','melodie',[blk('ins',{kind:11}),dl(380,.2,{mode:1}),rv(2,.24)],'sax');
+P('n-klarinet',G,'Klarinet','Dutý a jemný tón.','melodie',[blk('ins',{kind:12}),rv(1,.24)],'clarinet');
+P('n-sbor',G,'Sbor','Zpívají tvoje akordy.','akordy',[blk('ins',{kind:13}),blk('cho',{rate:.1,depth:.35,mix:.35,mode:1}),rv(1,.42,{dec:.7})],'choir aah');
+P('n-akordeon',G,'Akordeon','Dva rozladěné jazýčky, šanson i lidovka.','akordy',[blk('ins',{kind:14}),rv(0,.22,{dec:.45})],'accordion harmonika');
+P('n-synt',G,'Syntezátor','Pilový lead s ozvěnou.','jednohlas',[blk('ins',{kind:15}),dl(375,.28,{mode:3,fb:.35}),rv(2,.18)],'synth lead saw');
+P('n-plocha',G,'Syntezátorová plocha','Pomalu nabíhající koberec do shimmeru.','akordy',[blk('ins',{kind:16}),blk('cho',{rate:.1,depth:.5,mix:.4}),rv(4,.42,{dec:.6})],'pad ambient');
+P('n-kytara-smycce',G,'Kytara a smyčce','Čistá kytara vpředu, orchestr za ní.','arpeggio',[blk('ins',{kind:6,dry:.75,lev:.5}),blk('cho',{rate:.12,depth:.25,mix:.2}),rv(1,.32,{dec:.6})],'strings layer balada');
+P('n-synt-basa',G,'Basa ze syntezátoru','Tlustá basa o oktávu níž.','jednohlas',[blk('ins',{kind:17,oct:1}),blk('comp',{sus:.4})],'bass moog');
 // Korekce barvy a hlasitosti změřené v tools/ladeni.py
 function applyTuning(L){for(const p of F){const t=L[p.id];if(!t)continue;p.lev=t.l||0;p.sl=t.s;if(t.e)for(const b of p.r)if(b.t==='amp'||b.t==='dual')t.e.forEach((d,i)=>b.v[1+i]=Math.min(.95,Math.max(.05,b.v[1+i]+d)))}}
 return{F,applyTuning}})();
@@ -109,6 +145,8 @@ return{F,applyTuning}})();
 // Co kytarista (nebo styl) pro sólo opravdu mění. Zápis: [blok, hodnoty, zapnuto]; blok, který v řetězu není, se přidá.
 // Hodnota jako text '+.1' se přičte. Neznámý zvuk dostane plán podle toho, jak moc zkresluje jeho aparát.
 const SOLO={
+ 'edge-ulice':{as:'edge'},'edge-nenasel':{as:'edge'},'edge-den':{as:'edge'},'edge-mesto':{as:'edge'},
+ 'hetfield-cisty':{as:'hetfield-osmdesat'},'hetfield-osmdesat':{di:'slide',o:[['comp',{sus:.6}],['drv',{voice:4,gain:.35,lev:.62}],['cho',{mix:.2}],['dly',{time:430,mix:.26}]]},'hetfield-akustika':{di:'melodie',o:[['comp',{sus:.55}],['dly',{time:400,mix:.2}]]},
  'may':{di:'solo',o:[['drv',{gain:'+.15'}],['amp',{gain:'+.06'}],['dly',{time:330,mix:.16,mode:1,fb:.2}]]},
  'may-riff':{as:'may'},'may-funk':{di:'solo',o:[['comp',{},0],['drv',{voice:0,gain:.75,lev:.68}],['amp',{gain:'+.25'}],['dly',{time:330,mix:.16,mode:1,fb:.2}]]},
  'zakk':{di:'hammer',o:[['wah',{pos:.62,q:.35}],['cho',{},0],['cap',{lev:'+2'}],['amp',{gain:'+.06',mid:'+.12'}],['dly',{time:420,mix:.24}]]},
@@ -141,6 +179,7 @@ const amt=(r,cat)=>{const a=r.find(b=>b.t==='amp'||b.t==='dual');return a?((cat[
 function soloPlan(id,di,r,cat){let s=SOLO[id];if(s&&s.as)s=SOLO[s.as];if(s)return s;const d=amt(r,cat),on=t=>r.find(b=>b.t===t&&b.on),amp=r.some(b=>b.t==='amp'||b.t==='dual'),dist=on('drv')||on('cap'),o=[];
  // zvuk, který už sólový je: jen přidat
  if(leadDi(di)&&(on('dly')||on('drv')||on('cap')))return{di,o:[...(on('drv')?[['drv',{gain:'+.12'}]]:on('cap')?[['cap',{in:'+3'}]]:[]),['amp',{gain:'+.08',mid:'+.12'}],['dly',on('dly')?{mix:'+.08'}:{time:420,mix:.24}]]};
+ if(on('ins'))return{di:'melodie',o:[['ins',{vib:'+.2',dyn:'+.15',lev:'+.1'}],['dly',{time:400,mix:.2}]]};
  if(!amp)return{di:id.startsWith('e-')?di:'slide',o:[['comp',{sus:.55}],['dly',{time:400,mix:.24}]]};
  o.push(['dbl',{},0],['trm',{},0],['eq',{},0]);
  if(d>7.5)o.push(...(dist?[]:[['drv',{voice:2,gain:.2,tone:.5,lev:.72}]]),['amp',{gain:'+.05',mid:'+.22',treble:'-.05',tight:'+.1'}],['dly',{time:420,mix:.28}]);

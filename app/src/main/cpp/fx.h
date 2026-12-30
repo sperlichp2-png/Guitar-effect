@@ -367,7 +367,7 @@ struct Delay : Fx {                                       // čas ms, opakován�
     bool tails() const override { return true; }
     void upd() override { int m = (int) p[3]; float f = 900 * std::pow(14.f, p[4]) * (m == 2 ? .32f : m == 1 ? .62f : 1); t1.set(f, SR); t2.set(f, SR); h1.set(m == 2 ? 150 : 90, SR); h2.set(m == 2 ? 150 : 90, SR); }
     void run(float *L, float *R, int n, bool &st) override {
-        int m = (int) p[3]; float tg = clampf(p[0], 20, 1350) * SR / 1000; if (tm < 1) tm = tg; float fb = clampf(p[1], 0, 1.02f), sl = m == 0 ? .0006f : .00015f, wet = 1.5f * p[2] / (1 + .5f * p[2]), wow = (m == 1 ? 60 : m == 2 ? 34 : 9) * p[5];
+        int m = (int) p[3]; float tg = clampf(p[0], 20, 1350) * SR / 1000; if (tm < 1) tm = tg; float fb = clampf(p[1], 0, 1) * (p[1] > .8f ? 1.32f - .4f * p[1] : 1) * (on ? 1.f : .6f), sl = m == 0 ? .0006f : .00015f, wet = 1.5f * p[2] / (1 + .5f * p[2]), wow = (m == 1 ? 60 : m == 2 ? 34 : 9) * p[5];
         for (int i = 0; i < n; i++) {
             float g = ramp(), xl = L[i] * g, xr = R[i] * g, x = .5f * (xl + xr); tm += (tg - tm) * sl; double ph = l.step(m == 1 ? .7f : .45f); float t = tm + wow * (1 + fsin(ph) + .3f * fsin(ph * 5)), ol, orr;
             env += (std::fabs(x) - env) * (std::fabs(x) > env ? .01f : .0001f); float mix = wet * (1 - p[6] * clampf(env * 9, 0, 1) * .85f);
@@ -381,26 +381,28 @@ struct Delay : Fx {                                       // čas ms, opakován�
     }
 };
 struct Reverb : Fx {                                      // druh, délka, tón, podíl, předzpoždění ms, zmrazení
-    static constexpr int K = 8; DelayLine d[K], pre, dif[4]; float z[K] = {0}, g[K] = {0}, len[K] = {0}, sp[2][24] = {{0}}, y1 = 0; Lfo l; Biquad hp; Shifter oct; OnePole sL, sR, sh; float shim = 0;
+    static constexpr int K = 8; DelayLine d[K], pre, dif[4]; float z[K] = {0}, g[K] = {0}, len[K] = {0}, sp[2][24] = {{0}}, y1 = 0; Lfo l; Biquad hp; Shifter oct; OnePole sL, sR, sh; float shim = 0, ie = 0, se = 0, ir = .9999f;
     Reverb() { for (auto &x : d) x.init(8192); pre.init(16384); for (auto &x : dif) x.init(1024); hp.hp(130, .7, SR); sL.set(4200, SR); sR.set(4200, SR); sh.set(4500, SR); }
     bool tails() const override { return true; }
     void upd() override {
         static const float B[K] = {1433, 1601, 1867, 2053, 2251, 2399, 2617, 2797}; int m = (int) p[0]; float sc = m == 0 ? .42f : m == 2 ? .72f : m == 3 ? .8f : 1.35f, rt = m == 0 ? .15f + 1.1f * p[1] : m == 1 ? .8f + 5 * p[1] : m == 2 ? .5f + 3.5f * p[1] : m == 3 ? .6f + 2.4f * p[1] : 1.5f + 8 * p[1];
-        for (int i = 0; i < K; i++) { len[i] = B[i] * sc; g[i] = p[5] > .5f ? 1.f : std::pow(10.f, -3 * len[i] / (SR * rt)); }
+        for (int i = 0; i < K; i++) { len[i] = B[i] * sc; if (!i) ir = std::pow(10.f, -3 / (SR * rt)); g[i] = p[5] > .5f ? 1.f : std::pow(10.f, -3 * len[i] / (SR * rt)); }
     }
     void run(float *L, float *R, int n, bool &st) override {
-        int m = (int) p[0]; bool hold = p[5] > .5f; float damp = hold ? 1 : .18f + .8f * p[2], mix = 1.9f * p[3] / (1 + 1.4f * p[3]);     // dozvuk je znát už od nízkých poloh
+        int m = (int) p[0]; const bool live = on; bool hold = p[5] > .5f && live; const float cut = live ? 1.f : .8f; float damp = hold ? 1 : .18f + .8f * p[2], mix = 1.9f * p[3] / (1 + 1.4f * p[3]);     // dozvuk je znát už od nízkých poloh
         if (mix < .003f && !hold) { for (int i = 0; i < n; i++) ramp(); return; }
         for (int i = 0; i < n; i++) {
-            float a = ramp(); float x = hp.run(.5f * (L[i] + R[i]) * a) * (hold ? 0 : 1); pre.push(x); x = pre.at(1 + p[4] * 48);
+            float a = ramp(); float x = hp.run(.5f * (L[i] + R[i]) * a) * (hold ? 0 : 1); pre.push(x); const float x0 = x; x = pre.at(1 + p[4] * 48);
             if (m == 3) for (int c = 0; c < 2; c++) { float v = c ? sR.lp(x) : x; for (int k = 0; k < 24; k++) { float o = -.62f * v + sp[c][k]; sp[c][k] = v + .62f * o; v = o; } x = v; }
             else { static const int D[4] = {142, 107, 379, 277}; for (int k = 0; k < (m == 0 ? 2 : 4); k++) { float o = dif[k].at((float) D[k]), v = x + .62f * o; dif[k].push(v); x = o - .62f * v; } }
             if (m == 4) x += shim;
             float s = 0, o[K]; double ph = l.step(.6f); float md = m == 3 ? 0 : 7.f;
-            for (int k = 0; k < K; k++) { float v = d[k].at(len[k] + (k < 3 ? md * (1 + fsin(ph + k * .33)) : 0)); z[k] += (v - z[k]) * damp; o[k] = z[k] * g[k]; s += o[k]; }
+            for (int k = 0; k < K; k++) { float v = d[k].at(len[k] + (k < 3 ? md * (1 + fsin(ph + k * .33)) : 0)); z[k] += (v - z[k]) * damp; o[k] = z[k] * g[k] * cut; s += o[k]; }
             s *= 2.f / K; for (int k = 0; k < K; k++) d[k].push(o[k] - s + (k & 1 ? -x : x) * .5f);
             float l1 = o[0] + o[2] - o[4] + o[6], r1 = o[1] - o[3] + o[5] + o[7];
-            if (m == 4) shim = sh.lp(oct.run((l1 + r1) * .5f, 2.f)) * (hold ? 0 : .32f);
+            if (m == 4) {                                 // oktáva se vrací do dozvuku; nesmí být silnější než doznívající hra, jinak by se smyčka rozhoukala sama
+                ie = std::max(std::fabs(x0), ie * ir); shim = sh.lp(oct.run((l1 + r1) * .5f, 2.f)) * (hold ? 0 : .32f); se = std::max(std::fabs(shim), se * .9998f); if (se > ie) shim *= ie / se;
+            }
             L[i] += mix * l1 * .8f; R[i] += mix * r1 * .8f;
         }
         st = true;
@@ -434,10 +436,11 @@ struct Acoustic : Fx {                                    // tělo, lesk, hlasit
 }
 #include "rsp.h"
 namespace gtr {
+#include "nastroj.h"
 inline std::shared_ptr<Fx> makeFx(const std::string &t) {
 #define T(n, C) if (t == n) return std::make_shared<C>();
     T("gate", Gate) T("comp", Comp) T("wah", Wah) T("drv", Drive) T("cap", Capture) T("amp", Amp) T("dual", Amp) T("cab", Cab) T("eq", Eq) T("cho", Chorus) T("pha", Phaser) T("fla", Flanger) T("trm", Trem) T("vib", Vibe)
-    T("rot", Rotary) T("rng", Ring) T("oct", Octaver) T("pit", Pitch) T("har", Harmony) T("dly", Delay) T("rev", Reverb) T("vol", Volume) T("dbl", Doubler) T("lof", LoFi) T("aco", Acoustic) T("rsp", RedSpecial)
+    T("rot", Rotary) T("rng", Ring) T("oct", Octaver) T("pit", Pitch) T("har", Harmony) T("dly", Delay) T("rev", Reverb) T("vol", Volume) T("dbl", Doubler) T("lof", LoFi) T("aco", Acoustic) T("rsp", RedSpecial) T("ins", Nastroj)
 #undef T
     return nullptr;
 }

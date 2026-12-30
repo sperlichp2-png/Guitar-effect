@@ -29,7 +29,7 @@ public:
     void setRig(const std::string &txt) {
         std::lock_guard<std::mutex> l(mx); auto *r = new Rig(); std::stringstream s(txt); std::string ln; std::getline(s, ln); r->level = db(std::strtof(ln.c_str(), nullptr)); std::map<int, std::shared_ptr<Fx>> nm; std::map<int, std::string> nk; bool lite = g[G_LITE] > .5f;
         while (std::getline(s, ln)) {
-            std::vector<std::string> f; std::stringstream q(ln); std::string t; while (std::getline(q, t, '|')) f.push_back(t); if (f.size() < 6) continue; int uid = std::atoi(f[0].c_str()); if (nm.count(uid) || r->c.size() >= 24) continue;
+            std::vector<std::string> f; std::stringstream q(ln); std::string t; while (std::getline(q, t, '|')) f.push_back(t); if (f.size() < 6) continue; int uid = std::atoi(f[0].c_str()); if (nm.count(uid) || r->c.size() >= 80) continue;
             std::string key = f[1] + "|" + f[3] + "|" + f[4] + (lite ? "|L" : ""); std::shared_ptr<Fx> x; auto o = byUid.find(uid); if (o != byUid.end() && keys[uid] == key) x = o->second;
             if (!x) { x = makeFx(f[1]); if (!x) continue; x->uid = uid; x->type = f[1]; bind(*x, f[3], f[4], lite); }
             std::stringstream v(f[5]); int i = 0; while (std::getline(v, t, ',') && i < NP) x->set(i++, std::strtof(t.c_str(), nullptr)); x->prep(); bool on = f[2] == "1"; if (o == byUid.end() || o->second != x) x->act = on ? 1.f : 0.f; x->on = on; nm[uid] = x; nk[uid] = key; r->c.push_back(x);

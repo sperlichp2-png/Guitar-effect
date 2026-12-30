@@ -60,6 +60,17 @@ const NAVOD=[
  ['1','V **Seznamu zvuků** vyber některý z Brianů. **Brian May – sólo** je zvuk z Bohemian Rhapsody.','Přepni na **Pedály** a klepni na **Red Special**.','Dole nastav **Čím hraješ ty**. Nejlíp to funguje se snímačem u kobylky.','Vyber polohu podle skladby, nebo si snímače přepni sám.'],
  ['!','Brian May nepřepíná aparáty. Zkreslení čistí hlasitostí na kytaře a varianta **Sloka** to udělá za tebe. Se skutečnou kytarou stáhni její knoflík.'],
  'Aparát je skutečný Vox AC15, menší bratr AC30. Snímek opravdového AC30 naplno s treble boosterem si můžeš stáhnout ve **Výbavě** na kartě **Stáhnout**.',['>','Otevřít zvuky','list']]],
+['mujpedal','Postav si vlastní pedál','Víc efektů v jedné krabičce',[
+ 'Do jednoho pedálu dáš až 8 efektů a ven vyvedeš jen knoflíky, které chceš mít po ruce. Celý se pak zapíná jedním šlápnutím.',
+ ['1','V **Pedálech** klepni na **Přidat** a nahoře na **Postavit vlastní pedál**.','Vyber začátek, třeba **Nebeské echo**, nebo **Prázdný**.','Klepni na **Přidat efekt**. Zvuk jde shora dolů, pořadí změníš šipkami.','U knoflíku, který chceš mít na pedálu, klepni na hvězdičku.','Pojmenuj ho, vyber barvu a dej **Uložit pedál**.'],
+ ['k',['Jeden knoflík na víc věcí','V části **Knoflíky na pedálu** klepni na tři tečky a dej **Spojit s knoflíkem**. Jedno otočení pak změní obojí.'],['Opačný směr','Tamtéž je **Otočit směr**. Jedna věc přibývá, druhá ubývá.'],['Pozdější úprava','Klepni na pedál v řetězci a pak na **Upravit pedál**. Změna platí ve všech zvucích, které ho používají.'],['Smazání','Tvoje zvuky zůstanou stejné, pedál se v nich rozloží na jednotlivé efekty.']],
+ ['>','Přidat pedál','pal']]],
+['nastroje','Kytara jako jiný nástroj','Varhany, smyčce, piano, sbor a další',[
+ 'Appka pozná tóny, které hraješ, a zahraje je jiným nástrojem. Umí jednotlivé tóny i akordy.',
+ ['1','V **Seznamu zvuků** klepni na štítek **Hudební nástroje** a vyber si.','Hraj čistě a nech tóny doznít. Struny, které nehraješ, tlum.','Když se objeví tón navíc, stáhni tónovou clonu na kytaře a přepni na krční snímač.'],
+ ['k',['Oktáva','Posune nástroj níž nebo výš. Violoncellu sluší −1, flétně +1.'],['Čistá kytara','Přimíchá původní kytaru. Trocha zakryje zpoždění.'],['Náběh a Doznění','Dlouhý náběh se hodí na smyčce, krátký na piano.'],['Dynamika','Doleva hraje pořád stejně silně, doprava poslouchá sílu úderu.']],
+ ['!','Nástroj se ozve asi o 50 ms později, než hrábneš, protože appka nejdřív musí tón poznat. Na rychlé běhy se nehodí, na akordy a pomalé melodie ano.'],
+ 'Nástroj můžeš dát i do vlastního pedálu nebo ho přidat do kteréhokoli zvuku přes **Přidat**.']],
 ['slovnik','Slovníček pedálů','Co dělá každý pedál a jeho knoflíky',[['pedaly']]],
 ['varianty','Sloka, refrén, sólo','Čtyři verze jednoho zvuku',[
  'Během písničky nemusíš přepínat celý zvuk. Stačí varianta.',

@@ -57,6 +57,11 @@ with SP() as p:
     r.locator('#stage .g button',has_text='Sloka').click();W(300,r);assert T('cur.si')==1;r.locator('#stage [data-cl]').click();T("onNative('midi',[176,11,127])")
     # uložení vlastního zvuku na tabletu se zapíše v telefonu
     n0=T('user.length');RJ("write(null,'Z tabletu')");W(300,r);assert T('user.length')==n0+1 and T('user[user.length-1].n')=='Z tabletu' and T('cur.n')=='Z tabletu' and 'Z tabletu' in T('window.M_.user') and same(),(T('user.length'),n0,T('cur.n'),RJ('cur.n'),T('JSON.stringify(cur)')[:150],RJ('JSON.stringify(cur)')[:150],same())
+    # vlastní pedál postavený na tabletu: telefon ho hraje už během stavby, uloží se a jde smazat
+    RJ("dirty=false;pick('may');pedOpen(tplDef('Z tabletu',TPL[1][2]),undefined,1)");W(400,r);assert same() and T("cur.r.some(b=>FX[b.t].box)&&rigText(cur.r,0).split('\\n').filter(l=>l.includes('|dly|')).length>0") and T('ped.length')==0,(T('JSON.stringify(cur)')[:200],RJ('JSON.stringify(cur)')[:200])
+    RJ("shopSet(d=>{d.fx[1].v[0]=555;d.kn.splice(0,1)})");W(400,r);assert same() and '555' in T('rigText(cur.r,0)');RJ("shopSet(d=>{d.fx=[];d.kn=[]})");W(300,r);assert same();RJ("shopSet(d=>{d.fx.push({t:'pha',a:'',v:blk('pha').v})})");W(300,r);RJ('shopSave()');W(500,r);assert same() and T('ped.length')==1 and 'pha' in T('window.M_.ped') and not RJ("document.querySelector('#stv').classList.contains('on')")
+    T("pedOpen(ped[0],cur.r.findIndex(b=>FX[b.t].box),0);shopSet(d=>{d.kn.push({id:'a',n:'A',m:[[0,0,0]]})});shopSave()");W(500,r);assert same() and RJ('ped[0].kn.length')==1 and RJ("cur.r.find(b=>FX[b.t].box).v.length")==1
+    RJ("pedDel(ped[0].id);[...document.querySelectorAll('#bs .op')][0].click()");W(500,r);assert same() and T('ped.length')==0 and T("!cur.r.some(b=>FX[b.t].box)");RJ("dirty=false;pick('zakk')");W(300,r)
     # změny z obou stran naráz: ať to dopadne jakkoli, obě strany skončí stejně a nic nekmitá
     import random;rnd=random.Random(5)
     for j in range(40):

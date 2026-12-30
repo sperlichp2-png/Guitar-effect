@@ -51,7 +51,7 @@ public:
         });
         z.note = [this](const std::string &t) { say("pcInfo", t); }; z.changed = [this] { say("devices", ""); };
         dalka.init(pref("dalKod")); dalka.file = [this](const std::string &n, std::string &o) { return zdroje.get(n, o); }; dalka.boot = [this] {
-            json p = json::object(); for (auto k : {"user", "fav", "opt", "glob", "lib", "bpm", "qf", "dp", "src", "cur", "lang"}) { std::string v = pref(k); if (!v.empty()) p[k] = v; } p["seen"] = "1";   // přihlášení k TONE3000 mezi nimi není
+            json p = json::object(); for (auto k : {"ped", "user", "fav", "opt", "glob", "lib", "bpm", "qf", "dp", "src", "cur", "lang"}) { std::string v = pref(k); if (!v.empty()) p[k] = v; } p["seen"] = "1";   // přihlášení k TONE3000 mezi nimi není
             return "const DST=" + txt({{"k", dalka.code()}, {"p", p}, {"d", devices()}, {"v", version()}, {"m", midi.list()}, {"pc", 1}}); };
         dalka.joined = [this](int i, int n) { say("dal", json::array({"in", i, n})); }; dalka.left = [this](int i, int n) { say("dal", json::array({"out", i, n})); }; dalka.msg = [this](int i, const std::string &t) { say("dal", json::array({"msg", i, t})); };
         midi.msg = [this](int s, int a, int b) { say("midi", json::array({s, a, b})); }; midi.state = [this](const std::string &t) { say("midiState", t); }; midi.lost = [this](const std::string &n) { say("midiOff", n); }; midi.start();

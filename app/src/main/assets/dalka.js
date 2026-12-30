@@ -1,24 +1,25 @@
 // Ovládání z druhého telefonu nebo tabletu. Stejný soubor běží na obou stranách.
 // RM = tahle stránka je ta vzdálená. Řídí vždycky telefon u kytary: vzdálená strana mu posílá stav (zvuk, tempo, bicí…), on ho uplatní ve zvuku a rozešle ostatním.
 const RM=typeof DST!=='undefined';
-const dalPack=()=>({c:cur,d:dirty,b:byp,bp:bpm,dn:dOn,dp,s:src,tr:{n:tr.n,play:tr.play,v:tr.v},ch:hi===ch,f:[volP,wahF,tunF]});
+const dalPack=()=>({y:pedUsed(),c:cur,d:dirty,b:byp,bp:bpm,dn:dOn,dp,s:src,tr:{n:tr.n,play:tr.play,v:tr.v},ch:hi===ch,f:[volP,wahF,tunF]});
 // Obě strany můžou měnit naráz. Telefon u kytary čísluje stavy (dalR) a tablet posílá, ze kterého vycházel. Když se změny zkříží, dostane tablet zpátky výsledný stav.
 let dalR=0,dalS=0,dalO=0;
 let dalN=0,dalL='',dalTun=false,dalPtr=false,dalW=null;
 const dalTx=(m,x=-1)=>RM?DL.send(m):N.dalSend(JSON.stringify(m),x,m.t==='st');
-const DALP=['user','fav','glob','opt','lib'];
+const DALP=['ped','user','fav','glob','opt','lib'];
 // Uložené věci: změna na jedné straně se hned objeví na druhé
 function dalSaved(k,v){if(DALP.includes(k)&&(RM?DL.on&&k!=='lib':dalN))dalTx({t:'p',k,v})}
-function dalPref(k,v,x){const s=JSON.stringify(v);if(k==='user'&&Array.isArray(v))user=v;else if(k==='fav'&&Array.isArray(v))fav=new Set(v);else if(k==='glob'){G=v;if(!RM){N.global(0,G.in);N.global(1,G.out)}}else if(k==='opt'){const o=opt;opt=RM?v:{...o,amp:v.amp,step:v.step,gtr:v.gtr};if(!RM&&o.amp!==opt.amp)N.global(6,opt.amp||0)}else if(k==='lib'&&RM){lib=v;recat()}else return;
+function dalPref(k,v,x){const s=JSON.stringify(v);if(k==='ped'&&Array.isArray(v))pedLoad(v);else if(k==='user'&&Array.isArray(v))user=v;else if(k==='fav'&&Array.isArray(v))fav=new Set(v);else if(k==='glob'){G=v;if(!RM){N.global(0,G.in);N.global(1,G.out)}}else if(k==='opt'){const o=opt;opt=RM?v:{...o,amp:v.amp,step:v.step,gtr:v.gtr};if(!RM&&o.amp!==opt.amp)N.global(6,opt.amp||0)}else if(k==='lib'&&RM){lib=v;recat()}else return;
  N.save(k,k==='opt'?JSON.stringify(opt):s);if(!RM&&dalN>1)N.dalSend(JSON.stringify({t:'p',k,v}),x,false);if(pg==='set')settings();else if(pg==='rig'&&lOn()&&k!=='glob')quick()}
 const dalOk=c=>c&&Array.isArray(c.r)&&c.r.length&&c.r.length<=20&&c.r.every(b=>FX[b.t]&&Array.isArray(b.v)&&b.v.length===FX[b.t].p.length&&b.v.every(Number.isFinite)&&Number.isInteger(b.id))&&Array.isArray(c.sc);
 // Převzetí stavu od druhé strany. Na telefonu u kytary změní i zvuk, a jen to, co se opravdu změnilo.
-function dalAdopt(p){if(!dalOk(p.c))return;if(JSON.stringify(p)===JSON.stringify(dalPack())){dalL=JSON.stringify(dalPack());return}const o=cur,c=p.c,same=o&&o.r.length===c.r.length&&o.lev===c.lev&&o.r.every((b,i)=>b.id===c.r[i].id&&b.t===c.r[i].t&&b.a===c.r[i].a&&b.b===c.r[i].b),nid=!o||o.id!==c.id;
+function dalAdopt(p){const py=pedSync(p.y);if(!dalOk(p.c))return;if(JSON.stringify(p)===JSON.stringify(dalPack())){dalL=JSON.stringify(dalPack());return}const o=cur,c=p.c,same=!py&&o&&o.r.length===c.r.length&&o.lev===c.lev&&o.r.every((b,i)=>b.id===c.r[i].id&&b.t===c.r[i].t&&b.a===c.r[i].a&&b.b===c.r[i].b),nid=!o||o.id!==c.id;
  cur=c;uid=Math.max(uid,...c.r.map(b=>b.id+1));dirty=!!p.d;if(nid||!same||sel>=c.r.length)sel=Math.max(0,c.r.findIndex(b=>b.t==='amp'||b.t==='dual'));hist[hi]=cl(cur);ch=p.ch?hi:-1;
- if(!RM){if(same)c.r.forEach((b,i)=>{b.v.forEach((v,k)=>v!==o.r[i].v[k]&&param(b,k));if(!b.on!==!o.r[i].on)N.on(b.id,!!b.on)});else send();if(nid){save('cur',cur.id);demo();footSync(1)}else if(o.si!==c.si&&!live()&&src==='auto')demo();draft()}
+ if(!RM){if(same)c.r.forEach((b,i)=>{b.v.forEach((v,k)=>v!==o.r[i].v[k]&&param(b,k));if(!b.on!==!o.r[i].on)bOnOff(b,b.on)});else send();if(nid){save('cur',cur.id);demo();footSync(1)}else if(o.si!==c.si&&!live()&&src==='auto')demo();draft()}
  if(byp!==!!p.b){byp=!!p.b;if(!RM)N.global(2,byp?1:0)}
  const dr=bpm!==p.bp||dOn!==p.dn||JSON.stringify(dp)!==JSON.stringify(p.dp);bpm=p.bp;dOn=p.dn;dp=p.dp;if(dr&&!RM)drumsGo();
  if(tr.play!==p.tr.play||tr.v!==p.tr.v){tr.play=p.tr.play;tr.v=p.tr.v;if(!RM)trk()}if(RM){tr.n=p.tr.n;src=p.s;srcName();[volP,wahF,tunF]=p.f}
+ if(wks){const b=c.r.find(x=>x.id===wks.b.id&&x.t===wks.b.t);if(b){wks.b=b;if(py)shopDraw()}else{wks=null;$('#stv').classList.remove('on')}}
  dalL=JSON.stringify(dalPack());
  draw();if(lOn()&&pg==='rig')mark();if($('#stage.on'))stage();if(pg==='too'&&(dr||RM))tools()}
 const dalPush=s=>{dalL=s;dalO=++dalS;DL.send({t:'s',v:JSON.parse(s),b:dalR,n:dalO})};
