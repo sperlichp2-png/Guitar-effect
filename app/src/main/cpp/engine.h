@@ -53,6 +53,8 @@ public:
             for (int i = 0; i < m; i++) { fade += ((hold ? 0.f : 1.f) - fade) * .012f; ped += (pt - ped) * .003f; float k = lv * fade * ped * (mute ? 0.f : 1.f); l[i] *= k; r[i] *= k; if (!std::isfinite(l[i]) || !std::isfinite(r[i])) { l[i] = r[i] = 0; bad = true; } l[i] = clampf(l[i], -4, 4); r[i] = clampf(r[i], -4, 4); if (ms) meas.add(.5f * (l[i] + r[i])); }
             if (rc && !rt) for (int i = 0; i < m; i++) { wet.push(limit(l[i])); wet.push(limit(r[i])); }
             loop.run(l, r, m); drums.run(l, r, m); track.run(l, r, m);
+            // do aparátu vede jeden kabel: bez složení by druhá kytara, druhý aparát nebo pravá ozvěna zmizely
+            if (skip) for (int i = 0; i < m; i++) l[i] = r[i] = .5f * (l[i] + r[i]);
             for (int i = 0; i < m; i++) { if (rc && rt) { wet.push(limit(l[i])); wet.push(limit(r[i])); } l[i] = limit(l[i] * go); r[i] = limit(r[i] * go); op = std::max(op, std::max(std::fabs(l[i]), std::fabs(r[i]))); }
         }
         if (bad) { bad = false; broken++; }

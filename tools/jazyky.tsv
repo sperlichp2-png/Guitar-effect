@@ -900,7 +900,7 @@ Vyber si zvuk	Choose a sound	Einen Sound wählen
 Seznam, hledání, oblíbené	List, search, favourites	Liste, Suche, Favoriten
 Klepnutím v seznamu zvuk hned hraje.	Tap a sound in the list and it plays right away.	Tipp in der Liste auf einen Sound und er spielt sofort.
 Štítky nad seznamem ho zúží, třeba **Rock**, **Metal** nebo **Čisté**. Dají se posouvat do strany.	The labels above the list narrow it down, for example **Rock**, **Metal** or **Clean**. You can scroll them sideways.	Die Schilder über der Liste grenzen sie ein, zum Beispiel **Rock**, **Metal** oder **Clean**. Du kannst sie seitlich schieben.
-Lupa hledá podle kytaristy, stylu, aparátu i pedálu. Zkus „metal“, „Fender“ nebo „chorus“.	The magnifier searches by guitarist, style, amp and pedal. Try “metal”, “Fender” or “chorus”.	Die Lupe sucht nach Gitarrist, Stil, Amp und Pedal. Probier „metal“, „Fender“ oder „chorus“.
+Lupa hledá podle kytaristy, stylu, aparátu i pedálu. Zkus „metal“, „Fender“ nebo „chorus“. Najde i písničku, třeba „paradise city“.	The magnifier searches by guitarist, style, amp and pedal. Try “metal”, “Fender” or “chorus”. It finds songs too, such as “paradise city”.	Die Lupe sucht nach Gitarrist, Stil, Amp und Pedal. Probier „metal“, „Fender“ oder „chorus“. Sie findet auch Songs, etwa „paradise city“.
 Hvězdička přidá zvuk mezi **Oblíbené**.	The star adds a sound to **Favourites**.	Der Stern legt einen Sound in die **Favoriten**.
 Názvy kytaristů říkají, čím se zvuk inspiroval. Ladil jsem je podle jejich vybavení a popisů, ne podle nahrávek. Jak se ke konkrétní nahrávce přiblížit, najdeš v kapitole Kopie barvy.	Guitarists' names say what inspired the sound. I tuned them by their gear and descriptions, not by recordings. To get closer to a particular recording, see the Tone match chapter.	Die Namen der Gitarristen sagen, was den Sound inspiriert hat. Eingestellt sind sie nach Equipment und Beschreibungen, nicht nach Aufnahmen. Wie du einer Aufnahme näher kommst, steht im Kapitel Klangkopie.
 Otevřít seznam zvuků	Open the sound list	Soundliste öffnen
@@ -3432,3 +3432,355 @@ Hraje do stejných sluchátek hudba z jiné appky? Když ne, chyba je v kabelu, 
 Snímek téhle obrazovky je pro opravu nejužitečnější:	A screenshot of this screen helps most with the fix:	Ein Screenshot dieses Bildschirms hilft am meisten bei der Reparatur:
 Hlasitost telefonu je na nule, proto nic neslyšíš.	The phone volume is at zero, so you hear nothing.	Die Handylautstärke steht auf null, deshalb hörst du nichts.
 Zvuk v telefonu stojí, zkouším jiný způsob.	The phone’s audio has stalled, trying another method.	Der Ton im Handy steht, ich probiere eine andere Art.
+Brian May – plný aparát	Brian May – full amp	Brian May – voller Amp
+Booster naplno a hodně křiku, jako Tie Your Mother Down.	Booster all the way up and plenty of bite, like Tie Your Mother Down.	Booster voll auf und viel Biss, wie Tie Your Mother Down.
+queen tie your mother down hammer to fall
+Brian May – akustika	Brian May – acoustic	Brian May – Akustik
+Dvanáctistrunná akustika jako ’39.	A twelve-string acoustic like ’39.	Zwölfsaitige Akustik wie ’39.
+queen 39 love of my life acoustic
+Zakk Wylde – čistý	Zakk Wylde – clean	Zakk Wylde – clean
+Chorus a dozvuk na balady, jako Mama, I’m Coming Home.	Chorus and reverb for ballads, like Mama, I’m Coming Home.	Chorus und Hall für Balladen, wie Mama, I’m Coming Home.
+ozzy mama im coming home clean
+Zakk Wylde – Black Label
+Podladěný a hutný jako Stillborn.	Tuned down and thick, like Stillborn.	Tiefer gestimmt und dick, wie Stillborn.
+black label society stillborn drop
+Zakk Wylde – Rotovibe
+Vířivá modulace a dlouhé tóny do sóla.	Swirling modulation and long notes for solos.	Wirbelnde Modulation und lange Töne fürs Solo.
+ozzy no more tears rotovibe solo
+Slash – zpívající riff	Slash – singing riff	Slash – singendes Riff
+Krční snímač a stažená clona, jako riff Sweet Child O’ Mine.	Neck pickup and the tone rolled back, like the Sweet Child O’ Mine riff.	Halstonabnehmer und zurückgedrehter Ton, wie das Riff von Sweet Child O’ Mine.
+guns n roses sweet child o mine
+Slash – kvákadlo	Slash – wah	Slash – Wah
+Vyhrocený lead s kvákadlem, jako konec Sweet Child O’ Mine.	A sharp-edged lead with wah, like the end of Sweet Child O’ Mine.	Zugespitzter Lead mit Wah, wie das Ende von Sweet Child O’ Mine.
+guns n roses sweet child solo wah
+Slash – čistý	Slash – clean	Slash – clean
+Rozložené akordy s chorusem, jako začátek Paradise City.	Picked chords with chorus, like the start of Paradise City.	Zerlegte Akkorde mit Chorus, wie der Anfang von Paradise City.
+guns n roses paradise city clean
+Akustická balada jako Patience.	An acoustic ballad like Patience.	Akustikballade wie Patience.
+guns n roses patience acoustic
+Čisté krátké akordy na lehkou dobu, jako Eat the Meek.	Short clean chords on the offbeat, like Eat the Meek.	Kurze cleane Akkorde auf dem Offbeat, wie Eat the Meek.
+punk ska reggae eat the meek clean
+NOFX – oktávy	NOFX – octaves	NOFX – Oktaven
+Melodie v oktávách nad rytmikou.	Melodies in octaves over the rhythm.	Melodien in Oktaven über dem Rhythmus.
+punk lead octaves
+Blink-182 – rychlý riff	Blink-182 – fast riff	Blink-182 – schnelles Riff
+Míň gainu a víc středů, jako Dammit.	Less gain and more mids, like Dammit.	Weniger Gain und mehr Mitten, wie Dammit.
+tom delonge dammit
+Blink-182 – tichý	Blink-182 – quiet	Blink-182 – leise
+Smutný čistý tón jako Adam’s Song.	A sad clean tone like Adam’s Song.	Trauriger cleaner Ton wie Adam’s Song.
+tom delonge adams song clean
+Temná akustika v malé místnosti, jako I Miss You.	A dark acoustic in a small room, like I Miss You.	Dunkle Akustik in einem kleinen Raum, wie I Miss You.
+tom delonge i miss you acoustic
+Jimi Hendrix – oktávový fuzz	Jimi Hendrix – octave fuzz	Jimi Hendrix – Oktav-Fuzz
+Octavia do hlasitého lampáku, jako sólo v Purple Haze.	Octavia into a loud tube amp, like the solo in Purple Haze.	Octavia in einen lauten Röhrenamp, wie das Solo in Purple Haze.
+fuzz purple haze octavia strat
+Jimi Hendrix – kvákadlo	Jimi Hendrix – wah	Jimi Hendrix – Wah
+Fuzz a kvákadlo pod nohou, jako Voodoo Child.	Fuzz and a wah under your foot, like Voodoo Child.	Fuzz und Wah unter dem Fuß, wie Voodoo Child.
+voodoo child slight return wah strat
+Jimi Hendrix – rotační repro	Jimi Hendrix – rotary speaker	Jimi Hendrix – Rotationslautsprecher
+Čistá kytara do Leslie, jako Little Wing.	A clean guitar into a Leslie, like Little Wing.	Cleane Gitarre in ein Leslie, wie Little Wing.
+little wing leslie clean strat
+Jimi Hendrix – lead s ozvěnou	Jimi Hendrix – lead with echo	Jimi Hendrix – Lead mit Echo
+Jen lehce zkreslený tón a krátké echo, jako All Along the Watchtower.	A lightly overdriven tone and a short echo, like All Along the Watchtower.	Leicht angezerrter Ton und kurzes Echo, wie All Along the Watchtower.
+all along the watchtower strat
+David Gilmour – fuzz	David Gilmour – fuzz	David Gilmour – Fuzz
+Fuzz Face a široká ozvěna, jako sólo v Time.	Fuzz Face and a wide echo, like the solo in Time.	Fuzz Face und breites Echo, wie das Solo in Time.
+pink floyd time dark side solo fuzz
+David Gilmour – univibe	David Gilmour – Uni-Vibe	David Gilmour – Uni-Vibe
+Líné akordy s Univibe, jako Breathe.	Lazy chords with a Uni-Vibe, like Breathe.	Träge Akkorde mit Uni-Vibe, wie Breathe.
+pink floyd breathe dark side uni vibe
+David Gilmour – echo do rytmu	David Gilmour – rhythmic echo	David Gilmour – rhythmisches Echo
+Ozvěna 380 ms skoro stejně silná jako kytara, jako Run Like Hell.	A 380 ms echo almost as loud as the guitar, like Run Like Hell.	380-ms-Echo, fast so laut wie die Gitarre, wie Run Like Hell.
+pink floyd run like hell wall delay
+David Gilmour – kompresor	David Gilmour – compressor	David Gilmour – Kompressor
+Skoro čistý tón s hodně stlačenou dynamikou, jako Another Brick in the Wall.	An almost clean tone with heavily squeezed dynamics, like Another Brick in the Wall.	Fast cleaner Ton mit stark gepresster Dynamik, wie Another Brick in the Wall.
+pink floyd another brick in the wall solo
+Eddie Van Halen – sólo	Eddie Van Halen – solo	Eddie Van Halen – Solo
+Phaser, pásková ozvěna a deska, jako Eruption.	Phaser, tape echo and plate, like Eruption.	Phaser, Bandecho und Plate, wie Eruption.
+van halen eruption tapping brown sound
+Eddie Van Halen – flanger	Eddie Van Halen – flanger	Eddie Van Halen – Flanger
+Riff s flangerem jako Unchained.	A riff with flanger like Unchained.	Riff mit Flanger wie Unchained.
+van halen unchained mxr flanger
+Eddie Van Halen – katedrála	Eddie Van Halen – cathedral	Eddie Van Halen – Kathedrale
+Tóny nabíhají bez úderu do ozvěny, jako Cathedral.	Notes swell without attack into the echo, like Cathedral.	Töne schwellen ohne Anschlag ins Echo, wie Cathedral.
+van halen cathedral volume swell
+Eddie Van Halen – 5150
+Hutnější zvuk devadesátých let, lehce rozladěný do stran.	A thicker nineties sound, slightly detuned to the sides.	Dickerer Sound der Neunziger, seitlich leicht verstimmt.
+van halen peavey poundcake
+Angus Young – sólo	Angus Young – solo	Angus Young – Solo
+Přidaný boost a víc středů, jako sólo v Back in Black.	Extra boost and more mids, like the solo in Back in Black.	Mehr Boost und Mitten, wie das Solo in Back in Black.
+acdc back in black solo
+Angus Young – úsporný	Angus Young – restrained	Angus Young – sparsam
+Skoro čistý Marshall, zkreslí až silný úder. Jako Highway to Hell.	An almost clean Marshall that only breaks up when you hit hard. Like Highway to Hell.	Fast cleaner Marshall, der erst bei hartem Anschlag zerrt. Wie Highway to Hell.
+acdc highway to hell
+Angus Young – jedna struna	Angus Young – one string	Angus Young – eine Saite
+Ostrý prokreslený tón na rychlé trylky, jako Thunderstruck.	A sharp, defined tone for fast trills, like Thunderstruck.	Scharfer, klarer Ton für schnelle Triller, wie Thunderstruck.
+acdc thunderstruck
+Jimmy Page – sólo	Jimmy Page – solo	Jimmy Page – Solo
+Malý přetížený aparát a snímač u kobylky, jako sólo ve Stairway to Heaven.	A small cranked amp and the bridge pickup, like the solo in Stairway to Heaven.	Kleiner übersteuerter Amp und Stegtonabnehmer, wie das Solo in Stairway to Heaven.
+led zeppelin stairway to heaven telecaster supro
+Jimmy Page – tvrdý riff	Jimmy Page – hard riff	Jimmy Page – hartes Riff
+Fuzz a vytočený lampák, jako Whole Lotta Love.	Fuzz and a cranked tube amp, like Whole Lotta Love.	Fuzz und aufgedrehter Röhrenamp, wie Whole Lotta Love.
+led zeppelin whole lotta love
+Jimmy Page – akustika	Jimmy Page – acoustic	Jimmy Page – Akustik
+Otevřená akustika jako Going to California.	An open acoustic like Going to California.	Offene Akustik wie Going to California.
+led zeppelin going to california acoustic
+Jimmy Page – smyčec	Jimmy Page – bow	Jimmy Page – Bogen
+Táhlé tóny s dlouhou ozvěnou, jako smyčcová pasáž v Dazed and Confused.	Long drawn notes with a long echo, like the bowed part of Dazed and Confused.	Lang gezogene Töne mit langem Echo, wie die Bogenpassage in Dazed and Confused.
+led zeppelin dazed and confused bow
+Tony Iommi – rychlejší riff	Tony Iommi – faster riff	Tony Iommi – schnelleres Riff
+Jasnější a sušší, jako Paranoid.	Brighter and drier, like Paranoid.	Heller und trockener, wie Paranoid.
+black sabbath paranoid
+Tony Iommi – kvákadlo	Tony Iommi – wah	Tony Iommi – Wah
+Líný riff s kvákadlem, jako Electric Funeral.	A lazy riff with wah, like Electric Funeral.	Träges Riff mit Wah, wie Electric Funeral.
+black sabbath electric funeral wah
+Tony Iommi – tichý	Tony Iommi – quiet	Tony Iommi – leise
+Tlumený čistý tón jako Planet Caravan.	A muted clean tone like Planet Caravan.	Gedämpfter cleaner Ton wie Planet Caravan.
+black sabbath planet caravan clean jazz
+Tony Iommi – osmdesátá léta	Tony Iommi – eighties	Tony Iommi – Achtziger
+Víc gainu a širší stereo, jako Heaven and Hell.	More gain and a wider stereo image, like Heaven and Hell.	Mehr Gain und breiteres Stereo, wie Heaven and Hell.
+black sabbath dio heaven and hell
+James Hetfield – akustické vrstvy	James Hetfield – acoustic layers	James Hetfield – akustische Schichten
+James Hetfield – černé album	James Hetfield – black album	James Hetfield – schwarzes Album
+Plnější středy a obrovská stěna, jako Sad but True.	Fuller mids and a huge wall, like Sad but True.	Vollere Mitten und eine riesige Wand, wie Sad but True.
+metallica black album sad but true enter sandman
+James Hetfield – suchý thrash	James Hetfield – dry thrash	James Hetfield – trockener Thrash
+Skoro žádné středy ani prostor, jako Blackened.	Almost no mids or space, like Blackened.	Fast keine Mitten und kein Raum, wie Blackened.
+metallica and justice for all blackened
+James Hetfield – první léta	James Hetfield – early years	James Hetfield – frühe Jahre
+RAT do Marshallu, syrový a rychlý.	RAT into a Marshall, raw and fast.	RAT in einen Marshall, roh und schnell.
+metallica kill em all seek and destroy whiplash
+Kirk Hammett – tapping	Kirk Hammett – tapping	Kirk Hammett – Tapping
+Krční snímač a hladký gain na rychlý tapping, jako sólo v One.	Neck pickup and smooth gain for fast tapping, like the solo in One.	Halstonabnehmer und glattes Gain für schnelles Tapping, wie das Solo in One.
+metallica one tapping neck
+Kirk Hammett – zpěvné sólo	Kirk Hammett – singing solo	Kirk Hammett – singendes Solo
+Táhlé tóny bez kvákadla, jako Fade to Black.	Long notes without the wah, like Fade to Black.	Lange Töne ohne Wah, wie Fade to Black.
+metallica fade to black
+Dave Mustaine – střední tempo	Dave Mustaine – mid-tempo	Dave Mustaine – mittleres Tempo
+Hutný a prostorný, jako Symphony of Destruction.	Thick and spacious, like Symphony of Destruction.	Dick und räumlich, wie Symphony of Destruction.
+megadeth symphony of destruction
+Dave Mustaine – sólo	Dave Mustaine – solo	Dave Mustaine – Solo
+Rychlý lead s ozvěnou, jako Hangar 18.	A fast lead with echo, like Hangar 18.	Schneller Lead mit Echo, wie Hangar 18.
+megadeth hangar 18 marty friedman
+Dave Mustaine – čistý	Dave Mustaine – clean	Dave Mustaine – clean
+Vybrnkávání s chorusem, jako A Tout le Monde.	Picking with chorus, like A Tout le Monde.	Picking mit Chorus, wie A Tout le Monde.
+megadeth a tout le monde clean
+Dimebag Darrell – houpavý riff	Dimebag Darrell – grooving riff	Dimebag Darrell – groovendes Riff
+Suchý, sevřený a hluboký, jako Walk.	Dry, tight and deep, like Walk.	Trocken, eng und tief, wie Walk.
+pantera walk
+Dimebag Darrell – sólo	Dimebag Darrell – solo	Dimebag Darrell – Solo
+Kvákadlo, zdvojení a ozvěna, jako Cemetery Gates.	Wah, doubling and echo, like Cemetery Gates.	Wah, Dopplung und Echo, wie Cemetery Gates.
+pantera cemetery gates floods solo
+Dimebag Darrell – čistý	Dimebag Darrell – clean	Dimebag Darrell – clean
+Studený chorus a dlouhý dozvuk, jako začátek Cemetery Gates.	Cold chorus and a long reverb, like the start of Cemetery Gates.	Kalter Chorus und langer Hall, wie der Anfang von Cemetery Gates.
+pantera cemetery gates clean
+Dimebag Darrell – Whammy
+Skoky o oktávy nohou, jako Becoming. Hýbej pruhem pedálu.	Octave jumps by foot, like Becoming. Move the pedal strip.	Oktavsprünge mit dem Fuß, wie Becoming. Beweg den Pedalstreifen.
+pantera becoming whammy
+John Petrucci – rytmika	John Petrucci – rhythm	John Petrucci – Rhythmus
+Utažené Boogie, každý úder zřetelný. Jako Pull Me Under.	A tight Boogie with every stroke defined. Like Pull Me Under.	Straffes Boogie, jeder Anschlag deutlich. Wie Pull Me Under.
+dream theater pull me under rhythm
+John Petrucci – čistý	John Petrucci – clean	John Petrucci – clean
+Křišťálový tón s chorusem a ozvěnou do stran.	A crystal tone with chorus and echo to the sides.	Kristallklarer Ton mit Chorus und Echo zu den Seiten.
+dream theater clean
+John Petrucci – sólo v baladě	John Petrucci – ballad solo	John Petrucci – Balladensolo
+Vřelý krční snímač a velký prostor, jako The Spirit Carries On.	A warm neck pickup and a large space, like The Spirit Carries On.	Warmer Halstonabnehmer und großer Raum, wie The Spirit Carries On.
+dream theater spirit carries on
+Joe Satriani – kvákadlo	Joe Satriani – wah	Joe Satriani – Wah
+Ostřejší lead s kvákadlem v jedné poloze, jako Surfing with the Alien.	A sharper lead with the wah parked in one position, like Surfing with the Alien.	Schärferer Lead mit feststehendem Wah, wie Surfing with the Alien.
+surfing with the alien
+Joe Satriani – čistý	Joe Satriani – clean	Joe Satriani – clean
+Rozložené akordy jako Always with Me, Always with You.	Picked chords like Always with Me, Always with You.	Zerlegte Akkorde wie Always with Me, Always with You.
+always with me always with you clean
+Joe Satriani – dlouhé tóny	Joe Satriani – long notes	Joe Satriani – lange Töne
+Velký prostor a nekonečný sustain, jako Flying in a Blue Dream.	A large space and endless sustain, like Flying in a Blue Dream.	Großer Raum und endloses Sustain, wie Flying in a Blue Dream.
+flying in a blue dream sustain
+Steve Vai – dlouhé tóny	Steve Vai – long notes	Steve Vai – lange Töne
+Krční snímač, dlouhá ozvěna a spousta sustainu, jako For the Love of God.	Neck pickup, long echo and plenty of sustain, like For the Love of God.	Halstonabnehmer, langes Echo und viel Sustain, wie For the Love of God.
+for the love of god
+Steve Vai – těžký riff	Steve Vai – heavy riff	Steve Vai – schweres Riff
+Podladěný riff s kvákadlem, jako Bad Horsie.	A down-tuned riff with wah, like Bad Horsie.	Tief gestimmtes Riff mit Wah, wie Bad Horsie.
+bad horsie
+Steve Vai – skoro čistý	Steve Vai – almost clean	Steve Vai – fast clean
+Měkký tón, který se nakopne až silným úderem. Jako začátek Tender Surrender.	A soft tone that only breaks up when you hit hard. Like the start of Tender Surrender.	Weicher Ton, der erst bei hartem Anschlag anzerrt. Wie der Anfang von Tender Surrender.
+tender surrender clean
+Carlos Santana – starší tón	Carlos Santana – vintage tone	Carlos Santana – älterer Ton
+Lehčí zkreslení a pružina, jako Black Magic Woman.	Lighter overdrive and a spring, like Black Magic Woman.	Leichtere Zerre und Federhall, wie Black Magic Woman.
+latin black magic woman
+Carlos Santana – nekonečný tón	Carlos Santana – infinite note	Carlos Santana – endloser Ton
+Dlouhý sustain a zpívající středy, jako Europa.	Long sustain and singing mids, like Europa.	Langes Sustain und singende Mitten, wie Europa.
+latin europa sustain
+Carlos Santana – kvákadlo	Carlos Santana – wah	Carlos Santana – Wah
+Krátké fráze s kvákadlem v půlce, jako Smooth.	Short phrases with the wah halfway, like Smooth.	Kurze Phrasen mit halb geöffnetem Wah, wie Smooth.
+latin smooth
+Stevie Ray Vaughan – čistý	Stevie Ray Vaughan – clean	Stevie Ray Vaughan – clean
+Hebké akordy s pákou, jako Lenny.	Velvety chords with the tremolo arm, like Lenny.	Samtige Akkorde mit dem Tremolohebel, wie Lenny.
+blues lenny clean texas
+Stevie Ray Vaughan – rotační repro	Stevie Ray Vaughan – rotary speaker	Stevie Ray Vaughan – Rotationslautsprecher
+Kytara do rotačního repra, jako Cold Shot.	A guitar into a rotary speaker, like Cold Shot.	Gitarre in einen Rotationslautsprecher, wie Cold Shot.
+blues cold shot vibratone leslie texas
+Stevie Ray Vaughan – pomalé blues	Stevie Ray Vaughan – slow blues	Stevie Ray Vaughan – langsamer Blues
+Hlasitý Dumble a Tube Screamer, jako Texas Flood.	A loud Dumble and a Tube Screamer, like Texas Flood.	Lauter Dumble und Tube Screamer, wie Texas Flood.
+blues texas flood dumble
+Stevie Ray Vaughan – kvákadlo	Stevie Ray Vaughan – wah	Stevie Ray Vaughan – Wah
+Víc gainu a kvákadlo, jako jeho Voodoo Child.	More gain and a wah, like his Voodoo Child.	Mehr Gain und Wah, wie sein Voodoo Child.
+blues voodoo child wah texas
+Eric Clapton – woman tone	Eric Clapton – woman tone	Eric Clapton – Woman Tone
+Tónová clona stažená na nulu a vytočený Marshall, jako Sunshine of Your Love.	The tone knob at zero and a cranked Marshall, like Sunshine of Your Love.	Tonregler auf null und aufgedrehter Marshall, wie Sunshine of Your Love.
+cream sunshine of your love
+Eric Clapton – kvákadlo	Eric Clapton – wah	Eric Clapton – Wah
+Kvákadlo do Marshallu, jako White Room.	A wah into a Marshall, like White Room.	Wah in einen Marshall, wie White Room.
+cream white room wah
+Eric Clapton – malý aparát	Eric Clapton – small amp	Eric Clapton – kleiner Amp
+Prťavý Fender naplno, jako Layla.	A tiny Fender flat out, like Layla.	Winziger Fender voll aufgedreht, wie Layla.
+derek and the dominos layla champ
+Eric Clapton – čistý	Eric Clapton – clean	Eric Clapton – clean
+Stratocaster s jemným chorusem, jako Wonderful Tonight.	A Stratocaster with gentle chorus, like Wonderful Tonight.	Stratocaster mit sanftem Chorus, wie Wonderful Tonight.
+wonderful tonight clean strat
+Eric Clapton – akustika	Eric Clapton – acoustic	Eric Clapton – Akustik
+Nylonové struny zblízka, jako Tears in Heaven.	Nylon strings up close, like Tears in Heaven.	Nylonsaiten ganz nah, wie Tears in Heaven.
+unplugged tears in heaven acoustic nylon
+B. B. King – čistý lead	B. B. King – clean lead	B. B. King – cleaner Lead
+Kulatý čistý tón a velký prostor, jako The Thrill Is Gone.	A round clean tone and a large space, like The Thrill Is Gone.	Runder cleaner Ton und großer Raum, wie The Thrill Is Gone.
+blues thrill is gone
+B. B. King – na pódiu	B. B. King – on stage	B. B. King – auf der Bühne
+Nakopnutější, jak hrával před lidmi. Reaguje na sílu úderu.	More bite, as he played in front of an audience. It responds to how hard you pick.	Bissiger, wie vor Publikum. Reagiert auf die Anschlagstärke.
+blues live at the regal
+Mark Knopfler – ostrý riff	Mark Knopfler – sharp riff	Mark Knopfler – scharfes Riff
+Kvákadlo zaražené v jedné poloze před Laney, jako Money for Nothing.	A wah parked in one position in front of a Laney, like Money for Nothing.	Feststehendes Wah vor einem Laney, wie Money for Nothing.
+dire straits money for nothing
+Mark Knopfler – zpívající	Mark Knopfler – singing	Mark Knopfler – singend
+Les Paul u krku a pozvolné náběhy, jako Brothers in Arms.	A Les Paul neck pickup and slow swells, like Brothers in Arms.	Les Paul am Hals und langsames Anschwellen, wie Brothers in Arms.
+dire straits brothers in arms
+Mark Knopfler – rezofonická kytara	Mark Knopfler – resonator guitar	Mark Knopfler – Resonatorgitarre
+Plechové tělo a prsty, jako Romeo and Juliet.	A metal body and fingers, like Romeo and Juliet.	Metallkorpus und Finger, wie Romeo and Juliet.
+dire straits romeo and juliet dobro national
+Kurt Cobain – chorus	Kurt Cobain – chorus	Kurt Cobain – Chorus
+Skoro čistý riff pod vodou, jako Come as You Are.	An almost clean riff under water, like Come as You Are.	Fast cleanes Riff unter Wasser, wie Come as You Are.
+nirvana come as you are small clone grunge
+Kurt Cobain – Muff
+Big Muff místo krabičky DS-1, jako refrén Lithium.	A Big Muff instead of the DS-1, like the chorus of Lithium.	Big Muff statt DS-1, wie der Refrain von Lithium.
+nirvana lithium big muff grunge
+Kurt Cobain – akustika	Kurt Cobain – acoustic	Kurt Cobain – Akustik
+Akustika puštěná do aparátu, jako koncert MTV Unplugged.	An acoustic through an amp, like the MTV Unplugged concert.	Akustik durch einen Amp, wie das Konzert MTV Unplugged.
+nirvana unplugged man who sold the world acoustic
+Tom Morello – Whammy sólo	Tom Morello – Whammy solo	Tom Morello – Whammy-Solo
+O oktávu výš, jako sólo v Killing in the Name. Hýbej pruhem pedálu.	An octave up, like the solo in Killing in the Name. Move the pedal strip.	Eine Oktave höher, wie das Solo in Killing in the Name. Beweg den Pedalstreifen.
+rage against killing in the name whammy
+Tom Morello – gramofon	Tom Morello – turntable	Tom Morello – Plattenspieler
+Rychlé vypínání a kvákadlo, jako sólo v Bulls on Parade.	Fast switching and wah, like the solo in Bulls on Parade.	Schnelles An- und Ausschalten und Wah, wie das Solo in Bulls on Parade.
+rage against bulls on parade scratch killswitch
+Tom Morello – lead s ozvěnou	Tom Morello – lead with echo	Tom Morello – Lead mit Echo
+Zpěvná melodie s oktávou, jako sólo v Like a Stone.	A singing melody with an octave, like the solo in Like a Stone.	Singende Melodie mit Oktave, wie das Solo in Like a Stone.
+audioslave like a stone whammy
+John Frusciante – čistý	John Frusciante – clean	John Frusciante – clean
+Průzračná kytara jako Under the Bridge.	A crystal-clear guitar like Under the Bridge.	Glasklare Gitarre wie Under the Bridge.
+rhcp chili peppers under the bridge clean
+John Frusciante – funk	John Frusciante – funk	John Frusciante – Funk
+Úsečný stlačený rytmus, jako Can’t Stop.	A clipped, compressed rhythm, like Can’t Stop.	Knapper, komprimierter Rhythmus, wie Can’t Stop.
+rhcp chili peppers cant stop funk
+John Frusciante – melodické sólo	John Frusciante – melodic solo	John Frusciante – melodisches Solo
+Měkký tón na slide a dlouhé tóny, jako Scar Tissue.	A soft tone for slide and long notes, like Scar Tissue.	Weicher Ton für Slide und lange Töne, wie Scar Tissue.
+rhcp chili peppers scar tissue slide
+John Frusciante – Muff sólo	John Frusciante – Muff solo	John Frusciante – Muff-Solo
+Fuzz s kvákadlem, jako závěr Dani California.	Fuzz with wah, like the end of Dani California.	Fuzz mit Wah, wie der Schluss von Dani California.
+rhcp chili peppers dani california muff
+Billie Joe Armstrong – dva aparáty	Billie Joe Armstrong – two amps	Billie Joe Armstrong – zwei Amps
+Tlustší a hlasitější, jako American Idiot.	Thicker and louder, like American Idiot.	Dicker und lauter, wie American Idiot.
+green day punk american idiot
+Billie Joe Armstrong – tremolo	Billie Joe Armstrong – tremolo	Billie Joe Armstrong – Tremolo
+Pulzující akordy jako Boulevard of Broken Dreams.	Pulsing chords like Boulevard of Broken Dreams.	Pulsierende Akkorde wie Boulevard of Broken Dreams.
+green day punk boulevard of broken dreams
+Billie Joe Armstrong – akustika	Billie Joe Armstrong – acoustic	Billie Joe Armstrong – Akustik
+Jedna akustika a hlas, jako Good Riddance.	One acoustic and a voice, like Good Riddance.	Eine Akustik und eine Stimme, wie Good Riddance.
+green day good riddance time of your life acoustic
+Johnny Ramone – na koncertě	Johnny Ramone – in concert	Johnny Ramone – im Konzert
+Dva Marshally vedle sebe, ostré a hlasité.	Two Marshalls side by side, sharp and loud.	Zwei Marshalls nebeneinander, scharf und laut.
+ramones punk its alive live
+The Offspring – těžší refrén	The Offspring – heavier chorus	The Offspring – schwererer Refrain
+Basovější a pomalejší, jako Self Esteem.	More bass and slower, like Self Esteem.	Mehr Bass und langsamer, wie Self Esteem.
+noodles punk self esteem
+The Offspring – orientální riff	The Offspring – eastern riff	The Offspring – orientalisches Riff
+Jasný tón po jedné struně, jako Come Out and Play.	A bright tone on one string, like Come Out and Play.	Heller Ton auf einer Saite, wie Come Out and Play.
+noodles punk come out and play
+Rammstein – pomalý valec	Rammstein – slow steamroller	Rammstein – langsame Walze
+Hlubší a širší, jako Sonne.	Deeper and wider, like Sonne.	Tiefer und breiter, wie Sonne.
+industrial sonne
+Rammstein – čistý	Rammstein – clean	Rammstein – clean
+Osamělá kytara ve velkém sále, na balady jako Ohne dich.	A lonely guitar in a large hall, for ballads like Ohne dich.	Einsame Gitarre in einem großen Saal, für Balladen wie Ohne dich.
+industrial ohne dich clean
+Korn – strašidelná melodie	Korn – eerie melody	Korn – unheimliche Melodie
+Vířivá modulace a ozvěna, jako Freak on a Leash.	Swirling modulation and echo, like Freak on a Leash.	Wirbelnde Modulation und Echo, wie Freak on a Leash.
+nu metal freak on a leash clean
+Korn – ječivé efekty	Korn – screaming effects	Korn – kreischende Effekte
+Whammy a filtr do těžkého aparátu.	Whammy and a filter into a heavy amp.	Whammy und Filter in einen schweren Amp.
+nu metal noise whammy
+Billy Gibbons – boogie	Billy Gibbons – boogie	Billy Gibbons – Boogie
+Praskavý lampák na hraně, jako La Grange.	A crackling tube amp on the edge, like La Grange.	Knisternder Röhrenamp an der Grenze, wie La Grange.
+zz top la grange boogie
+Billy Gibbons – osmdesátá léta	Billy Gibbons – eighties	Billy Gibbons – Achtziger
+Stlačený a uhlazený, jako Sharp Dressed Man.	Compressed and polished, like Sharp Dressed Man.	Komprimiert und poliert, wie Sharp Dressed Man.
+zz top sharp dressed man eliminator
+Eric Johnson – čistý	Eric Johnson – clean	Eric Johnson – clean
+Dva čisté Fendery, chorus a dlouhá ozvěna.	Two clean Fenders, chorus and a long echo.	Zwei cleane Fender, Chorus und langes Echo.
+clean cliffs of dover
+Eric Johnson – rytmika	Eric Johnson – rhythm	Eric Johnson – Rhythmus
+Na hraně zkreslení, každá struna slyšet.	On the edge of breakup, every string audible.	An der Zerrgrenze, jede Saite hörbar.
+crunch rhythm fuzz face
+Matt Bellamy – Fuzz Factory
+Rozbitý fuzz, který mezi tóny utne, jako Plug In Baby.	A broken fuzz that cuts off between notes, like Plug In Baby.	Kaputter Fuzz, der zwischen den Tönen abreißt, wie Plug In Baby.
+muse plug in baby zvex fuzz
+Matt Bellamy – galop	Matt Bellamy – gallop	Matt Bellamy – Galopp
+Kvapík s tremolem a ozvěnou, jako Knights of Cydonia.	A gallop with tremolo and echo, like Knights of Cydonia.	Galopp mit Tremolo und Echo, wie Knights of Cydonia.
+muse knights of cydonia surf
+Jack White – sólo	Jack White – solo	Jack White – Solo
+Whammy a Muff rvou o oktávu výš, jako Ball and Biscuit.	Whammy and Muff scream an octave up, like Ball and Biscuit.	Whammy und Muff schreien eine Oktave höher, wie Ball and Biscuit.
+white stripes ball and biscuit whammy muff
+Jack White – garáž	Jack White – garage	Jack White – Garage
+Rychlé špinavé akordy bez efektů, jako Fell in Love with a Girl.	Fast dirty chords without effects, like Fell in Love with a Girl.	Schnelle dreckige Akkorde ohne Effekte, wie Fell in Love with a Girl.
+white stripes fell in love with a girl garage
+Buckethead – zpěvný lead	Buckethead – singing lead	Buckethead – singender Lead
+Pomalá melodie s ozvěnou, jako Soothsayer.	A slow melody with echo, like Soothsayer.	Langsame Melodie mit Echo, wie Soothsayer.
+soothsayer melodic
+Buckethead – ambientní	Buckethead – ambient	Buckethead – Ambient
+Čistá kytara v obřím prostoru, jako album Electric Tears.	A clean guitar in a vast space, like the album Electric Tears.	Cleane Gitarre in einem riesigen Raum, wie das Album Electric Tears.
+electric tears colma clean ambient
+Johnny Marr – tremolo	Johnny Marr – tremolo	Johnny Marr – Tremolo
+Hustý pulzující akord, jako How Soon Is Now?	A dense pulsing chord, like How Soon Is Now?	Dichter pulsierender Akkord, wie How Soon Is Now?
+smiths how soon is now
+Johnny Marr – jiskřivý	Johnny Marr – sparkling	Johnny Marr – funkelnd
+Vrstvy čistých kytar jako This Charming Man.	Layers of clean guitars like This Charming Man.	Schichten cleaner Gitarren wie This Charming Man.
+smiths this charming man clean
+Andy Summers – vybrnkávání	Andy Summers – picking	Andy Summers – Picking
+Tlumené tóny s chorusem, jako Every Breath You Take.	Muted notes with chorus, like Every Breath You Take.	Gedämpfte Töne mit Chorus, wie Every Breath You Take.
+police every breath you take
+Andy Summers – dlouhá ozvěna	Andy Summers – long echo	Andy Summers – langes Echo
+Jeden akord nechej letět, jako Walking on the Moon.	Let a single chord fly, like Walking on the Moon.	Lass einen Akkord fliegen, wie Walking on the Moon.
+police walking on the moon reggae
+Andy Summers – úsečné akordy	Andy Summers – clipped chords	Andy Summers – knappe Akkorde
+Nakopnutý Marshall na krátké údery, jako Roxanne.	A pushed Marshall for short strokes, like Roxanne.	Angezerrter Marshall für kurze Schläge, wie Roxanne.
+police roxanne crunch
+Tom Scholz – dvojhlas	Tom Scholz – two-part harmony	Tom Scholz – zweistimmig
+Druhá kytara hraje tercii, jako sóla skupiny Boston.	A second guitar plays a third above, like the Boston solos.	Eine zweite Gitarre spielt die Terz, wie die Soli von Boston.
+boston harmony foreplay long time
+Tom Scholz – akustika	Tom Scholz – acoustic	Tom Scholz – Akustik
+Dvanáctistrunka jako začátek More Than a Feeling.	A twelve-string like the start of More Than a Feeling.	Zwölfsaitige wie der Anfang von More Than a Feeling.
+boston more than a feeling acoustic 12
+Yngwie Malmsteen – rytmika	Yngwie Malmsteen – rhythm	Yngwie Malmsteen – Rhythmus
+Hlasité Plexi s boosterem na rychlé riffy.	A loud Plexi with a booster for fast riffs.	Lautes Plexi mit Booster für schnelle Riffs.
+neoclassical rising force rhythm
+Yngwie Malmsteen – klasická kytara	Yngwie Malmsteen – classical guitar	Yngwie Malmsteen – klassische Gitarre
+Nylonové struny v sále, jako začátek Black Star.	Nylon strings in a hall, like the start of Black Star.	Nylonsaiten im Saal, wie der Anfang von Black Star.
+neoclassical black star acoustic nylon
+{0}: {1} zvuků	{0}: {1} sounds	{0}: {1} Sounds
+Odpojené zařízení	Disconnected device	Getrenntes Gerät
+odpojeno	disconnected	getrennt
+Vrátit výchozí nastavení	Restore default settings	Standardeinstellungen wiederherstellen
+Vrátit výchozí nastavení?	Restore default settings?	Standardeinstellungen wiederherstellen?
+Vrátí se zvuková karta, zpoždění, hlasitosti a konec kabelu. Tvoje zvuky, pedály a nožní ovládání zůstanou.	This resets the audio interface, delay, volumes and the cable end. Your sounds, pedals and foot control stay.	Audio-Interface, Verzögerung, Lautstärken und Kabelende werden zurückgesetzt. Deine Sounds, Pedale und die Fußsteuerung bleiben.
+Nastavení je zpátky na začátku.	Settings are back to default.	Die Einstellungen sind wieder auf Standard.
+Číslo u kytaristy říká, kolik má zvuků. Klepni na něj a rozbalí se, u každého je napsáno, k jaké písničce patří.	The number next to a guitarist shows how many sounds they have. Tap it to expand them, each one says which song it goes with.	Die Zahl neben einem Gitarristen zeigt, wie viele Sounds er hat. Tippe darauf, dann klappen sie auf, und bei jedem steht, zu welchem Song er passt.
+Zvuk je slabý	The sound is quiet	Der Ton ist leise
+Přidej hlasitost na boku telefonu, když appka hraje.	Turn up the volume on the side of the phone while the app is playing.	Stell das Handy an der Seite lauter, während die App spielt.
+V Nastavení → Hlasitost přidej **Celkem**, jde až na +12 dB.	In Settings → Volume turn up **Total**, it goes up to +12 dB.	Dreh unter Einstellungen → Volume **Gesamt** auf, es geht bis +12 dB.
+Slabá je jen kytara? Pusť průvodce a dej **Změřit**.	Is only the guitar quiet? Run the guide and tap **Measure**.	Ist nur die Gitarre leise? Starte den Assistenten und tippe auf **Messen**.

@@ -132,8 +132,10 @@ struct Capture : Fx {                                     // nasnímaná krabič
         fromMono(L, R, n, st);
     }
 };
+// Některé nasnímané aparáty bez signálu samy pískají (Mark IIC+ drive 8 kolem 540 Hz). Když na vstupu nic není, výstup se ztiší.
+struct Quiet { float e = 0, g = 1; inline void in(float x) { x = std::fabs(x); e = x > e ? x : e * .9995f; } inline float out() { float t = e > 2e-5f ? 1.f : 0.f; g += (t - g) * (t > g ? .02f : .0004f); return g; } };
 struct Amp : Fx {                                         // gain,basy,středy,výšky,presence,hlasitost,utažení | druhý aparát: gain2, poměr, šířka
-    std::shared_ptr<Net> a, b; float ta = 0, tb = 0; Biquad eq[2][4], dc[2]; OnePole tight; float g1 = 1, g2 = 1, vol = 1; int own() const override { return 2; }
+    Quiet qt; std::shared_ptr<Net> a, b; float ta = 0, tb = 0; Biquad eq[2][4], dc[2]; OnePole tight; float g1 = 1, g2 = 1, vol = 1; int own() const override { return 2; }
     void upd() override {
         g1 = db((p[0] - .5f) * 30); g2 = db((p[7] - .5f) * 30); vol = db((p[5] - .5f) * 30); tight.set(10 + 290 * p[6] * p[6], SR);
         for (int c = 0; c < 2; c++) { dc[c].hp(25, .7, SR); eq[c][0].peak(110, .7, (p[1] - .5f) * 24, SR); eq[c][1].peak(650, .7, (p[2] - .5f) * 24, SR); eq[c][2].peak(2600, .8, (p[3] - .5f) * 24, SR); eq[c][3].highshelf(4500, (p[4] - .5f) * 24, SR); }
@@ -141,11 +143,11 @@ struct Amp : Fx {                                         // gain,basy,středy,v
     inline float tone(int c, float x) { x = dc[c].run(x); for (auto &q : eq[c]) x = q.run(x); return x; }
     void run(float *L, float *R, int n, bool &st) override {
         toMono(L, R, n, st); float x[NB], y[NB], z[NB];
-        for (int i = 0; i < n; i++) x[i] = tight.hp(L[i]);
+        float qg[NB]; for (int i = 0; i < n; i++) { qt.in(L[i]); qg[i] = qt.out(); x[i] = tight.hp(L[i]); }
         if (!a) { fromMono(L, R, n, st); return; }
-        for (int i = 0; i < n; i++) z[i] = x[i] * g1; a->run(z, y, n); float ga = db(ta) * vol;
+        for (int i = 0; i < n; i++) z[i] = x[i] * g1; a->run(z, y, n); for (int i = 0; i < n; i++) y[i] *= qg[i]; float ga = db(ta) * vol;
         if (!b) { for (int i = 0; i < n; i++) L[i] = tone(0, y[i] * ga); fromMono(L, R, n, st); return; }
-        float w[NB]; for (int i = 0; i < n; i++) z[i] = x[i] * g2; b->run(z, w, n); float gb = db(tb) * vol, ma = std::cos(p[8] * 1.5708f), mb = std::sin(p[8] * 1.5708f), s = p[9];
+        float w[NB]; for (int i = 0; i < n; i++) z[i] = x[i] * g2; b->run(z, w, n); for (int i = 0; i < n; i++) w[i] *= qg[i]; float gb = db(tb) * vol, ma = std::cos(p[8] * 1.5708f), mb = std::sin(p[8] * 1.5708f), s = p[9];
         ga *= ma * 1.1f; gb *= mb * 1.1f;
         for (int i = 0; i < n; i++) { float A = y[i] * ga, B = w[i] * gb; L[i] = tone(0, A * (1 + .4f * s) + B * (1 - s)); if (s > .01f) R[i] = tone(1, B * (1 + .4f * s) + A * (1 - s)); }
         if (s > .01f) st = true; else fromMono(L, R, n, st);

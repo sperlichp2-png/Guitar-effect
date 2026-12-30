@@ -57,18 +57,55 @@ CIL={ #        60  120  250  500   1k   2k   4k   6k-10k Hz
  's-lead':    [-2,  0,  3,  3,  2,  0, -3, -5],'s-fusion':[-2, 2, 5, 4, 0, -4, -7,-10],
  's-garage':  [-3, -2,  1,  4,  4,  1, -3, -6],'s-rocknroll':[-2, 0, 1, 1, 2, 2, 0, -3],
 }
+# další zvuky téhož hráče dědí barvu nejbližšího příbuzného
+JAKO={'may': 'may-tie',
+ 'zakk': 'zakk-label hetfield-black vai-horsie',
+ 'zakk-solo': 'zakk-vibe',
+ 'slash-solo': 'slash-sweet hammett-one',
+ 'slash': 'slash-wah',
+ 'nofx': 'nofx-melodie blink-riff',
+ 'hendrix': 'hendrix-purple hendrix-voodoo',
+ 'hendrix-vibe': 'hendrix-watchtower',
+ 'gilmour': 'gilmour-time frusciante-dani',
+ 'evh': 'evh-erupce evh-unchained evh-5150 satriani-surf',
+ 'angus': 'angus-solo angus-highway angus-thunder clapton-layla offspring-come malmsteen-rytmus',
+ 'page': 'page-schody page-lasky page-smycec clapton-white',
+ 'iommi': 'iommi-paranoid iommi-kvakadlo iommi-heaven',
+ 'hetfield': 'hetfield-justice petrucci-rytmus',
+ 'mustaine': 'hetfield-kill mustaine-symfonie',
+ 'hammett': 'hammett-fade mustaine-solo dimebag-solo',
+ 'dimebag': 'dimebag-walk dimebag-whammy',
+ 'petrucci': 'petrucci-balada vai-bozi buckethead-soothsayer',
+ 'satriani': 'satriani-sen',
+ 'page-santana': 'santana-magie santana-evropa santana-smooth',
+ 'srv': 'srv-coldshot srv-flood srv-voodoo',
+ 'clapton': 'clapton-woman knopfler-brothers',
+ 'king': 'king-ziva',
+ 'gibbons': 'knopfler-money gibbons-grange',
+ 'cobain': 'cobain-lithium',
+ 'morello': 'morello-killing morello-bulls morello-stone',
+ 'billie': 'billie-idiot',
+ 'ramones': 'ramones-koncert',
+ 'offspring': 'offspring-self',
+ 'rammstein': 'rammstein-sonne',
+ 'bellamy': 'korn-solo bellamy-plugin',
+ 'scholz': 'gibbons-dressed scholz-harmonie',
+ 'white': 'white-ball white-girl'}
+for k,v in JAKO.items():
+    for i in v.split(): CIL.setdefault(i,CIL[k])
 # sóla po jednom tónu: cíl je přímo rozložení energie v dB na ukázce „solo“, protože akordy mají jiné
 CILS={'may-solo':[-32,-21,-8,-4.3,-4.2,-8,-16,-26],'may-jemne':[-31,-20,-3.4,-4.3,-9,-13,-20,-32],'may-echa':[-30,-19,-7.5,-4.5,-4.5,-7.5,-15,-25],'may-sbor':[-36,-22,-6.5,-3.5,-5,-9,-20,-32]}
-LEAD=('solo','behy','hammer','slide','lunar','celestial','john','mayer','cream','brit','stroke','honky','pluck','smooth','jazz')
+LEAD=('echo','arpeggio','akordy','melodie','solo','behy','hammer','slide','lunar','celestial','john','mayer','cream','brit','stroke','honky','pluck','smooth','jazz')
 node=lambda c:subprocess.check_output(['node','-e',c],text=True)
 if __name__=='__main__':
-    cat={x['id']:x for x in json.load(open('app/src/main/assets/katalog.json'))}; json.dump({},open(J,'w'))
-    F=json.loads(node("console.log(JSON.stringify(require('./app/src/main/assets/presets.js').F))")); lad={}
+    cat={x['id']:x for x in json.load(open('app/src/main/assets/katalog.json'))}; only=sys.argv[2:]; old=json.load(open(J)) if only else {}   # se jmény zvuků za cestou se ladí jen ony
+    json.dump({k:v for k,v in old.items() if k not in only},open(J,'w'))
+    F=json.loads(node("console.log(JSON.stringify(require('./app/src/main/assets/presets.js').F))")); lad={k:v for k,v in old.items() if k not in only}
     # 1. barva: zvuk bez prostorových efektů, dorovnaný na svůj cíl
     todo=[];txt='';base={}
     for p in F:
         a=[b for b in p['r'] if b['t'] in('amp','dual')]
-        if not a or p['id'] not in CIL: continue
+        if not a or p['id'] not in CIL or only and p['id'] not in only: continue
         r=[json.loads(json.dumps(b)) for b in p['r'] if b['t'] in('rsp','drv','cap','amp','dual','cab','eq','gate')]
         for b in r:
             if b['t'] in('amp','dual'): base[p['id']]=np.array(b['v'][1:5])-.5
@@ -82,7 +119,7 @@ if __name__=='__main__':
         k=minimize(cost,[0]*4,bounds=[(-.44-v,.44-v) for v in b0]).x; e=lambda q:np.sqrt((W*(q-REF_)**2).sum()/W.sum()); y=m+dbs(b0+k)-d0;y-=10*np.log10((10**(y/10)).sum()); lad[id]={'e':[round(float(v),3) for v in k]}; print(f'{id:16} {e(m):.1f} -> {e(y):.1f} dB',lad[id]['e'])
     json.dump(lad,open(J,'w'))
     # 2. hlasitost
-    r=render(subprocess.check_output(['node','tools/presety.js','bez'],text=True),None)
+    r=render(subprocess.check_output(['node','tools/presety.js','bez']+only,text=True),None)
     for id,v in r.items(): lad.setdefault(id,{})['l']=round(T-v[0],1)
-    json.dump(lad,open(J,'w'),separators=(',',':')); r=render(subprocess.check_output(['node','tools/presety.js','vse'],text=True),'/tmp/out')
+    json.dump(lad,open(J,'w'),separators=(',',':')); r=render(subprocess.check_output(['node','tools/presety.js','vse']+only,text=True),'/tmp/out')
     print('hlasitost',min(v[0] for v in r.values()),max(v[0] for v in r.values()),'| zatez max %.1f %%'%max(v[2] for v in r.values()),'| sum po dohrani max %.0e'%max(v[3] for v in r.values()),'| chyby',sum(v[4] for v in r.values())); print('nejvyssi spicky',sorted([(v[1],k) for k,v in r.items()])[-6:])

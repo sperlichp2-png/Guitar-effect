@@ -3,6 +3,7 @@
 // T() přeloží text nebo vzor s proměnnou částí {0}, hlídač stránky přeloží všechno, co se v ní objeví.
 // Verze pro počítač má část textů jinou (pc-cs.js, pc-en.js, pc-de.js). Platí to i pro tablet, který počítač ovládá.
 const PC=typeof PCB!=='undefined'||typeof DST!=='undefined'&&!!DST.pc;
+const RM=typeof DST!=='undefined';   // vzdálené ovládání: tahle stránka běží na tabletu (dalka.js)
 const LANGS={cs:'Čeština',en:'English',de:'Deutsch'};
 const LNG=(()=>{let l='';try{if(typeof DST!=='undefined')l=localStorage.getItem('lang')||'';if(!LANGS[l])l=JSON.parse(window.A.load('lang')||'""')}catch(e){}if(LANGS[l])return l;const s=(navigator.language||'cs').slice(0,2).toLowerCase();return s==='cs'||s==='sk'?'cs':s==='de'?'de':'en'})();
 document.documentElement.lang=LNG;

@@ -1,6 +1,5 @@
 // Ovládání z druhého telefonu nebo tabletu. Stejný soubor běží na obou stranách.
 // RM = tahle stránka je ta vzdálená. Řídí vždycky telefon u kytary: vzdálená strana mu posílá stav (zvuk, tempo, bicí…), on ho uplatní ve zvuku a rozešle ostatním.
-const RM=typeof DST!=='undefined';
 const dalPack=()=>({y:pedUsed(),c:cur,d:dirty,b:byp,bp:bpm,dn:dOn,dp,s:src,tr:{n:tr.n,play:tr.play,v:tr.v},ch:hi===ch,f:[volP,wahF,tunF]});
 // Obě strany můžou měnit naráz. Telefon u kytary čísluje stavy (dalR) a tablet posílá, ze kterého vycházel. Když se změny zkříží, dostane tablet zpátky výsledný stav.
 let dalR=0,dalS=0,dalO=0;
